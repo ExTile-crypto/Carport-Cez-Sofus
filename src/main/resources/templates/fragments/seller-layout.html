@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<header class="topbar" th:fragment="header">
+
+  <a class="brand" th:href="@{/dashboard}">
+
+    <svg class="brand-mark">
+      <use href="#i-fog"/>
+    </svg>
+
+    <span class="brand-name">Fog</span>
+
+  </a>
+
+  <span class="topbar-divider"></span>
+
+  <span class="topbar-title">Sælgerportal</span>
+
+  <button class="icon-btn menu-toggle"
+          type="button"
+          data-nav-toggle
+          aria-label="Åbn menu">
+
+    <svg><use href="#i-menu"/></svg>
+
+  </button>
+
+  <span class="topbar-spacer"></span>
+
+  <a class="icon-btn"
+     th:href="@{/}"
+     title="Besøg kundehjemmesiden"
+     aria-label="Besøg kundehjemmesiden">
+
+    <svg><use href="#i-home"/></svg>
+
+  </a>
+
+  <div class="user-menu">
+
+    <svg><use href="#i-user"/></svg>
+
+    <span th:text="${session.currentUser.name}"></span>
+
+  </div>
+
+  <form th:action="@{/logout}"
+        method="post"
+        style="margin-left: 10px;">
+
+    <button class="icon-btn"
+            type="submit"
+            title="Log ud"
+            aria-label="Log ud">
+
+      <svg><use href="#i-logout"/></svg>
+
+    </button>
+
+  </form>
+
+</header>
+
+<aside class="sidebar" th:fragment="sidebar(active)">
+
+  <nav class="nav" aria-label="Sælgerens hovedmenu">
+
+    <a th:href="@{/dashboard}"
+       th:classappend="${active == 'dashboard' ? 'active' : ''}">
+
+      <svg><use href="#i-home"/></svg>
+      Dashboard
+
+    </a>
+
+    <a th:href="@{/orders(status='request')}"
+       th:classappend="${active == 'requests' ? 'active' : ''}">
+
+      <svg><use href="#i-layers"/></svg>
+      Forespørgsler
+
+    </a>
+
+    <a th:href="@{/orders(status='offer_sent')}"
+       th:classappend="${active == 'offers' ? 'active' : ''}">
+
+      <svg><use href="#i-file"/></svg>
+      Tilbud
+
+    </a>
+
+    <a th:href="@{/orders}"
+       th:classappend="${active == 'orders' ? 'active' : ''}">
+
+      <svg><use href="#i-cart"/></svg>
+      Alle ordrer
+
+    </a>
+
+    <span class="nav-sep"></span>
+
+    <a th:href="@{/}">
+
+      <svg><use href="#i-carport"/></svg>
+      Kundehjemmeside
+
+    </a>
+
+  </nav>
+
+  <div class="sidebar-footer">
+
+    <svg class="thumb"
+         viewBox="0 0 160 70"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linejoin="round">
+
+      <path d="M10 22 80 8l70 14-70 14z"/>
+      <path d="M10 22v4l70 14 70-14v-4"/>
+      <path d="M18 27v34M46 33v34M80 40v30M114 33v34M142 27v34"/>
+      <path d="M46 67h34M80 70h62" opacity=".5"/>
+
+    </svg>
+
+    <strong>Fog Carporte</strong>
+
+    <small>Administration · Beregning · Tilbud</small>
+
+  </div>
+
+</aside>
+
+</body>
+</html>

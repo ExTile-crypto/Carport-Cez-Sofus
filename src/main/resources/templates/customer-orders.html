@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/customer-layout :: head('Mine carporte')}">
+  <title>Mine carporte</title>
+</head>
+
+<body class="customer-page">
+
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+
+<header th:replace="~{fragments/customer-layout :: header}"></header>
+
+<main class="customer-main">
+
+  <div class="page-head">
+
+    <div>
+      <h1>Mine carporte</h1>
+
+      <p>
+        Velkommen,
+        <span th:text="${session.currentUser.name}"></span>.
+        Her kan du følge dine forespørgsler.
+      </p>
+    </div>
+
+    <div class="actions">
+
+      <a class="btn primary" th:href="@{/request}">
+        <svg><use href="#i-plus"/></svg>
+        Ny carport
+      </a>
+
+    </div>
+
+  </div>
+
+  <section class="card">
+
+    <div class="card-head">
+      <svg><use href="#i-layers"/></svg>
+      Mine forespørgsler og ordrer
+    </div>
+
+    <div class="card-body"
+         th:if="${orders == null or #lists.isEmpty(orders)}">
+
+      <div style="padding: 40px 12px; text-align: center;">
+
+        <svg style="width: 50px; height: 50px;
+                            margin: 0 auto 20px; color: var(--orange);">
+          <use href="#i-carport"/>
+        </svg>
+
+        <h2>Du har ingen carporte endnu</h2>
+
+        <p class="muted" style="margin: 12px 0 24px;">
+          Opret din første carport og modtag et tilbud.
+        </p>
+
+        <a class="btn primary" th:href="@{/request}">
+          Design din carport
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="card-body tight table-scroll"
+         th:if="${orders != null and !#lists.isEmpty(orders)}">
+
+      <table class="table">
+
+        <thead>
+        <tr>
+          <th>Ordrenummer</th>
+          <th>Oprettet</th>
+          <th>Mål</th>
+          <th>Status</th>
+          <th>Pris</th>
+          <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="order : ${orders}">
+
+          <td th:text="${order.orderId.toString().substring(0, 8)}"></td>
+
+          <td th:text="${order.creationDate.toLocalDate()}"></td>
+
+          <td th:text="${order.width + ' × ' + order.length + ' cm'}"></td>
+
+          <td>
+                        <span th:replace="~{fragments/customer-layout :: status(${order.status})}">
+                        </span>
+          </td>
+
+          <td th:text="${order.salesPrice != null and order.status != 'request'
+                                 ? order.salesPrice + ' kr.' : 'Afventer tilbud'}">
+          </td>
+
+          <td class="text-right">
+
+            <a class="btn sm"
+               th:href="@{/customer/orders/{id}(id=${order.orderId})}">
+
+              <svg><use href="#i-eye"/></svg>
+              Se carport
+
+            </a>
+
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer th:replace="~{fragments/customer-layout :: footer}"></footer>
+
+</body>
+</html>
