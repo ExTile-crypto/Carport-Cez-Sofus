@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title + ' – Fog Carport'}">Fog Carport</title>
+
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+  <style>
+    .customer-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .customer-header {
+      background: var(--navy);
+      color: white;
+      padding: 16px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .customer-header .brand {
+      width: auto;
+      padding: 0;
+    }
+
+    .customer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .customer-nav > a:not(.btn):hover {
+      color: var(--orange);
+    }
+
+    .customer-main {
+      width: 100%;
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 36px 24px;
+      flex: 1;
+    }
+
+    .customer-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      padding: 40px 0;
+    }
+
+    .customer-hero h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.12;
+      color: var(--navy);
+      margin: 12px 0 20px;
+    }
+
+    .customer-hero p {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--orange-dark);
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .hero-image {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 28px;
+      color: white;
+    }
+
+    .customer-section {
+      margin: 40px 0;
+    }
+
+    .customer-section h2 {
+      color: var(--navy);
+      margin-bottom: 24px;
+      font-size: 28px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      padding: 28px;
+      text-align: center;
+    }
+
+    .feature-card svg {
+      width: 38px;
+      height: 38px;
+      color: var(--orange);
+      margin: 0 auto 16px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .customer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .customer-footer {
+      background: var(--navy);
+      color: white;
+      padding: 28px 5%;
+      text-align: center;
+    }
+
+    .customer-footer p {
+      margin-top: 8px;
+      color: #c6ceda;
+      font-size: 14px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    @media (max-width: 800px) {
+      .customer-grid,
+      .customer-hero,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .customer-main {
+        padding: 24px 16px;
+      }
+
+      .customer-nav {
+        gap: 12px;
+      }
+
+      .customer-hero {
+        gap: 24px;
+        padding: 16px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="customer-header" th:fragment="header">
+
+  <a class="brand" th:href="@{/}">
+    <svg class="brand-mark">
+      <use href="#i-fog"/>
+    </svg>
+    <span class="brand-name">Fog</span>
+  </a>
+
+  <nav class="customer-nav">
+
+    <a th:href="@{/}">Forside</a>
+
+    <a th:href="@{/request}">Design din carport</a>
+
+    <th:block th:if="${session.currentUser == null}">
+      <a th:href="@{/register}">Opret bruger</a>
+
+      <a class="btn primary" th:href="@{/login}">
+        Log ind
+      </a>
+    </th:block>
+
+    <th:block th:if="${session.currentUser != null}">
+
+      <a th:if="${session.currentUser.role == 'customer'}"
+         th:href="@{/customer/orders}">
+        Mine carporte
+      </a>
+
+      <a th:if="${session.currentUser.role == 'salesperson'}"
+         th:href="@{/dashboard}">
+        Sælgerportal
+      </a>
+
+      <span th:text="${session.currentUser.name}">
+                Brugernavn
+            </span>
+
+      <form th:action="@{/logout}" method="post">
+        <button class="btn primary" type="submit">
+          Log ud
+        </button>
+      </form>
+
+    </th:block>
+  </nav>
+
+</header>
+
+<footer class="customer-footer" th:fragment="footer">
+  <strong>Fog Quickbyg Carporte</strong>
+  <p>Design din carport · Få et tilbud · Følg din ordre</p>
+  <p>Semesterprojekt</p>
+</footer>
+
+<span th:fragment="status(value)"
+      class="badge"
+      th:classappend="${value}"
+      th:switch="${value}">
+    <th:block th:case="'request'">Forespørgsel</th:block>
+    <th:block th:case="'offer_sent'">Tilbud sendt</th:block>
+    <th:block th:case="'paid'">Betalt</th:block>
+    <th:block th:case="'delivered'">Leveret</th:block>
+    <th:block th:case="*">Ukendt status</th:block>
+</span>
+
+<svg th:fragment="preview(width, length)"
+     xmlns="http://www.w3.org/2000/svg"
+     th:attr="viewBox=${'0 0 ' + (length + 160) + ' ' + (width + 160)}"
+     role="img"
+     aria-label="Illustration af carportens grundplan">
+
+  <rect x="80" y="80"
+        th:attr="width=${length},height=${width}"
+        fill="#f4e7d3"
+        stroke="#1f2b3c"
+        stroke-width="3"/>
+
+  <line x1="80" y1="45"
+        th:attr="x2=${length + 80}"
+        y2="45"
+        stroke="#1f2b3c"
+        stroke-width="2"/>
+
+  <text th:attr="x=${80 + length / 2}"
+        y="32"
+        text-anchor="middle"
+        font-size="24"
+        fill="#1f2b3c"
+        th:text="${length + ' cm'}">
+  </text>
+
+  <line x1="45" y1="80"
+        x2="45"
+        th:attr="y2=${width + 80}"
+        stroke="#1f2b3c"
+        stroke-width="2"/>
+
+  <text x="35"
+        th:attr="y=${80 + width / 2},
+                   transform=${'rotate(-90 35 ' + (80 + width / 2) + ')'}"
+        text-anchor="middle"
+        font-size="24"
+        fill="#1f2b3c"
+        th:text="${width + ' cm'}">
+  </text>
+
+  <text th:attr="x=${80 + length / 2},y=${80 + width / 2}"
+        text-anchor="middle"
+        font-size="26"
+        fill="#1f2b3c">
+    Carport
+  </text>
+
+</svg>
+
+</body>
+</html>

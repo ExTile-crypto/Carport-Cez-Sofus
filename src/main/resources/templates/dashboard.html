@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Sælgerdashboard')}">
+  <title>Sælgerdashboard</title>
+</head>
+
+<body>
+
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+
+<header th:replace="~{fragments/seller-layout :: header}"></header>
+
+<aside th:replace="~{fragments/seller-layout :: sidebar('dashboard')}"></aside>
+
+<main class="main">
+
+  <div class="page-head">
+
+    <div>
+
+      <h1>Dashboard</h1>
+
+      <p>
+        Velkommen,
+        <span th:text="${session.currentUser.name}"></span>.
+        Her er dit overblik over carportforretningen.
+      </p>
+
+    </div>
+
+  </div>
+
+  <section class="stats">
+
+    <a class="stat" th:href="@{/orders(status='request')}">
+
+      <svg><use href="#i-layers"/></svg>
+
+      <div>
+        <div class="label">Forespørgsler</div>
+        <div class="value" th:text="${requestCount}">0</div>
+      </div>
+
+    </a>
+
+    <a class="stat" th:href="@{/orders(status='offer_sent')}">
+
+      <svg><use href="#i-file"/></svg>
+
+      <div>
+        <div class="label">Tilbud sendt</div>
+        <div class="value" th:text="${offerCount}">0</div>
+      </div>
+
+    </a>
+
+    <a class="stat" th:href="@{/orders(status='paid')}">
+
+      <svg><use href="#i-check"/></svg>
+
+      <div>
+        <div class="label">Betalte ordrer</div>
+        <div class="value" th:text="${paidCount}">0</div>
+      </div>
+
+    </a>
+
+    <a class="stat" th:href="@{/orders(status='delivered')}">
+
+      <svg><use href="#i-cart"/></svg>
+
+      <div>
+        <div class="label">Leveret</div>
+        <div class="value" th:text="${deliveredCount}">0</div>
+      </div>
+
+    </a>
+
+  </section>
+
+  <section class="card mb-16">
+
+    <div class="card-head">
+
+      <svg><use href="#i-layers"/></svg>
+      Seneste forespørgsler og ordrer
+
+    </div>
+
+    <div class="card-body"
+         th:if="${#lists.isEmpty(recentOrders)}">
+
+      <p class="muted">
+        Der er endnu ikke oprettet nogen ordrer.
+      </p>
+
+    </div>
+
+    <div class="card-body tight"
+         style="overflow-x: auto;"
+         th:unless="${#lists.isEmpty(recentOrders)}">
+
+      <table class="table">
+
+        <thead>
+
+        <tr>
+          <th>Ordrenummer</th>
+          <th>Dato</th>
+          <th>Mål</th>
+          <th>Status</th>
+          <th class="num">Salgspris</th>
+          <th></th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each="order : ${recentOrders}">
+
+          <td th:text="${order.orderId.toString().substring(0, 8)}"></td>
+
+          <td th:text="${order.creationDate.toLocalDate()}"></td>
+
+          <td th:text="${order.width + ' × ' + order.length + ' cm'}"></td>
+
+          <td>
+                        <span th:replace="~{fragments/customer-layout :: status(${order.status})}">
+                        </span>
+          </td>
+
+          <td class="num"
+              th:text="${order.salesPrice != null
+                                  ? order.salesPrice + ' kr.' : '–'}">
+          </td>
+
+          <td>
+
+            <a class="btn sm"
+               th:href="@{/orders/{id}(id=${order.orderId})}">
+
+              <svg><use href="#i-eye"/></svg>
+              Åbn
+
+            </a>
+
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="card-foot">
+
+      <a class="btn primary" th:href="@{/orders}">
+        Se alle ordrer →
+      </a>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <div class="card-head">
+      <svg><use href="#i-info"/></svg>
+      Genveje
+    </div>
+
+    <div class="card-body">
+
+      <div class="row">
+
+        <a class="btn"
+           th:href="@{/orders(status='request')}">
+
+          <svg><use href="#i-layers"/></svg>
+          Behandl forespørgsler
+
+        </a>
+
+        <a class="btn"
+           th:href="@{/orders(status='offer_sent')}">
+
+          <svg><use href="#i-file"/></svg>
+          Se sendte tilbud
+
+        </a>
+
+        <a class="btn" th:href="@{/}">
+
+          <svg><use href="#i-home"/></svg>
+          Besøg kundesiden
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script th:replace="~{fragments/layout :: scripts}"></script>
+
+</body>
+</html>

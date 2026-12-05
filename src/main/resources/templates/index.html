@@ -1,147 +1,133 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Dashboard')}">
-    <meta charset="UTF-8">
-    <title>Dashboard – Fog Carport</title>
-    <link rel="stylesheet" href="../public/css/style.css">
+
+<head th:replace="~{fragments/customer-layout :: head('Forside')}">
+    <title>Fog Carport</title>
 </head>
-<body>
+
+<body class="customer-page">
+
 <svg th:replace="~{fragments/layout :: icons}"></svg>
-<header th:replace="~{fragments/layout :: topbar('Carport projekt')}"></header>
-<aside th:replace="~{fragments/layout :: sidebar('dashboard', 'salesperson')}"></aside>
 
-<main class="main">
+<header th:replace="~{fragments/customer-layout :: header}"></header>
 
-    <div class="page-head">
+<main class="customer-main">
+
+    <section class="customer-hero">
+
         <div>
-            <h1>Carport projekt – Dashboard</h1>
-            <p>Konfigurér, beregn og generér tilbud på en carport</p>
+            <span class="eyebrow">FOG QUICKBYG</span>
+
+            <h1>Din carport.<br>Dine mål.</h1>
+
+            <p>
+                Design en carport, der passer til dit hjem.
+                Vælg dine mål og modtag et skræddersyet tilbud
+                med en tegning og en pris.
+            </p>
+
+            <a class="btn primary" th:href="@{/request}">
+                <svg><use href="#i-carport"/></svg>
+                Design din carport →
+            </a>
         </div>
-    </div>
 
-    <div class="grid">
+        <div class="hero-image">
 
-        <!-- LEFT COLUMN -->
-        <div class="col">
+            <svg viewBox="0 0 480 300"
+                 role="img"
+                 aria-label="Illustration af en carport med fladt tag">
 
-            <!-- Configuration -->
-            <section class="card">
-                <div class="card-head">
-                    <svg><use href="#i-sliders"/></svg>
-                    Carport – Konfiguration
-                </div>
-                <form class="card-body" th:action="@{/calculate}" method="post" id="config-form">
-                    <div class="form-grid">
-                        <div class="field">
-                            <label for="width">Bredde (udvendig)</label>
-                            <div class="control">
-                                <input type="number" id="width" name="width" value="600" min="240" max="600" step="30" required>
-                                <span class="unit">cm</span>
-                            </div>
-                        </div>
-                        <div class="field">
-                            <label for="length">Længde (udvendig)</label>
-                            <div class="control">
-                                <input type="number" id="length" name="length" value="780" min="240" max="780" step="30" required>
-                                <span class="unit">cm</span>
-                            </div>
-                        </div>
+                <path d="M45 100 L270 40 L440 100 L215 160 Z"
+                      fill="#e8d2b3"
+                      stroke="#ffffff"
+                      stroke-width="2"/>
 
-                        <div class="field">
-                            <label for="roof">Tagtype</label>
-                            <div class="control select">
-                                <select id="roof" name="roof">
-                                    <option value="flat" selected>Fladt tag</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="field">
-                            <label for="roofMaterial">Tagplader</label>
-                            <div class="control select">
-                                <select id="roofMaterial" name="roofMaterial">
-                                    <option selected>Plastmo Ecolite blåtonet</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="toolbar">
-                        <button type="submit" class="btn primary"><svg><use href="#i-calc"/></svg> Beregn</button>
-                        <span class="help">Mål i hele cm. Tegning og stykliste opdateres ved beregning.</span>
-                    </div>
-                </form>
-            </section>
+                <path d="M45 100 L215 160 L215 175 L45 115 Z"
+                      fill="#bba17b"
+                      stroke="#ffffff"/>
 
-            <!-- Calculation result -->
-            <section class="card">
-                <div class="card-head">
-                    <svg><use href="#i-calc"/></svg>
-                    Beregningsresultat
-                </div>
-                <ul class="kv" style="padding-top:8px; padding-bottom:8px">
-                    <li><span>Areal (grundplan)</span><span class="v">46,8 m²</span></li>
-                    <li><span>Spær (45 × 195 mm)</span><span class="v">14 stk.</span></li>
-                    <li><span>Spær c/c afstand</span><span class="v">59,7 cm</span></li>
-                    <li><span>Remme (45 × 195 mm)</span><span class="v">4 stk.</span></li>
-                    <li><span>Stolper (97 × 97 mm)</span><span class="v">6 stk.</span></li>
-                    <li><span>Tagplader</span><span class="v">46,8 m²</span></li>
-                    <li><span>Kostpris (materialer)</span><span class="v">12.450,00 kr.</span></li>
-                    <li><span>Dækningsgrad</span><span class="v margin-good">30,8 %</span></li>
-                    <li class="total"><span>Vejledende salgspris (excl. moms)</span><span class="v">17.995,00 kr.</span></li>
-                </ul>
-            </section>
+                <path d="M215 160 L440 100 L440 115 L215 175 Z"
+                      fill="#9e805d"
+                      stroke="#ffffff"/>
+
+                <g stroke="#d9bc95"
+                   stroke-width="12"
+                   stroke-linecap="square">
+                    <line x1="62" y1="120" x2="62" y2="234"/>
+                    <line x1="215" y1="175" x2="215" y2="275"/>
+                    <line x1="420" y1="123" x2="420" y2="223"/>
+                    <line x1="274" y1="135" x2="274" y2="230"/>
+                </g>
+
+                <path d="M20 245 L235 295 L465 230"
+                      fill="none"
+                      stroke="#9caabc"
+                      stroke-width="2"/>
+
+            </svg>
 
         </div>
 
-        <!-- RIGHT COLUMN -->
-        <div class="col">
+    </section>
 
-            <!-- Drawing preview -->
-            <section class="card">
-                <div class="card-head">
-                    <svg><use href="#i-image"/></svg>
-                    Tegning (SVG) – Forhåndsvisning
-                    <div class="right">
-                        <div class="segmented" role="tablist" aria-label="Visning">
-                            <button type="button" class="active">Plan</button>
-                            <button type="button" disabled title="Kommer senere">Side</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="drawing">
-                    <svg th:replace="~{fragments/drawing :: top(600, 780)}"></svg>
-                </div>
-            </section>
+    <section class="customer-section">
 
-            <!-- Help / legend -->
-            <section class="card">
-                <div class="card-head">
-                    <svg><use href="#i-ruler"/></svg>
-                    Sådan læses tegningen
-                </div>
-                <div class="card-body">
-                    <div class="details">
-                        <div><dt>Spær</dt><dd>Lyse tværgående brædder. Ét i hver ende, resten jævnt fordelt (maks. 60 cm).</dd></div>
-                        <div><dt>Remme</dt><dd>De to lange brædder langs siderne. Sadles ned i stolperne.</dd></div>
-                        <div><dt>Stolper</dt><dd>Mørke firkanter på remmene. 97 × 97 mm, 90 cm i jorden.</dd></div>
-                        <div><dt>Hulbånd</dt><dd>De stiplede diagonaler. Vindkryds oven på spærene.</dd></div>
-                    </div>
-                </div>
-            </section>
+        <h2 style="text-align: center;">
+            Sådan fungerer det
+        </h2>
+
+        <div class="feature-grid">
+
+            <article class="card feature-card">
+                <svg><use href="#i-ruler"/></svg>
+                <h3>1. Vælg dine mål</h3>
+                <p>
+                    Vælg den bredde og længde,
+                    der passer til dit hjem.
+                </p>
+            </article>
+
+            <article class="card feature-card">
+                <svg><use href="#i-send"/></svg>
+                <h3>2. Send forespørgsel</h3>
+                <p>
+                    Send dine ønsker til en sælger,
+                    som kan gennemgå din carport.
+                </p>
+            </article>
+
+            <article class="card feature-card">
+                <svg><use href="#i-file"/></svg>
+                <h3>3. Modtag dit tilbud</h3>
+                <p>
+                    Følg din forespørgsel og se dit tilbud
+                    på din personlige kundeside.
+                </p>
+            </article>
 
         </div>
-    </div>
 
-    <!-- Bottom actions -->
-    <div class="toolbar">
-        <button type="reset" form="config-form" class="btn"><svg><use href="#i-reset"/></svg> Nulstil</button>
-        <span class="push"></span>
-        <button type="button" class="btn"><svg><use href="#i-save"/></svg> Gem som kladde</button>
-        <a class="btn" th:href="@{/drawing.svg(width=600,length=780)}" href="#"><svg><use href="#i-download"/></svg> Download tegning (SVG)</a>
-        <a class="btn primary" th:href="@{/request}" href="request.html"><svg><use href="#i-cart"/></svg> Opret forespørgsel</a>
-    </div>
+    </section>
+
+    <section class="card customer-section"
+             style="padding: 32px; text-align: center;">
+
+        <h2>Klar til at designe din carport?</h2>
+
+        <p class="muted" style="margin-bottom: 20px;">
+            Kom i gang med din forespørgsel.
+        </p>
+
+        <a class="btn primary" th:href="@{/request}">
+            Kom i gang →
+        </a>
+
+    </section>
 
 </main>
 
-<script th:replace="~{fragments/layout :: scripts}" src="../public/js/app.js"></script>
+<footer th:replace="~{fragments/customer-layout :: footer}"></footer>
+
 </body>
 </html>

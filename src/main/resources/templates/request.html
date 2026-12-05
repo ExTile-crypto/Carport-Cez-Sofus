@@ -1,183 +1,378 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Ny carport')}">
-    <meta charset="UTF-8">
-    <title>Ny carport – Fog Carport</title>
-    <link rel="stylesheet" href="../public/css/style.css">
-</head>
-<body>
-<svg th:replace="~{fragments/layout :: icons}"></svg>
-<header th:replace="~{fragments/layout :: topbar('Carport projekt')}"></header>
-<aside th:replace="~{fragments/layout :: sidebar('new', ${role})}"></aside>
 
-<main class="main">
+<head th:replace="~{fragments/customer-layout :: head('Design din carport')}">
+    <title>Design din carport</title>
+</head>
+
+<body class="customer-page">
+
+<svg th:replace="~{fragments/layout :: icons}"></svg>
+
+<header th:replace="~{fragments/customer-layout :: header}"></header>
+
+<main class="customer-main">
 
     <div class="page-head">
         <div>
-            <h1>Ny carport – Forespørgsel</h1>
-            <p>Indtast mål og kontaktoplysninger. Du får en tegning og en pris retur.</p>
+            <h1>Design din carport</h1>
+            <p>Vælg dine mål og få et skræddersyet tilbud.</p>
         </div>
     </div>
 
     <form th:action="@{/request}" method="post">
-        <div class="grid grid-wide">
 
-            <!-- LEFT: form -->
+        <div class="customer-grid">
+
             <div class="col">
 
+                <div class="notice warn" th:if="${error != null}">
+                    <svg><use href="#i-info"/></svg>
+                    <span th:text="${error}"></span>
+                </div>
+
                 <section class="card">
+
                     <div class="card-head">
                         <svg><use href="#i-sliders"/></svg>
                         Carportens mål
                     </div>
+
                     <div class="card-body">
+
                         <div class="form-grid">
+
                             <div class="field">
-                                <label for="width">Bredde (udvendig)</label>
+                                <label for="width">
+                                    Bredde
+                                </label>
+
                                 <div class="control select">
                                     <select id="width" name="width" required>
-                                        <option value="">Vælg bredde</option>
-                                        <option value="240">240 cm</option>
-                                        <option value="270">270 cm</option>
-                                        <option value="300">300 cm</option>
-                                        <option value="330">330 cm</option>
-                                        <option value="360">360 cm</option>
-                                        <option value="390">390 cm</option>
-                                        <option value="420">420 cm</option>
-                                        <option value="450">450 cm</option>
-                                        <option value="480">480 cm</option>
-                                        <option value="510">510 cm</option>
-                                        <option value="540">540 cm</option>
-                                        <option value="570">570 cm</option>
-                                        <option value="600" selected>600 cm</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="field">
-                                <label for="length">Længde (udvendig)</label>
-                                <div class="control select">
-                                    <select id="length" name="length" required>
-                                        <option value="">Vælg længde</option>
-                                        <option value="240">240 cm</option>
-                                        <option value="270">270 cm</option>
-                                        <option value="300">300 cm</option>
-                                        <option value="330">330 cm</option>
-                                        <option value="360">360 cm</option>
-                                        <option value="390">390 cm</option>
-                                        <option value="420">420 cm</option>
-                                        <option value="450">450 cm</option>
-                                        <option value="480">480 cm</option>
-                                        <option value="510">510 cm</option>
-                                        <option value="540">540 cm</option>
-                                        <option value="570">570 cm</option>
-                                        <option value="600">600 cm</option>
-                                        <option value="630">630 cm</option>
-                                        <option value="660">660 cm</option>
-                                        <option value="690">690 cm</option>
-                                        <option value="720">720 cm</option>
-                                        <option value="750">750 cm</option>
-                                        <option value="780" selected>780 cm</option>
+
+                                        <option th:each="n : ${#numbers.sequence(240, 600, 30)}"
+                                                th:value="${n}"
+                                                th:text="${n + ' cm'}"
+                                                th:selected="${n == 600}">
+                                        </option>
+
                                     </select>
                                 </div>
                             </div>
 
                             <div class="field">
-                                <label for="roof">Tagtype</label>
+                                <label for="length">
+                                    Længde
+                                </label>
+
                                 <div class="control select">
-                                    <select id="roof" name="roof">
-                                        <option value="flat" selected>Fladt tag</option>
+                                    <select id="length" name="length" required>
+
+                                        <option th:each="n : ${#numbers.sequence(240, 780, 30)}"
+                                                th:value="${n}"
+                                                th:text="${n + ' cm'}"
+                                                th:selected="${n == 780}">
+                                        </option>
+
                                     </select>
                                 </div>
-                                <span class="help">Vi tilbyder i øjeblikket kun fladt tag.</span>
                             </div>
 
                             <div class="field span-2">
-                                <label for="remarks">Bemærkninger (valgfrit)</label>
-                                <textarea class="textarea" id="remarks" name="remarks" placeholder="F.eks. ønsker om placering, adgangsforhold m.m."></textarea>
+
+                                <label for="roof">Tagtype</label>
+
+                                <div class="control select">
+                                    <select id="roof" name="roof">
+                                        <option value="flat">Fladt tag</option>
+                                    </select>
+                                </div>
+
+                                <span class="help">
+                                    Vi tilbyder carporte med fladt tag.
+                                </span>
+
                             </div>
+
                         </div>
+
                     </div>
                 </section>
 
                 <section class="card">
+
                     <div class="card-head">
                         <svg><use href="#i-user"/></svg>
-                        Kontaktoplysninger
+                        Dine oplysninger
                     </div>
+
                     <div class="card-body">
-                        <div class="form-grid">
-                            <div class="field">
-                                <label for="name">Navn</label>
-                                <div class="control"><input type="text" id="name" name="name" autocomplete="name" required></div>
+
+                        <div th:if="${session.currentUser == null}">
+
+                            <p class="muted">
+                                Log ind eller opret en bruger for at
+                                sende din forespørgsel og følge dit tilbud.
+                            </p>
+
+                            <div class="toolbar">
+
+                                <a class="btn primary"
+                                   th:href="@{/login}">
+                                    Log ind
+                                </a>
+
+                                <a class="btn"
+                                   th:href="@{/register}">
+                                    Opret bruger
+                                </a>
+
                             </div>
-                            <div class="field">
-                                <label for="email">E-mail</label>
-                                <div class="control"><input type="email" id="email" name="email" autocomplete="email" required></div>
-                            </div>
-                            <div class="field">
-                                <label for="phone">Telefon</label>
-                                <div class="control"><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
-                            </div>
-                            <div class="field">
-                                <label for="address">Adresse</label>
-                                <div class="control"><input type="text" id="address" name="address" autocomplete="street-address"></div>
-                            </div>
-                            <div class="field">
-                                <label for="zip">Postnr.</label>
-                                <div class="control"><input type="text" id="zip" name="zip" inputmode="numeric" pattern="[0-9]{4}" autocomplete="postal-code"></div>
-                            </div>
-                            <div class="field">
-                                <label for="password">Adgangskode</label>
-                                <div class="control"><input type="password" id="password" name="password" autocomplete="new-password" required></div>
-                                <span class="help">Bruges til at logge ind og følge din forespørgsel.</span>
-                            </div>
+
                         </div>
+
+                        <div th:if="${session.currentUser != null
+                                      and session.currentUser.role == 'customer'}">
+
+                            <dl class="details">
+
+                                <div>
+                                    <dt>Navn</dt>
+                                    <dd th:text="${session.currentUser.name}"></dd>
+                                </div>
+
+                                <div>
+                                    <dt>E-mail</dt>
+                                    <dd th:text="${session.currentUser.email}"></dd>
+                                </div>
+
+                            </dl>
+
+                        </div>
+
+                        <div th:if="${session.currentUser != null
+                                      and session.currentUser.role == 'salesperson'}">
+                            <p>Du er logget ind som sælger.</p>
+
+                            <a class="btn mt-16" th:href="@{/dashboard}">
+                                Gå til sælgerportalen
+                            </a>
+                        </div>
+
                     </div>
-                    <div class="card-foot">
-                        <a class="btn" th:href="@{/}" href="index.html"><svg><use href="#i-back"/></svg> Annullér</a>
-                        <span class="push" style="margin-left:auto"></span>
-                        <button type="submit" class="btn primary"><svg><use href="#i-send"/></svg> Send forespørgsel</button>
-                    </div>
+
                 </section>
+
+                <div class="toolbar"
+                     th:if="${session.currentUser != null
+                             and session.currentUser.role == 'customer'}">
+
+                    <a class="btn" th:href="@{/}">
+                        Annullér
+                    </a>
+
+                    <span class="push"></span>
+
+                    <button class="btn primary" type="submit">
+                        <svg><use href="#i-send"/></svg>
+                        Send forespørgsel
+                    </button>
+
+                </div>
 
             </div>
 
-            <!-- RIGHT: info -->
             <div class="col">
-                <section class="card">
-                    <div class="card-head">
-                        <svg><use href="#i-info"/></svg>
-                        Sådan foregår det
-                    </div>
-                    <div class="card-body">
-                        <div class="stepper" style="padding:0; flex-direction:column; align-items:stretch; gap:14px">
-                            <div class="step current"><span class="n">1</span> Du sender en forespørgsel med mål og kontaktinfo.</div>
-                            <div class="step"><span class="n">2</span> En sælger gennemgår den og sender et tilbud.</div>
-                            <div class="step"><span class="n">3</span> Du ser tegning og pris på din side.</div>
-                            <div class="step"><span class="n">4</span> Når ordren er betalt, får du den fulde stykliste.</div>
-                        </div>
-                    </div>
-                </section>
 
                 <section class="card">
+
                     <div class="card-head">
                         <svg><use href="#i-image"/></svg>
-                        Eksempel på tegning
+                        Din carport
                     </div>
-                    <div class="drawing drawing-sm">
-                        <svg th:replace="~{fragments/drawing :: top(600, 780)}"></svg>
+
+                    <div class="drawing">
+
+                        <svg viewBox="0 0 420 310"
+                             role="img"
+                             aria-label="Forhåndsvisning af carportens mål">
+
+                            <rect id="roof-preview"
+                                  x="80"
+                                  y="55"
+                                  width="260"
+                                  height="200"
+                                  fill="#f4e7d3"
+                                  stroke="#1f2b3c"
+                                  stroke-width="2"/>
+
+                            <line id="length-line"
+                                  x1="80" y1="38"
+                                  x2="340" y2="38"
+                                  stroke="#1f2b3c"/>
+
+                            <line id="width-line"
+                                  x1="60" y1="55"
+                                  x2="60" y2="255"
+                                  stroke="#1f2b3c"/>
+
+                            <text id="length-label"
+                                  x="210" y="28"
+                                  text-anchor="middle"
+                                  font-size="15"
+                                  fill="#1f2b3c">
+                                780 cm
+                            </text>
+
+                            <text id="width-label"
+                                  x="25" y="155"
+                                  transform="rotate(-90 25 155)"
+                                  text-anchor="middle"
+                                  font-size="15"
+                                  fill="#1f2b3c">
+                                600 cm
+                            </text>
+
+                            <text x="210" y="160"
+                                  text-anchor="middle"
+                                  font-size="18"
+                                  fill="#1f2b3c">
+                                Carport
+                            </text>
+
+                        </svg>
+
                     </div>
+
+                    <div class="card-body">
+
+                        <ul class="kv">
+
+                            <li>
+                                <span>Bredde</span>
+                                <strong id="selected-width">600 cm</strong>
+                            </li>
+
+                            <li>
+                                <span>Længde</span>
+                                <strong id="selected-length">780 cm</strong>
+                            </li>
+
+                            <li>
+                                <span>Tagtype</span>
+                                <strong>Fladt tag</strong>
+                            </li>
+
+                            <li>
+                                <span>Samlet areal</span>
+                                <strong id="area">46,8 m²</strong>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
                     <div class="card-foot">
-                        <span class="help">Tegningen viser carporten set fra oven. Du modtager din egen tegning med tilbuddet.</span>
+                        <span class="help">
+                            Illustrativ målskitse – ikke en færdig konstruktionstegning.
+                        </span>
                     </div>
+
                 </section>
+
+                <div class="notice info">
+
+                    <svg><use href="#i-info"/></svg>
+
+                    <div>
+                        <strong>Hvad sker der nu?</strong>
+
+                        <p style="margin-top: 5px;">
+                            En sælger gennemgår din forespørgsel.
+                            Du kan følge dens status under Mine carporte.
+                        </p>
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
+
     </form>
 
 </main>
 
-<script th:replace="~{fragments/layout :: scripts}" src="../public/js/app.js"></script>
+<footer th:replace="~{fragments/customer-layout :: footer}"></footer>
+
+<script>
+    const widthInput = document.getElementById("width");
+    const lengthInput = document.getElementById("length");
+
+    function updatePreview() {
+
+        const width = Number(widthInput.value);
+        const length = Number(lengthInput.value);
+
+        const scale = Math.min(280 / length, 210 / width);
+
+        const drawingWidth = length * scale;
+        const drawingHeight = width * scale;
+
+        const x = (420 - drawingWidth) / 2;
+        const y = (310 - drawingHeight) / 2;
+
+        const roof = document.getElementById("roof-preview");
+
+        roof.setAttribute("x", x);
+        roof.setAttribute("y", y);
+        roof.setAttribute("width", drawingWidth);
+        roof.setAttribute("height", drawingHeight);
+
+        const lengthLine = document.getElementById("length-line");
+
+        lengthLine.setAttribute("x1", x);
+        lengthLine.setAttribute("x2", x + drawingWidth);
+        lengthLine.setAttribute("y1", y - 12);
+        lengthLine.setAttribute("y2", y - 12);
+
+        const widthLine = document.getElementById("width-line");
+
+        widthLine.setAttribute("x1", x - 12);
+        widthLine.setAttribute("x2", x - 12);
+        widthLine.setAttribute("y1", y);
+        widthLine.setAttribute("y2", y + drawingHeight);
+
+        const lengthLabel = document.getElementById("length-label");
+
+        lengthLabel.setAttribute("y", y - 22);
+        lengthLabel.textContent = length + " cm";
+
+        const widthLabel = document.getElementById("width-label");
+
+        const labelX = x - 24;
+
+        widthLabel.setAttribute("x", labelX);
+        widthLabel.setAttribute("transform",
+            "rotate(-90 " + labelX + " 155)");
+
+        widthLabel.textContent = width + " cm";
+
+        document.getElementById("selected-width").textContent =
+            width + " cm";
+
+        document.getElementById("selected-length").textContent =
+            length + " cm";
+
+        document.getElementById("area").textContent =
+            (width * length / 10000).toLocaleString("da-DK") + " m²";
+    }
+
+    widthInput.addEventListener("change", updatePreview);
+    lengthInput.addEventListener("change", updatePreview);
+
+    updatePreview();
+</script>
+
 </body>
 </html>

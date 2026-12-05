@@ -1,177 +1,237 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Min carport')}">
-    <meta charset="UTF-8">
-    <title>Min carport – Fog Carport</title>
-    <link rel="stylesheet" href="../public/css/style.css">
+
+<head th:replace="~{fragments/customer-layout :: head('Min carport')}">
+    <title>Min carport</title>
 </head>
-<body>
+
+<body class="customer-page">
+
 <svg th:replace="~{fragments/layout :: icons}"></svg>
-<header th:replace="~{fragments/layout :: topbar('Mine carporte')}"></header>
-<aside th:replace="~{fragments/layout :: sidebar('mine', 'customer')}"></aside>
 
-<main class="main">
+<header th:replace="~{fragments/customer-layout :: header}"></header>
 
-    <div class="page-head">
+<main class="customer-main">
+
+    <a class="muted" th:href="@{/customer/orders}">
+        ← Tilbage til mine carporte
+    </a>
+
+    <div class="page-head mt-16">
+
         <div>
-            <h1>Din carport – 600 × 780 cm</h1>
-            <p>Forespørgsel sendt 27.11.2026. Her kan du følge status og se dit tilbud.</p>
+
+            <h1>Din carport</h1>
+
+            <p th:text="${'Ordre ' + order.orderId.toString().substring(0, 8)}"></p>
+
         </div>
+
         <div class="actions">
-            <span class="badge offer_sent" style="font-size:15px; padding:8px 14px">Tilbud sendt</span>
+
+            <span th:replace="~{fragments/customer-layout :: status(${order.status})}">
+            </span>
+
         </div>
+
     </div>
 
-    <!-- Status stepper -->
     <section class="card mb-16">
-        <div class="stepper">
-            <div class="step done"><span class="n"><svg width="16" height="16"><use href="#i-check"/></svg></span> Forespørgsel modtaget</div>
-            <span class="step-line done"></span>
-            <div class="step current"><span class="n">2</span> Tilbud sendt</div>
-            <span class="step-line"></span>
-            <div class="step"><span class="n">3</span> Betalt</div>
-            <span class="step-line"></span>
-            <div class="step"><span class="n">4</span> Leveret</div>
+
+        <div class="card-head">
+            <svg><use href="#i-check"/></svg>
+            Din ordres status
         </div>
+
+        <div class="stepper"
+             style="flex-wrap: wrap; gap: 12px;">
+
+            <div class="step"
+                 th:classappend="${order.status == 'request' ? 'current' : 'done'}">
+
+                <span class="n">1</span>
+                Forespørgsel
+
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step"
+                 th:classappend="${order.status == 'offer_sent' ? 'current'
+                                  : (order.status == 'paid' or order.status == 'delivered')
+                                  ? 'done' : ''}">
+
+                <span class="n">2</span>
+                Tilbud
+
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step"
+                 th:classappend="${order.status == 'paid' ? 'current'
+                                  : order.status == 'delivered' ? 'done' : ''}">
+
+                <span class="n">3</span>
+                Betalt
+
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step"
+                 th:classappend="${order.status == 'delivered' ? 'done' : ''}">
+
+                <span class="n">4</span>
+                Leveret
+
+            </div>
+
+        </div>
+
     </section>
 
-    <div class="grid grid-wide">
+    <div class="customer-grid">
 
-        <!-- LEFT -->
+        <section class="card">
+
+            <div class="card-head">
+                <svg><use href="#i-image"/></svg>
+                Din carport
+            </div>
+
+            <div class="drawing">
+
+                <svg th:replace="~{fragments/customer-layout :: preview(${order.width}, ${order.length})}">
+                </svg>
+
+            </div>
+
+            <div class="card-foot">
+                <span class="help">Illustrativ målskitse</span>
+            </div>
+
+        </section>
+
         <div class="col">
 
             <section class="card">
-                <div class="card-head">
-                    <svg><use href="#i-image"/></svg>
-                    Tegning – set fra oven
-                    <div class="right">
-                        <a class="btn sm" th:href="@{/customer/orders/{id}/drawing.svg(id='demo')}" href="#"><svg><use href="#i-download"/></svg> Download SVG</a>
-                    </div>
-                </div>
-                <div class="drawing">
-                    <svg th:replace="~{fragments/drawing :: top(600, 780)}"></svg>
-                </div>
-            </section>
 
-            <!-- Parts list: locked until paid -->
-            <section class="card" th:if="${order == null or !(order.status == 'paid' or order.status == 'delivered')}">
                 <div class="card-head">
-                    <svg><use href="#i-lock"/></svg>
-                    Stykliste
+                    <svg><use href="#i-ruler"/></svg>
+                    Carportens information
                 </div>
+
                 <div class="card-body">
-                    <div class="notice locked">
-                        <svg><use href="#i-lock"/></svg>
-                        <span>Den fulde stykliste med alle materialer og mængder bliver tilgængelig her, når ordren er betalt.
-                              Indtil da kan du se tegningen og prisen, når din sælger har sendt tilbuddet.</span>
-                    </div>
+
+                    <ul class="kv">
+
+                        <li>
+                            <span>Bredde</span>
+                            <strong th:text="${order.width + ' cm'}"></strong>
+                        </li>
+
+                        <li>
+                            <span>Længde</span>
+                            <strong th:text="${order.length + ' cm'}"></strong>
+                        </li>
+
+                        <li>
+                            <span>Tagtype</span>
+                            <strong>Fladt tag</strong>
+                        </li>
+
+                    </ul>
+
                 </div>
+
             </section>
 
-            <!-- Parts list: visible when paid (rendered by Thymeleaf only) -->
-            <section class="card" th:if="${order != null and (order.status == 'paid' or order.status == 'delivered')}">
+            <section class="card">
+
+                <div class="card-head">
+                    <svg><use href="#i-file"/></svg>
+                    Dit tilbud
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${order.status == 'request'}">
+
+                        <div class="notice info">
+
+                            <svg><use href="#i-info"/></svg>
+
+                            <div>
+                                <strong>Afventer tilbud</strong>
+                                <p>En sælger skal gennemgå din forespørgsel.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div th:if="${order.status != 'request'}">
+
+                        <p class="muted">Tilbudspris</p>
+
+                        <h2 style="font-size: 32px; color: var(--orange-dark);
+                                   margin: 12px 0;"
+                            th:text="${order.salesPrice != null
+                                      ? order.salesPrice + ' kr.'
+                                      : 'Pris ikke registreret'}">
+                        </h2>
+
+                        <span th:replace="~{fragments/customer-layout :: status(${order.status})}">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="card">
+
                 <div class="card-head">
                     <svg><use href="#i-list"/></svg>
                     Stykliste
                 </div>
-                <div class="card-body tight">
-                    <table class="table">
-                        <thead>
-                        <tr><th>Materiale</th><th class="num">Længde</th><th class="num">Antal</th><th>Enhed</th><th>Beskrivelse</th></tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="line : ${orderLines}">
-                            <td th:text="${line.materialName}">97×97 mm trykimp. stolpe</td>
-                            <td class="num" th:text="${line.length != null} ? ${line.length} + ' cm' : '–'">300 cm</td>
-                            <td class="num" th:text="${line.quantity}">6</td>
-                            <td th:text="${line.unit}">stk</td>
-                            <td class="muted" th:text="${line.description}">Stolper nedgraves 90 cm i jord</td>
-                        </tr>
-                        </tbody>
-                    </table>
+
+                <div class="card-body">
+
+                    <div class="notice locked"
+                         th:if="${order.status != 'paid'
+                                 and order.status != 'delivered'}">
+
+                        <svg><use href="#i-lock"/></svg>
+
+                        <span>
+                            Styklisten frigives først, når ordren er betalt.
+                        </span>
+
+                    </div>
+
+                    <p class="muted"
+                       th:if="${order.status == 'paid'
+                               or order.status == 'delivered'}">
+
+                        Ordren er betalt. Visning af den gemte stykliste
+                        mangler endnu at blive tilkoblet.
+
+                    </p>
+
                 </div>
+
             </section>
 
         </div>
 
-        <!-- RIGHT -->
-        <div class="col">
-
-            <!-- Offer: waiting for salesperson review -->
-            <section class="card" th:if="${order != null and order.status == 'request'}">
-                <div class="card-head">
-                    <svg><use href="#i-file"/></svg>
-                    Dit tilbud
-                </div>
-                <div class="card-body">
-                    <div class="notice">
-                        <svg><use href="#i-info"/></svg>
-                        <span>En sælger gennemgår din forespørgsel. Du får en pris her, når tilbuddet er sendt.</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Offer: price shown once the salesperson has sent it -->
-            <section class="card" th:if="${order == null or order.status != 'request'}">
-                <div class="card-head">
-                    <svg><use href="#i-file"/></svg>
-                    Dit tilbud
-                </div>
-                <div class="card-body">
-                    <div class="price-box">
-                        <div class="price-row">
-                            <span class="lbl">Carport</span>
-                            <span class="val">600 × 780 cm, fladt tag</span>
-                        </div>
-                        <div class="price-row">
-                            <span class="lbl">Pris excl. moms</span>
-                            <span class="val">17.995,00 kr.</span>
-                        </div>
-                        <div class="price-row">
-                            <span class="lbl">Moms (25 %)</span>
-                            <span class="val">4.498,75 kr.</span>
-                        </div>
-                        <div class="price-row big">
-                            <span class="lbl">Pris i alt</span>
-                            <span class="val">22.493,75 kr.</span>
-                        </div>
-                    </div>
-                    <div class="toolbar">
-                        <button type="button" class="btn primary block"><svg><use href="#i-check"/></svg> Acceptér tilbud</button>
-                    </div>
-                    <p class="help mt-16">Betaling foregår ved henvendelse til din sælger. Når betalingen er registreret, frigives styklisten.</p>
-                </div>
-            </section>
-
-            <section class="card">
-                <div class="card-head">
-                    <svg><use href="#i-user"/></svg>
-                    Din sælger
-                </div>
-                <div class="card-body">
-                    <dl class="details">
-                        <div><dt>Navn</dt><dd>Demo Bruger</dd></div>
-                        <div><dt>Telefon</dt><dd>+45 45 87 00 00</dd></div>
-                        <div style="grid-column:span 2"><dt>E-mail</dt><dd>carport@johannesfog.dk</dd></div>
-                    </dl>
-                </div>
-            </section>
-
-            <section class="card">
-                <div class="card-head">
-                    <svg><use href="#i-help"/></svg>
-                    Spørgsmål?
-                </div>
-                <div class="card-body">
-                    <p class="muted">Har du ændringer til mål eller redskabsrum, så kontakt din sælger. Vi laver et nyt tilbud med opdateret tegning.</p>
-                </div>
-            </section>
-
-        </div>
     </div>
 
 </main>
 
-<script th:replace="~{fragments/layout :: scripts}" src="../public/js/app.js"></script>
+<footer th:replace="~{fragments/customer-layout :: footer}"></footer>
+
 </body>
 </html>
