@@ -9,6 +9,8 @@ import java.util.Comparator;
 import java.util.List;
 
 public class BeamCalc {
+
+    //Remme
     private static final String BEAM_TYPE = "SPAERTRAE";
 
     List<Material> beamList = new ArrayList<>();
@@ -46,6 +48,10 @@ public class BeamCalc {
         List<OrderLine> lines = new ArrayList<>();
         lines.add(new OrderLine(pick.getMaterialId(), quantity,"remme"));
         return lines;
+    }
+    public boolean hasJoint(int carportLengthCm){
+        return carportLengthCm > beamList.get(beamList.size() - 1).getLength();
+
     }
 
 

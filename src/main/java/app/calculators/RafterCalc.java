@@ -10,6 +10,8 @@ import java.util.List;
 
 public class RafterCalc {
     // Spær
+
+    //Antagelse
     private static final int max_spacing_Cm = 50;
     private static final String RAFTER_TYPE = "SPAERTRAE";
 

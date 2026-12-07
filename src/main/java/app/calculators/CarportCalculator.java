@@ -10,15 +10,32 @@ import java.util.List;
 public class CarportCalculator {
     private final List<Material> materials;
 
+
     public CarportCalculator(List<Material> materials){
         this.materials = materials;
     }
 
-    public List<OrderLine> calcPartsList(int widthCm, int length){
+    public List<OrderLine> calcPartsList(int widthCm, int lengthCm){
         List<OrderLine> lines = new ArrayList<>();
-        lines.addAll(new BeamCalc(materials).calcBeams(length));
-        lines.addAll(new RafterCalc(materials).calcRafter(widthCm,length));
-        lines.addAll(new PostCalc(materials).calcPosts(length));
+
+        BeamCalc beamCalc = new BeamCalc(materials);
+        RafterCalc rafterCalc = new RafterCalc(materials);
+        PostCalc postCalc = new PostCalc(materials);
+        BeslagCalc beslagCalc = new BeslagCalc(materials);
+        BoltCalc boltCalc = new BoltCalc(materials);
+
+
+        lines.addAll(beamCalc.calcBeams(lengthCm));
+        boolean hasJoint = beamCalc.hasJoint(lengthCm);
+
+        lines.addAll(postCalc.calcPosts(lengthCm, hasJoint));
+        int postCount = postCalc.calcPostsRow(lengthCm,hasJoint)*2;
+
+        lines.addAll(rafterCalc.calcRafter(widthCm, lengthCm));
+        int rafterCount = rafterCalc.rafterCount(lengthCm);
+
+        lines.addAll(beslagCalc.calcBeslag(rafterCount));
+        lines.addAll(boltCalc.calcBolt(postCount,hasJoint));
 
 
         return lines;
