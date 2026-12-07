@@ -9,6 +9,8 @@ import java.util.Comparator;
 import java.util.List;
 
 public class BeamCalc {
+
+    //Remme
     private static final String BEAM_TYPE = "SPAERTRAE";
 
     List<Material> beamList = new ArrayList<>();

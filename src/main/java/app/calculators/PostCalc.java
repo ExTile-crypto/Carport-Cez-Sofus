@@ -10,8 +10,12 @@ import java.util.List;
 public class PostCalc {
 
     private static final String POST_TYPE = "STOLPE";
+
+    //Antagelse
     private static final int MAX_DISTANCE_CM = 300;
+    //Antagelse
     private static final int FRONT_OVERHANG_CM = 100;
+    //Antagelse
     private static final int BACK_OVERHANG_CM = 30;
     private static final int ROWS = 2;
     private final Material post;
