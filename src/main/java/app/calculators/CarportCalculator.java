@@ -23,6 +23,7 @@ public class CarportCalculator {
         PostCalc postCalc = new PostCalc(materials);
         BeslagCalc beslagCalc = new BeslagCalc(materials);
         BoltCalc boltCalc = new BoltCalc(materials);
+        SternCalc sternCalc = new SternCalc(materials);
 
 
         lines.addAll(beamCalc.calcBeams(lengthCm));
@@ -36,6 +37,8 @@ public class CarportCalculator {
 
         lines.addAll(beslagCalc.calcBeslag(rafterCount));
         lines.addAll(boltCalc.calcBolt(postCount,hasJoint));
+
+        lines.addAll(sternCalc.calcStern(widthCm, lengthCm));
 
 
         return lines;

@@ -25,7 +25,6 @@ public class SternCalc {
             }
             overstern.sort(Comparator.comparingInt(Material::getLength));
             understern.sort(Comparator.comparingInt(Material::getLength));
-
     }
 
     private OrderLine coverEdges(int lengthCm, int edgeCount, List<Material> Stern, String description){
