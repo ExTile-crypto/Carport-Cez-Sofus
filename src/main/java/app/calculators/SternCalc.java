@@ -28,17 +28,38 @@ public class SternCalc {
 
     }
 
+    private OrderLine coverEdges(int lengthCm, int edgeCount, List<Material> Stern, String description){
+        int longest = Stern.getLast().getLength();
+
+        int boardPerEdge = lengthCm / longest;
+
+        int lengthPerBoardCm = lengthCm / boardPerEdge;
+
+        Material pick = null;
+        for (Material m : Stern){
+            if(m.getLength() >= lengthPerBoardCm){
+                pick = m;
+                break;
+            }
+        }
+        return new OrderLine(pick.getMaterialId(), boardPerEdge * edgeCount, description);
+    }
+
+
     public List<OrderLine> calcStern(int carportWidthCm, int carportlengthCm){
         List<OrderLine> lines = new ArrayList<>();
 
+        // Forside og bagside stern. Kun overstern i forenden.
+        lines.add(coverEdges(carportWidthCm, 2, understern, "Understern til forside og bagside"));
+        lines.add(coverEdges(carportWidthCm, 1, overstern, "Understern til forside og bagside"));
 
+        // Stern i siderne.
+        lines.add(coverEdges(carportlengthCm, 2, understern, "Understern til siderne"));
+        lines.add(coverEdges(carportlengthCm, 2, overstern, "Overstern til siderne"));
+
+        return lines;
     }
 
 
-    private OrderLine coverEdges(int lengthCm, List<Material> Stern, String description){
-        Material stern = null;
-
-
-    }
 
 }
