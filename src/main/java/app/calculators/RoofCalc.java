@@ -9,7 +9,10 @@ import java.util.List;
 
 public class RoofCalc {
     private static final String ROOF_TYPE = "TAGPLADE";
+
+
     private static final int COVER_WIDTH_CM = 100;
+    private static final int OVERLAP_LENGTH_CM = 20;
 
 
 
@@ -40,16 +43,19 @@ public class RoofCalc {
     }
 
     public List<OrderLine> calcRoof(int carportWidthCm, int carportLengthCm){
-        int rows = carportWidthCm / COVER_WIDTH_CM;
-
+        int rows = rows(carportWidthCm);
         Material longest = sheets.getLast();
         List<OrderLine> lines = new ArrayList<>();
 
         if(carportLengthCm <= longest.getLength()){
-            Material sheet = shortestFit(carportLengthCm) ;
-
+            Material sheet = shortestFit(carportLengthCm);
+            lines.add(new OrderLine(sheet.getMaterialId(), rows, "Tagplader"));
+        } else {
+            int restCm = carportLengthCm - longest.getLength() + OVERLAP_LENGTH_CM;
+            Material second = shortestFit(restCm);
+            lines.add(new OrderLine(longest.getMaterialId(), rows, "Tagplader"));
+            lines.add(new OrderLine(longest.getMaterialId(), rows, "Tagplader"));
         }
-
 
         return lines;
     }
