@@ -24,6 +24,7 @@ public class CarportCalculator {
         BeslagCalc beslagCalc = new BeslagCalc(materials);
         BoltCalc boltCalc = new BoltCalc(materials);
         SternCalc sternCalc = new SternCalc(materials);
+        SkrueCalc skrueCalc = new SkrueCalc(materials);
 
 
         lines.addAll(beamCalc.calcBeams(lengthCm));
@@ -39,6 +40,8 @@ public class CarportCalculator {
         lines.addAll(boltCalc.calcBolt(postCount,hasJoint));
 
         lines.addAll(sternCalc.calcStern(widthCm, lengthCm));
+
+        lines.addAll(skrueCalc.calcSkrue(widthCm,lengthCm));
 
 
         return lines;
