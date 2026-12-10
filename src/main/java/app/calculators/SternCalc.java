@@ -10,8 +10,11 @@ import java.util.List;
 public class SternCalc {
     private static final String OVER_STERN_TYPE = "OVERSTERN";
     private static final String UNDER_STERN_TYPE = "UNDERSTERN";
+    private static final String VAND_BRAEDT = "VANDBRAEDT";
+
     List<Material> overstern = new ArrayList<>();
     List<Material> understern = new ArrayList<>();
+    List<Material> vandbraedt = new ArrayList<>();
 
     public SternCalc(List<Material> materials){
 
@@ -22,9 +25,13 @@ public class SternCalc {
                 if(m.getType()!=null && m.getType().equals(UNDER_STERN_TYPE)){
                     understern.add(m);
                 }
+                if(m.getType()!=null && m.getType().equals(VAND_BRAEDT)){
+                    vandbraedt.add(m);
+                }
             }
             overstern.sort(Comparator.comparingInt(Material::getLength));
             understern.sort(Comparator.comparingInt(Material::getLength));
+            vandbraedt.sort(Comparator.comparingInt(Material::getLength));
     }
 
     private OrderLine coverEdges(int lengthCm, int edgeCount, List<Material> Stern, String description){
@@ -50,7 +57,7 @@ public class SternCalc {
     }
 
 
-    public List<OrderLine> calcStern(int carportWidthCm, int carportlengthCm){
+    public List<OrderLine> calcStern(int carportWidthCm, int carportLengthCm){
         List<OrderLine> lines = new ArrayList<>();
 
         // Forside og bagside stern. Kun overstern i forenden.
@@ -58,8 +65,11 @@ public class SternCalc {
         lines.add(coverEdges(carportWidthCm, 1, overstern, "overstern til forside"));
 
         // Stern i siderne.
-        lines.add(coverEdges(carportlengthCm, 2, understern, "Understern til siderne"));
-        lines.add(coverEdges(carportlengthCm, 2, overstern, "Overstern til siderne"));
+        lines.add(coverEdges(carportLengthCm, 2, understern, "Understern til siderne"));
+        lines.add(coverEdges(carportLengthCm, 2, overstern, "Overstern til siderne"));
+
+        lines.add(coverEdges(carportWidthCm, 1, vandbraedt, "Vandbrædt på stern til forside"));
+        lines.add(coverEdges(carportLengthCm, 2, vandbraedt, "Vandbrædt på stern til siderne"));
 
         return lines;
     }

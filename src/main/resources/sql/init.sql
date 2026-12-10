@@ -66,8 +66,8 @@ FROM (VALUES
           ('97x97 mm trykimp. stolpe',          'STOLPE',           'stk',   300,  97,   97,  75.00),
           -- Cladding and vandbrædt
           ('19x100 mm trykimp. brædt',          'BRAEDT',           'stk',   210,  19,  100,  10.00),
-          ('19x100 mm trykimp. brædt',          'BRAEDT',           'stk',   540,  19,  100,  25.00),
-          ('19x100 mm trykimp. brædt',          'BRAEDT',           'stk',   360,  19,  100,  17.00),
+          ('19x100 mm trykimp. brædt',          'VANDBRAEDT',           'stk',   540,  19,  100,  25.00),
+          ('19x100 mm trykimp. brædt',          'VANDBRAEDT',           'stk',   360,  19,  100,  17.00),
           -- Roof
           ('Plastmo Ecolite blåtonet tagplade', 'TAGPLADE',         'stk',   600, NULL, NULL,  95.00),
           ('Plastmo Ecolite blåtonet tagplade', 'TAGPLADE',         'stk',   360, NULL, NULL,  57.00),
