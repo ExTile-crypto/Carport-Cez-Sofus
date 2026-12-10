@@ -19,7 +19,7 @@ public class PostCalc {
     private static final int BACK_OVERHANG_CM = 30;
     private static final int ROWS = 2;
     private final Material post;
-    private final String description = "description";
+    private final String description = "Stolper";
 
     List<Material> postList = new ArrayList<>();
 

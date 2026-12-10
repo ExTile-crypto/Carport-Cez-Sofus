@@ -55,7 +55,7 @@ public class SternCalc {
 
         // Forside og bagside stern. Kun overstern i forenden.
         lines.add(coverEdges(carportWidthCm, 2, understern, "Understern til forside og bagside"));
-        lines.add(coverEdges(carportWidthCm, 1, overstern, "Understern til forside og bagside"));
+        lines.add(coverEdges(carportWidthCm, 1, overstern, "overstern til forside"));
 
         // Stern i siderne.
         lines.add(coverEdges(carportlengthCm, 2, understern, "Understern til siderne"));
