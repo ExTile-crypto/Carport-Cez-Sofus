@@ -52,6 +52,8 @@ public class OrderController {
         app.routes.get("/dashboard", this::dashboard);
         app.routes.get("/orders", this::showOrders);
         app.routes.get("/orders/{id}", this::showOrder);
+        app.routes.post("/orders/{id}/status", this::updateOrderStatus);
+
     }
 
     public void requestPage(Context ctx) {
@@ -389,14 +391,20 @@ public class OrderController {
         return user;
     }
 
-    private void updateOrderStatus(Context ctx, String status) throws DatabaseException {
-        Order order = ctx.sessionAttribute("order");
-        if (order.getOrderId() != null){
-            orderService.updateRequestStatus(order.getOrderId(), status);
-            ctx.redirect("order");
-        } else {
-            ctx.redirect("order");
+    private static final List<String> VALID_STATUSES = List.of("request", "offer_sent", "paid", "delivered");
+
+    private void updateOrderStatus(Context ctx) throws DatabaseException {
+        User user = requireRole(ctx, "salesperson");
+        if (user == null) {
+            return;
         }
+        UUID orderId;
+        orderId = UUID.fromString(ctx.pathParam("id"));
+
+        String status = ctx.formParam("status");
+        orderService.updateRequestStatus(orderId, status);
+        ctx.redirect("/orders/");
+
 
     }
 }
