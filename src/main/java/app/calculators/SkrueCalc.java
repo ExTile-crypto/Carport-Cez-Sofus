@@ -63,7 +63,7 @@ public class SkrueCalc {
 
     }
 
-    public List<OrderLine> calcSkrue(int carportLengthCm, int carportWidthCm){
+    public List<OrderLine> calcSkrue(int carportWidthCm , int carportLengthCm){
         List<OrderLine> lines = new ArrayList<>();
 
         lines.add(new OrderLine (BundSkruer.getFirst().getMaterialId(), minimumBundSkruePakke(carportLengthCm,carportWidthCm), "Bundskruer til tagplader"));

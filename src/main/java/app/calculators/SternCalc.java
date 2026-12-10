@@ -28,12 +28,17 @@ public class SternCalc {
     }
 
     private OrderLine coverEdges(int lengthCm, int edgeCount, List<Material> Stern, String description){
+
         int longest = Stern.getLast().getLength();
 
-        int boardPerEdge = lengthCm / longest;
+        //Færrest stern til en side rundet op.
+        int boardPerEdge = (int) Math.ceil((double) lengthCm / longest);
 
-        int lengthPerBoardCm = lengthCm / boardPerEdge;
+        //Længden af stern for a dække
+        int lengthPerBoardCm = (int) Math.ceil((double) lengthCm / boardPerEdge);
 
+
+        //Sorteret liste finder første board der kan dække.
         Material pick = null;
         for (Material m : Stern){
             if(m.getLength() >= lengthPerBoardCm){
@@ -41,7 +46,7 @@ public class SternCalc {
                 break;
             }
         }
-        return new OrderLine(pick.getMaterialId(), boardPerEdge * edgeCount, description);
+        return new OrderLine(pick.getMaterialId(),  boardPerEdge*edgeCount, description);
     }
 
 
