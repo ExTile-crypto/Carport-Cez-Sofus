@@ -54,7 +54,6 @@ public class RoofCalc {
             int restCm = carportLengthCm - longest.getLength() + OVERLAP_LENGTH_CM;
             Material second = shortestFit(restCm);
             lines.add(new OrderLine(longest.getMaterialId(), rows, "Tagplader"));
-            lines.add(new OrderLine(longest.getMaterialId(), rows, "Tagplader"));
         }
 
         return lines;
