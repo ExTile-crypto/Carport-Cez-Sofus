@@ -12,7 +12,7 @@ public class BoltCalc {
     private static final int BOLTS_PER_JOINT = 2;
 
 
-    private static final String SKIVER_TYPE = "FIRKANT_SKIVER";
+    private static final String SKIVER_TYPE = "FIRKANTSKRIVE";
     private static final int SKIVER_PER_BOLT = 1;
 
     private final Material bolt;
