@@ -62,19 +62,52 @@ ConnectionPool connectionPool;
         }
     }
     public void updateRequestStatus(UUID orderid, String status) throws DatabaseException {
-        String query = "UPDATE orders set status = ? where orderid = ?";
+        String query = "UPDATE orders set status = ? where order_id = ?";
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(query)){
 
-            preparedStatement.setObject(1, orderid);
-            preparedStatement.setString(2, status);
+            preparedStatement.setString(1, status);
+            preparedStatement.setObject(2, orderid);
             preparedStatement.executeUpdate();
 
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new DatabaseException("Kunne ikke opdatere status");
         }
     }
+    public Order getOrderById(UUID orderId) throws DatabaseException, SQLException {
+        String query = "SELECT order_id, customer_id, salesperson_id, width, length, " +
+                "status, sales_price, creation_date " +
+                "FROM orders WHERE order_id = ?";
+
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement ps = connection.prepareStatement(query)) {
+
+            ps.setObject(1, orderId);
+
+            try(ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()){ return null;} else{
+                return new Order(
+                        rs.getObject("order_id", UUID.class),
+                        rs.getObject("customer_id", UUID.class),
+                        rs.getObject("salesperson_id", UUID.class),
+                        rs.getInt("width"),
+                        rs.getInt("length"),
+                        rs.getString("status"),
+                        rs.getBigDecimal("sales_price"),
+                        rs.getTimestamp("creation_date").toLocalDateTime());
+            }
+            } catch (SQLException e) {
+                throw new DatabaseException("Kunne ikke finde ordre");
+            }
+        }
+
+    }
+
+    public void updateOrderLine(UUID orderid, String status){
+
+    }
+
     public List<Order> getAllOrders() throws DatabaseException {
         String query = "SELECT order_id, customer_id, salesperson_id, width, length, " +
                 "status, sales_price, creation_date " +

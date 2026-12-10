@@ -388,4 +388,15 @@ public class OrderController {
 
         return user;
     }
+
+    private void updateOrderStatus(Context ctx, String status) throws DatabaseException {
+        Order order = ctx.sessionAttribute("order");
+        if (order.getOrderId() != null){
+            orderService.updateRequestStatus(order.getOrderId(), status);
+            ctx.redirect("order");
+        } else {
+            ctx.redirect("order");
+        }
+
+    }
 }
