@@ -41,6 +41,15 @@ ConnectionPool connectionPool;
             throw new RuntimeException(e);
         }
     }
+    public void updateOrderDimensions(UUID orderId, int width, int length, List<OrderLine> updateLines){
+
+        String updateOrderQuery = "UPDATE orders SET width = ?, length = ? WHERE order_id = ?";
+        String deleteOldLinesQuery = "DELETE FROM order_lines WHERE order_id = ?";
+        String insertNewLineQuery = "INSERT INTO order_lines (order_id, material_id, quantity, description) VALUES (?,?,?,?)";
+
+    }
+
+
     public UUID createOrder(Order order) throws DatabaseException {
         String query = "INSERT INTO orders (customer_id, width, length)" + "VALUES (?,?,?) RETURNING order_id";
 
@@ -101,10 +110,6 @@ ConnectionPool connectionPool;
                 throw new DatabaseException("Kunne ikke finde ordre");
             }
         }
-
-    }
-
-    public void updateOrderLine(UUID orderid, String status){
 
     }
 
