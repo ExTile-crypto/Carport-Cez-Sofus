@@ -112,6 +112,22 @@ ConnectionPool connectionPool;
         }
 
     }
+    public void setSalePrice(UUID orderId, BigDecimal price, UUID salesperson) throws DatabaseException {
+        String query = "UPDATE orders SET sales_price = ?, salesperson_id = ? WHERE order_id = ?";
+
+        try (Connection connection = connectionPool.getConnection();
+        PreparedStatement ps = connection.prepareStatement(query)){
+
+            ps.setBigDecimal(1, price);
+            ps.setObject(2, salesperson);
+            ps.setObject(3,orderId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new DatabaseException("Kunne ikke sætte pris.");
+        }
+
+
+    }
 
     public List<Order> getAllOrders() throws DatabaseException {
         String query = "SELECT order_id, customer_id, salesperson_id, width, length, " +

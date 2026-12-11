@@ -407,4 +407,27 @@ public class OrderController {
 
 
     }
+
+    private void setPrice(Context ctx) throws DatabaseException {
+        User user = requireRole(ctx, "salesperson");
+        if (user == null) {
+            return;
+        }
+        UUID orderId;
+        orderId = UUID.fromString(ctx.pathParam("id"));
+
+        BigDecimal decimalPrice;
+
+
+        //Form er endnu ikke wired til html. *Placeholder*
+        double price = Double.parseDouble((ctx.formParam("setPrice")));
+
+        decimalPrice = BigDecimal.valueOf(price);
+
+        orderService.setSalesPrice(orderId,decimalPrice,user.getUserId());
+
+        ctx.redirect("/orders/" + orderId);
+
+
+    }
 }

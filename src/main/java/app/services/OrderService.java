@@ -6,6 +6,7 @@ import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.persistence.OrderMapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
@@ -39,5 +40,11 @@ public class OrderService {
             throws DatabaseException {
 
         orderMapper.updateRequestStatus(orderId, status);
+    }
+
+    public void setSalesPrice(UUID orderId, BigDecimal price, UUID salespersonId) throws DatabaseException {
+
+        orderMapper.setSalePrice(orderId,price,salespersonId);
+
     }
 }
