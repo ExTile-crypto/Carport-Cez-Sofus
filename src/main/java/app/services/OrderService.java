@@ -36,9 +36,7 @@ public class OrderService {
         if (order == null) {
             throw new DatabaseException("Ordren blev ikke fundet");
         }
-
         orderMapper.updateOrderDimensions(orderId, width, length, lines);
-
     }
 
     public Order getOrderById(UUID orderId) throws DatabaseException {

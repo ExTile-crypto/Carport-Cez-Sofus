@@ -64,12 +64,19 @@
       class="status"
       th:classappend="${value}"
       th:switch="${value}">
+        <th:block th:case="'offer_sent'">
+        <th:block th:if="${session.currentUser.role == 'salesperson'}">Tilbud sendt</th:block>
+        <th:block th:unless="${session.currentUser.role == 'salesperson'}">Tilbud modtaget</th:block>
+    </th:block>
     <th:block th:case="'request'">Forespørgsel</th:block>
-    <th:block th:case="'offer_sent'">Tilbud sendt</th:block>
     <th:block th:case="'paid'">Betalt</th:block>
     <th:block th:case="'delivered'">Leveret</th:block>
     <th:block th:case="*">Ukendt status</th:block>
 </span>
+
+
+
+
 
 <!-- Målskitse af carporten set fra oven. 1 enhed i tegningen = 1 cm -->
 <svg th:fragment="preview(width, length)"
