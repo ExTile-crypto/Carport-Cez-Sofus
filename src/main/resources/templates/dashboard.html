@@ -1,214 +1,112 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Sælgerdashboard')}">
-  <title>Sælgerdashboard</title>
+<head th:replace="~{fragments :: head('Sælgerdashboard')}">
+    <title>Sælgerdashboard</title>
 </head>
 
 <body>
 
-<svg th:replace="~{fragments/layout :: icons}"></svg>
+<header th:replace="~{fragments :: header}"></header>
 
-<header th:replace="~{fragments/seller-layout :: header}"></header>
+<main>
 
-<aside th:replace="~{fragments/seller-layout :: sidebar('dashboard')}"></aside>
-
-<main class="main">
-
-  <div class="page-head">
-
-    <div>
-
-      <h1>Dashboard</h1>
-
-      <p>
-        Velkommen,
-        <span th:text="${session.currentUser.name}"></span>.
-        Her er dit overblik over carportforretningen.
-      </p>
-
+    <div class="page-title">
+        <div>
+            <h1>Dashboard</h1>
+            <p>
+                Velkommen,
+                <span th:text="${session.currentUser.name}"></span>.
+                Her er dit overblik over carportforretningen.
+            </p>
+        </div>
     </div>
 
-  </div>
+    <section class="stats">
 
-  <section class="stats">
+        <a class="stat" th:href="@{/orders(status='request')}">
+            <span>Forespørgsler</span>
+            <strong th:text="${requestCount}">0</strong>
+        </a>
 
-    <a class="stat" th:href="@{/orders(status='request')}">
+        <a class="stat" th:href="@{/orders(status='offer_sent')}">
+            <span>Tilbud sendt</span>
+            <strong th:text="${offerCount}">0</strong>
+        </a>
 
-      <svg><use href="#i-layers"/></svg>
+        <a class="stat" th:href="@{/orders(status='paid')}">
+            <span>Betalte ordrer</span>
+            <strong th:text="${paidCount}">0</strong>
+        </a>
 
-      <div>
-        <div class="label">Forespørgsler</div>
-        <div class="value" th:text="${requestCount}">0</div>
-      </div>
+        <a class="stat" th:href="@{/orders(status='delivered')}">
+            <span>Leveret</span>
+            <strong th:text="${deliveredCount}">0</strong>
+        </a>
 
-    </a>
+    </section>
 
-    <a class="stat" th:href="@{/orders(status='offer_sent')}">
+    <section class="box">
 
-      <svg><use href="#i-file"/></svg>
+        <h2>Seneste forespørgsler og ordrer</h2>
 
-      <div>
-        <div class="label">Tilbud sendt</div>
-        <div class="value" th:text="${offerCount}">0</div>
-      </div>
+        <p class="grey-text" th:if="${#lists.isEmpty(recentOrders)}">
+            Der er endnu ikke oprettet nogen ordrer.
+        </p>
 
-    </a>
+        <div class="table-scroll" th:unless="${#lists.isEmpty(recentOrders)}">
 
-    <a class="stat" th:href="@{/orders(status='paid')}">
+            <table>
 
-      <svg><use href="#i-check"/></svg>
+                <thead>
+                <tr>
+                    <th>Ordrenummer</th>
+                    <th>Dato</th>
+                    <th>Mål</th>
+                    <th>Status</th>
+                    <th>Salgspris</th>
+                    <th></th>
+                </tr>
+                </thead>
 
-      <div>
-        <div class="label">Betalte ordrer</div>
-        <div class="value" th:text="${paidCount}">0</div>
-      </div>
+                <tbody>
+                <tr th:each="order : ${recentOrders}">
 
-    </a>
+                    <td th:text="${order.orderId.toString().substring(0, 8)}"></td>
 
-    <a class="stat" th:href="@{/orders(status='delivered')}">
+                    <td th:text="${order.creationDate.toLocalDate()}"></td>
 
-      <svg><use href="#i-cart"/></svg>
+                    <td th:text="${order.width + ' × ' + order.length + ' cm'}"></td>
 
-      <div>
-        <div class="label">Leveret</div>
-        <div class="value" th:text="${deliveredCount}">0</div>
-      </div>
+                    <td>
+                        <span th:replace="~{fragments :: status(${order.status})}"></span>
+                    </td>
 
-    </a>
-
-  </section>
-
-  <section class="card mb-16">
-
-    <div class="card-head">
-
-      <svg><use href="#i-layers"/></svg>
-      Seneste forespørgsler og ordrer
-
-    </div>
-
-    <div class="card-body"
-         th:if="${#lists.isEmpty(recentOrders)}">
-
-      <p class="muted">
-        Der er endnu ikke oprettet nogen ordrer.
-      </p>
-
-    </div>
-
-    <div class="card-body tight"
-         style="overflow-x: auto;"
-         th:unless="${#lists.isEmpty(recentOrders)}">
-
-      <table class="table">
-
-        <thead>
-
-        <tr>
-          <th>Ordrenummer</th>
-          <th>Dato</th>
-          <th>Mål</th>
-          <th>Status</th>
-          <th class="num">Salgspris</th>
-          <th></th>
-        </tr>
-
-        </thead>
-
-        <tbody>
-
-        <tr th:each="order : ${recentOrders}">
-
-          <td th:text="${order.orderId.toString().substring(0, 8)}"></td>
-
-          <td th:text="${order.creationDate.toLocalDate()}"></td>
-
-          <td th:text="${order.width + ' × ' + order.length + ' cm'}"></td>
-
-          <td>
-                        <span th:replace="~{fragments/customer-layout :: status(${order.status})}">
-                        </span>
-          </td>
-
-          <td class="num"
-              th:text="${order.salesPrice != null
+                    <td th:text="${order.salesPrice != null
                                   ? order.salesPrice + ' kr.' : '–'}">
-          </td>
+                    </td>
 
-          <td>
+                    <td>
+                        <a class="button button-light button-small"
+                           th:href="@{/orders/{id}(id=${order.orderId})}">Åbn</a>
+                    </td>
 
-            <a class="btn sm"
-               th:href="@{/orders/{id}(id=${order.orderId})}">
+                </tr>
+                </tbody>
 
-              <svg><use href="#i-eye"/></svg>
-              Åbn
+            </table>
 
-            </a>
+        </div>
 
-          </td>
+        <div class="button-row">
+            <a class="button" th:href="@{/orders}">Se alle ordrer</a>
+        </div>
 
-        </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    <div class="card-foot">
-
-      <a class="btn primary" th:href="@{/orders}">
-        Se alle ordrer →
-      </a>
-
-    </div>
-
-  </section>
-
-  <section class="card">
-
-    <div class="card-head">
-      <svg><use href="#i-info"/></svg>
-      Genveje
-    </div>
-
-    <div class="card-body">
-
-      <div class="row">
-
-        <a class="btn"
-           th:href="@{/orders(status='request')}">
-
-          <svg><use href="#i-layers"/></svg>
-          Behandl forespørgsler
-
-        </a>
-
-        <a class="btn"
-           th:href="@{/orders(status='offer_sent')}">
-
-          <svg><use href="#i-file"/></svg>
-          Se sendte tilbud
-
-        </a>
-
-        <a class="btn" th:href="@{/}">
-
-          <svg><use href="#i-home"/></svg>
-          Besøg kundesiden
-
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
+    </section>
 
 </main>
 
-<script th:replace="~{fragments/layout :: scripts}"></script>
+<footer th:replace="~{fragments :: footer}"></footer>
 
 </body>
 </html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+
+<!-- Fælles fragmenter. Bruges fx sådan: th:replace="~{fragments :: head('Forside')}" -->
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title + ' - Fog Carport'}">Fog Carport</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+<!-- Menubar: linkene afhænger af, om brugeren er gæst, kunde eller sælger -->
+<header class="menubar" th:fragment="header">
+
+    <a class="logo" th:href="@{/}"><span>Fog</span> Carport</a>
+
+    <nav class="nav-right">
+
+        <a th:href="@{/}">Forside</a>
+
+        <a th:if="${session.currentUser == null or session.currentUser.role == 'customer'}"
+           th:href="@{/request}">Design din carport</a>
+
+        <a th:if="${session.currentUser == null}"
+           th:href="@{/register}">Opret bruger</a>
+
+        <a class="button"
+           th:if="${session.currentUser == null}"
+           th:href="@{/login}">Log ind</a>
+
+        <th:block th:if="${session.currentUser != null}">
+
+            <a th:if="${session.currentUser.role == 'customer'}"
+               th:href="@{/customer/orders}">Mine carporte</a>
+
+            <a th:if="${session.currentUser.role == 'salesperson'}"
+               th:href="@{/dashboard}">Dashboard</a>
+
+            <a th:if="${session.currentUser.role == 'salesperson'}"
+               th:href="@{/orders}">Ordrer</a>
+
+            <span class="user-name" th:text="${session.currentUser.name}">Brugernavn</span>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="button" type="submit">Log ud</button>
+            </form>
+
+        </th:block>
+
+    </nav>
+
+</header>
+
+<footer class="footer" th:fragment="footer">
+    <strong>Fog Quickbyg Carporte</strong>
+    <p>Design din carport · Få et tilbud · Følg din ordre</p>
+</footer>
+
+<!-- Ordrens status som farvet mærkat -->
+<span th:fragment="status(value)"
+      class="status"
+      th:classappend="${value}"
+      th:switch="${value}">
+    <th:block th:case="'request'">Forespørgsel</th:block>
+    <th:block th:case="'offer_sent'">Tilbud sendt</th:block>
+    <th:block th:case="'paid'">Betalt</th:block>
+    <th:block th:case="'delivered'">Leveret</th:block>
+    <th:block th:case="*">Ukendt status</th:block>
+</span>
+
+<!-- Målskitse af carporten set fra oven. 1 enhed i tegningen = 1 cm -->
+<svg th:fragment="preview(width, length)"
+     xmlns="http://www.w3.org/2000/svg"
+     th:attr="viewBox=|0 0 ${length + 160} ${width + 160}|"
+     role="img"
+     aria-label="Illustration af carportens grundplan">
+
+    <rect class="roof" x="80" y="80"
+          th:attr="width=${length},height=${width}"/>
+
+    <line class="measure-line" x1="80" y1="45" y2="45"
+          th:attr="x2=${length + 80}"/>
+
+    <text class="measure-text" y="32"
+          th:attr="x=${80 + length / 2}"
+          th:text="${length + ' cm'}">780 cm</text>
+
+    <line class="measure-line" x1="45" y1="80" x2="45"
+          th:attr="y2=${width + 80}"/>
+
+    <text class="measure-text" x="35"
+          th:attr="y=${80 + width / 2},transform=|rotate(-90 35 ${80 + width / 2})|"
+          th:text="${width + ' cm'}">600 cm</text>
+
+    <text class="measure-text"
+          th:attr="x=${80 + length / 2},y=${80 + width / 2}">Carport</text>
+
+</svg>
+
+</body>
+</html>

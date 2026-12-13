@@ -1,95 +1,61 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Ordrer')}">
+<head th:replace="~{fragments :: head('Ordrer')}">
     <title>Ordrer</title>
 </head>
 
 <body>
 
-<svg th:replace="~{fragments/layout :: icons}"></svg>
+<header th:replace="~{fragments :: header}"></header>
 
-<header th:replace="~{fragments/seller-layout :: header}"></header>
+<main>
 
-<aside th:replace="~{fragments/seller-layout :: sidebar(${activePage})}"></aside>
-
-<main class="main">
-
-    <div class="page-head">
-
+    <div class="page-title">
         <div>
             <h1>Forespørgsler og ordrer</h1>
-
-            <p>
-                Se og gennemgå kundernes carport-forespørgsler.
-            </p>
+            <p>Se og gennemgå kundernes carport-forespørgsler.</p>
         </div>
-
     </div>
 
-    <div class="row mb-16">
+    <div class="filter-bar">
 
-        <nav class="tabs" aria-label="Filtrér på status">
+        <nav class="filter" aria-label="Filtrér på status">
 
             <a th:href="@{/orders}"
-               th:classappend="${selectedStatus == null ? 'active' : ''}">
-                Alle
-            </a>
+               th:classappend="${selectedStatus == null ? 'active' : ''}">Alle</a>
 
             <a th:href="@{/orders(status='request')}"
-               th:classappend="${selectedStatus == 'request' ? 'active' : ''}">
-                Forespørgsler
-            </a>
+               th:classappend="${selectedStatus == 'request' ? 'active' : ''}">Forespørgsler</a>
 
             <a th:href="@{/orders(status='offer_sent')}"
-               th:classappend="${selectedStatus == 'offer_sent' ? 'active' : ''}">
-                Tilbud sendt
-            </a>
+               th:classappend="${selectedStatus == 'offer_sent' ? 'active' : ''}">Tilbud sendt</a>
 
             <a th:href="@{/orders(status='paid')}"
-               th:classappend="${selectedStatus == 'paid' ? 'active' : ''}">
-                Betalt
-            </a>
+               th:classappend="${selectedStatus == 'paid' ? 'active' : ''}">Betalt</a>
 
             <a th:href="@{/orders(status='delivered')}"
-               th:classappend="${selectedStatus == 'delivered' ? 'active' : ''}">
-                Leveret
-            </a>
+               th:classappend="${selectedStatus == 'delivered' ? 'active' : ''}">Leveret</a>
 
         </nav>
 
-        <div class="search">
-
-            <svg><use href="#i-search"/></svg>
-
-            <input id="order-search"
-                   type="search"
-                   aria-label="Søg efter ordre"
-                   placeholder="Søg ordrenummer eller mål">
-
-        </div>
+        <input class="search" id="order-search" type="search"
+               aria-label="Søg efter ordre"
+               placeholder="Søg ordrenummer eller mål">
 
     </div>
 
-    <section class="card">
+    <section class="box">
 
-        <div class="card-body"
-             th:if="${#lists.isEmpty(orders)}">
+        <p class="grey-text" th:if="${#lists.isEmpty(orders)}">
+            Der er ingen ordrer med den valgte status.
+        </p>
 
-            <p class="muted">
-                Der er ingen ordrer med den valgte status.
-            </p>
+        <div class="table-scroll" th:unless="${#lists.isEmpty(orders)}">
 
-        </div>
-
-        <div class="card-body tight"
-             style="overflow-x: auto;"
-             th:unless="${#lists.isEmpty(orders)}">
-
-            <table class="table" id="orders-table">
+            <table id="orders-table">
 
                 <thead>
-
                 <tr>
                     <th>Ordrenummer</th>
                     <th>Dato</th>
@@ -98,18 +64,13 @@
                     <th>Salgspris</th>
                     <th></th>
                 </tr>
-
                 </thead>
 
                 <tbody>
-
                 <tr th:each="order : ${orders}">
 
                     <td>
-
-                        <strong th:text="${order.orderId.toString().substring(0, 8)}">
-                        </strong>
-
+                        <strong th:text="${order.orderId.toString().substring(0, 8)}"></strong>
                     </td>
 
                     <td th:text="${order.creationDate.toLocalDate()}"></td>
@@ -117,81 +78,36 @@
                     <td th:text="${order.width + ' × ' + order.length + ' cm'}"></td>
 
                     <td>
-
-                        <span th:replace="~{fragments/customer-layout :: status(${order.status})}">
-                        </span>
-
+                        <span th:replace="~{fragments :: status(${order.status})}"></span>
                     </td>
 
                     <td th:text="${order.salesPrice != null
                                   ? order.salesPrice + ' kr.' : '–'}">
                     </td>
 
-                    <td class="text-right">
-
-                        <a class="btn sm"
-                           th:href="@{/orders/{id}(id=${order.orderId})}">
-
-                            <svg><use href="#i-eye"/></svg>
-                            Åbn
-
-                        </a>
-
+                    <td>
+                        <a class="button button-light button-small"
+                           th:href="@{/orders/{id}(id=${order.orderId})}">Åbn</a>
                     </td>
 
                 </tr>
-
                 </tbody>
 
             </table>
 
         </div>
 
-        <div class="card-foot">
-
-            <span id="order-count"
-                  class="muted"
-                  th:text="${'Viser ' + #lists.size(orders) + ' ordrer'}">
-            </span>
-
-        </div>
+        <p class="small-text" id="order-count"
+           th:text="${'Viser ' + #lists.size(orders) + ' ordrer'}">
+        </p>
 
     </section>
 
 </main>
 
-<script th:replace="~{fragments/layout :: scripts}"></script>
+<footer th:replace="~{fragments :: footer}"></footer>
 
-<script>
-
-    const searchInput = document.getElementById("order-search");
-
-    const rows = document.querySelectorAll("#orders-table tbody tr");
-
-    searchInput.addEventListener("input", function () {
-
-        const search = this.value.toLowerCase().trim();
-
-        let visibleRows = 0;
-
-        rows.forEach(function (row) {
-
-            const matches = row.textContent.toLowerCase().includes(search);
-
-            row.style.display = matches ? "" : "none";
-
-            if (matches) {
-                visibleRows++;
-            }
-
-        });
-
-        document.getElementById("order-count").textContent =
-            "Viser " + visibleRows + " ordrer";
-
-    });
-
-</script>
+<script th:src="@{/js/orders.js}" defer></script>
 
 </body>
 </html>

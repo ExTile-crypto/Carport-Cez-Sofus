@@ -1,90 +1,54 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Ordrebehandling')}">
+<head th:replace="~{fragments :: head('Ordrebehandling')}">
     <title>Ordrebehandling</title>
 </head>
 
 <body>
 
-<svg th:replace="~{fragments/layout :: icons}"></svg>
+<header th:replace="~{fragments :: header}"></header>
 
-<header th:replace="~{fragments/seller-layout :: header}"></header>
+<main>
 
-<aside th:replace="~{fragments/seller-layout :: sidebar('orders')}"></aside>
+    <a class="back-link" th:href="@{/orders}">← Tilbage til ordreoversigten</a>
 
-<main class="main">
-
-    <a class="muted" th:href="@{/orders}">
-        ← Tilbage til ordreoversigten
-    </a>
-
-    <div class="page-head mt-16">
+    <div class="page-title">
 
         <div>
-
             <h1>Ordrebehandling</h1>
-
             <p th:text="${'Ordrenummer: ' + order.orderId}"></p>
-
         </div>
 
-        <div class="actions">
-
-            <span th:replace="~{fragments/customer-layout :: status(${order.status})}">
-            </span>
-
-        </div>
+        <span th:replace="~{fragments :: status(${order.status})}"></span>
 
     </div>
 
-    <div class="grid grid-wide">
+    <div class="two-columns">
 
-        <div class="col">
+        <div class="column">
 
-            <section class="card">
+            <section class="box">
 
-                <div class="card-head">
-                    <svg><use href="#i-image"/></svg>
-                    Carportens grundplan
-                </div>
+                <h2>Carportens grundplan</h2>
 
                 <div class="drawing">
-
-                    <svg th:replace="~{fragments/customer-layout :: preview(${order.width}, ${order.length})}">
-                    </svg>
-
+                    <svg th:replace="~{fragments :: preview(${order.width}, ${order.length})}"></svg>
                 </div>
 
-                <div class="card-foot">
-                    <span class="help">Illustrativ målskitse</span>
-                </div>
+                <p class="small-text">Illustrativ målskitse</p>
 
             </section>
 
-            <section class="card">
+            <section class="box">
 
-                <div class="card-head">
-                    <svg><use href="#i-list"/></svg>
-                    Foreløbig materialeberegning
-                </div>
+                <h2>Foreløbig materialeberegning</h2>
 
-                <div class="card-body">
+                <div class="table-scroll">
 
-                    <p class="help">
-
-
-                    </p>
-
-                </div>
-
-                <div class="card-body tight"
-                     style="overflow-x: auto;">
-
-                    <table class="table">
+                    <table class="wrap-text">
 
                         <thead>
-
                         <tr>
                             <th>Materiale</th>
                             <th>Længde</th>
@@ -92,11 +56,9 @@
                             <th>Enhed</th>
                             <th>Bemærkning</th>
                         </tr>
-
                         </thead>
 
                         <tbody>
-
                         <tr th:each="line : ${materialRows}">
 
                             <td th:text="${line.name}"></td>
@@ -110,7 +72,6 @@
                             <td th:text="${line.description}"></td>
 
                         </tr>
-
                         </tbody>
 
                     </table>
@@ -121,147 +82,99 @@
 
         </div>
 
-        <div class="col">
+        <div class="column">
 
-            <section class="card">
+            <section class="box">
 
-                <div class="card-head">
-                    <svg><use href="#i-ruler"/></svg>
-                    Konfiguration
-                </div>
+                <h2>Konfiguration</h2>
 
-                <div class="card-body">
+                <form method="post"
+                      th:if="${order.status == 'request'}"
+                      th:action="@{/orders/{id}/dimensions(id=${order.orderId})}">
 
-                    <ul class="kv">
+                    <label for="width">Bredde (cm)</label>
+                    <input type="number" id="width" name="width"
+                           min="240" max="600" step="30" th:value="${order.width}" required>
 
-                        <li>
-                            <span>Bredde</span>
-                            <strong th:text="${order.width + ' cm'}"></strong>
-                        </li>
+                    <label for="length">Længde (cm)</label>
+                    <input type="number" id="length" name="length"
+                           min="240" max="780" step="30" th:value="${order.length}" required>
 
-                        <li>
-                            <span>Længde</span>
-                            <strong th:text="${order.length + ' cm'}"></strong>
-                        </li>
+                    <button type="submit">Opdater mål</button>
+                </form>
 
-                        <li>
-                            <span>Tagtype</span>
-                            <strong>Fladt tag</strong>
-                        </li>
-
-                        <li>
-                            <span>Areal</span>
-                            <strong th:text="${order.width * order.length / 10000.0 + ' m²'}">
-                            </strong>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </section>
-
-            <section class="card">
-
-                <div class="card-head">
-                    <svg><use href="#i-user"/></svg>
-                    Kundeinformation
-                </div>
-
-                <div class="card-body">
-
-                    <dl class="details">
-
-                        <div style="grid-column: 1 / -1; overflow-wrap: anywhere;">
-
-                            <dt>Kunde-ID</dt>
-                            <dd th:text="${order.customerId}"></dd>
-
-                        </div>
-
-                        <div>
-
-                            <dt>Oprettet</dt>
-                            <dd th:text="${order.creationDate.toLocalDate()}"></dd>
-
-                        </div>
-
-                    </dl>
-
-                </div>
+                <ul class="info-list">
+                    <li>
+                        <span>Bredde</span>
+                        <strong th:text="${order.width + ' cm'}"></strong>
+                    </li>
+                    <li>
+                        <span>Længde</span>
+                        <strong th:text="${order.length + ' cm'}"></strong>
+                    </li>
+                    <li>
+                        <span>Tagtype</span>
+                        <strong>Fladt tag</strong>
+                    </li>
+                    <li>
+                        <span>Areal</span>
+                        <strong th:text="${order.width * order.length / 10000.0 + ' m²'}"></strong>
+                    </li>
+                </ul>
 
             </section>
 
-            <section class="card">
+            <section class="box">
 
-                <div class="card-head">
-                    <svg><use href="#i-calc"/></svg>
-                    Prisberegning
-                </div>
+                <h2>Kundeinformation</h2>
 
-                <div class="card-body">
-
-                    <div class="price-box">
-
-                        <div class="price-row">
-
-                            <span class="lbl">
-                                Foreløbig materialepris
-                            </span>
-
-                            <span class="val"
-                                  th:text="${partialCost + ' kr.'}">
-                            </span>
-                        </div>
-
-
-                        <div class="price-row big">
-
-                            <span class="lbl">Salgspris</span>
-
-                            <span class="val"
-                                  th:text="${order.salesPrice != null
-                                            ? order.salesPrice + ' kr.'
-                                            : 'Ikke fastsat'}">
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                    <p class="help mt-16">
-                        Materialeberegningen er foreløbig og kan
-                        ikke bruges som en endelig tilbudspris.
-                    </p>
-
-                </div>
+                <ul class="info-list">
+                    <li>
+                        <span>Kunde-ID</span>
+                        <strong th:text="${order.customerId}"></strong>
+                    </li>
+                    <li>
+                        <span>Oprettet</span>
+                        <strong th:text="${order.creationDate.toLocalDate()}"></strong>
+                    </li>
+                </ul>
 
             </section>
 
-            <section class="card">
+            <section class="box">
 
-                <div class="card-head">
-                    <svg><use href="#i-file"/></svg>
-                    Tilbudsbehandling
-                </div>
+                <h2>Prisberegning</h2>
 
-                <div class="card-body">
+                <ul class="info-list">
+                    <li>
+                        <span>Foreløbig materialepris</span>
+                        <strong th:text="${partialCost + ' kr.'}"></strong>
+                    </li>
+                    <li>
+                        <span>Salgspris</span>
+                        <strong class="total"
+                                th:text="${order.salesPrice != null
+                                          ? order.salesPrice + ' kr.'
+                                          : 'Ikke fastsat'}">
+                        </strong>
+                    </li>
+                </ul>
 
-                    <span th:replace="~{fragments/customer-layout :: status(${order.status})}">
-                    </span>
+                <p class="small-text">
+                    Materialeberegningen er foreløbig og kan
+                    ikke bruges som en endelig tilbudspris.
+                </p>
 
-                    <div class="notice info mt-16">
+            </section>
 
-                        <svg><use href="#i-info"/></svg>
+            <section class="box">
 
-                        <span>
-                            Redigering af salgspris, afsendelse af tilbud
-                            og ændring af status skal kobles til backenden.
-                        </span>
+                <h2>Tilbudsbehandling</h2>
 
-                    </div>
-
-                </div>
+                <p class="message">
+                    Redigering af salgspris, afsendelse af tilbud
+                    og ændring af status skal kobles til backenden.
+                </p>
 
             </section>
 
@@ -271,7 +184,7 @@
 
 </main>
 
-<script th:replace="~{fragments/layout :: scripts}"></script>
+<footer th:replace="~{fragments :: footer}"></footer>
 
 </body>
 </html>

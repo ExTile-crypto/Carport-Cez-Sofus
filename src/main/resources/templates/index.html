@@ -1,22 +1,20 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/customer-layout :: head('Forside')}">
+<head th:replace="~{fragments :: head('Forside')}">
     <title>Fog Carport</title>
 </head>
 
-<body class="customer-page">
+<body>
 
-<svg th:replace="~{fragments/layout :: icons}"></svg>
+<header th:replace="~{fragments :: header}"></header>
 
-<header th:replace="~{fragments/customer-layout :: header}"></header>
+<main>
 
-<main class="customer-main">
+    <section class="hero">
 
-    <section class="customer-hero">
-
-        <div>
-            <span class="eyebrow">FOG QUICKBYG</span>
+        <div class="hero-text">
+            <span class="tagline">FOG QUICKBYG</span>
 
             <h1>Din carport.<br>Dine mål.</h1>
 
@@ -26,108 +24,60 @@
                 med en tegning og en pris.
             </p>
 
-            <a class="btn primary" th:href="@{/request}">
-                <svg><use href="#i-carport"/></svg>
-                Design din carport →
-            </a>
+            <a class="button" th:href="@{/request}">Design din carport</a>
         </div>
 
         <div class="hero-image">
-
-            <svg viewBox="0 0 480 300"
-                 role="img"
-                 aria-label="Illustration af en carport med fladt tag">
-
-                <path d="M45 100 L270 40 L440 100 L215 160 Z"
-                      fill="#e8d2b3"
-                      stroke="#ffffff"
-                      stroke-width="2"/>
-
-                <path d="M45 100 L215 160 L215 175 L45 115 Z"
-                      fill="#bba17b"
-                      stroke="#ffffff"/>
-
-                <path d="M215 160 L440 100 L440 115 L215 175 Z"
-                      fill="#9e805d"
-                      stroke="#ffffff"/>
-
-                <g stroke="#d9bc95"
-                   stroke-width="12"
-                   stroke-linecap="square">
+            <svg viewBox="0 0 480 300" role="img" aria-label="Illustration af en carport med fladt tag">
+                <path d="M45 100 L270 40 L440 100 L215 160 Z" fill="#e8d2b3" stroke="#ffffff" stroke-width="2"/>
+                <path d="M45 100 L215 160 L215 175 L45 115 Z" fill="#bba17b" stroke="#ffffff"/>
+                <path d="M215 160 L440 100 L440 115 L215 175 Z" fill="#9e805d" stroke="#ffffff"/>
+                <g stroke="#d9bc95" stroke-width="12">
                     <line x1="62" y1="120" x2="62" y2="234"/>
                     <line x1="215" y1="175" x2="215" y2="275"/>
                     <line x1="420" y1="123" x2="420" y2="223"/>
                     <line x1="274" y1="135" x2="274" y2="230"/>
                 </g>
-
-                <path d="M20 245 L235 295 L465 230"
-                      fill="none"
-                      stroke="#9caabc"
-                      stroke-width="2"/>
-
+                <path d="M20 245 L235 295 L465 230" fill="none" stroke="#9caabc" stroke-width="2"/>
             </svg>
-
         </div>
 
     </section>
 
-    <section class="customer-section">
+    <section class="steps-section">
 
-        <h2 style="text-align: center;">
-            Sådan fungerer det
-        </h2>
+        <h2>Sådan fungerer det</h2>
 
-        <div class="feature-grid">
+        <div class="step-grid">
 
-            <article class="card feature-card">
-                <svg><use href="#i-ruler"/></svg>
+            <article class="box">
                 <h3>1. Vælg dine mål</h3>
-                <p>
-                    Vælg den bredde og længde,
-                    der passer til dit hjem.
-                </p>
+                <p>Vælg den bredde og længde, der passer til dit hjem.</p>
             </article>
 
-            <article class="card feature-card">
-                <svg><use href="#i-send"/></svg>
+            <article class="box">
                 <h3>2. Send forespørgsel</h3>
-                <p>
-                    Send dine ønsker til en sælger,
-                    som kan gennemgå din carport.
-                </p>
+                <p>Send dine ønsker til en sælger, som kan gennemgå din carport.</p>
             </article>
 
-            <article class="card feature-card">
-                <svg><use href="#i-file"/></svg>
+            <article class="box">
                 <h3>3. Modtag dit tilbud</h3>
-                <p>
-                    Følg din forespørgsel og se dit tilbud
-                    på din personlige kundeside.
-                </p>
+                <p>Følg din forespørgsel og se dit tilbud på din personlige kundeside.</p>
             </article>
 
         </div>
 
     </section>
 
-    <section class="card customer-section"
-             style="padding: 32px; text-align: center;">
-
-        <h2>Klar til at designe din carport?</h2>
-
-        <p class="muted" style="margin-bottom: 20px;">
-            Kom i gang med din forespørgsel.
-        </p>
-
-        <a class="btn primary" th:href="@{/request}">
-            Kom i gang →
-        </a>
-
+    <section class="box center">
+        <h3>Klar til at designe din carport?</h3>
+        <p class="grey-text">Kom i gang med din forespørgsel.</p>
+        <a class="button" th:href="@{/request}">Kom i gang</a>
     </section>
 
 </main>
 
-<footer th:replace="~{fragments/customer-layout :: footer}"></footer>
+<footer th:replace="~{fragments :: footer}"></footer>
 
 </body>
 </html>

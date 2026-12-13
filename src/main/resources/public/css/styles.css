@@ -1,0 +1,644 @@
+/* Fog Carport - fælles stylesheet for alle sider */
+
+/* Nulstil browserens standard margin og padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Farver */
+:root {
+    --darkblue: #1f2b3c;
+    --orange: #ee7623;
+    --darkorange: #d2641a;
+    --lightorange: #fdeedd;
+    --white: #ffffff;
+    --lightgrey: #eef1f5;
+    --grey: #c3cad5;
+    --darkgrey: #5b6676;
+    --black: #1b2230;
+    --green: #1e8a3c;
+    --lightgreen: #e3f4e8;
+    --red: #c6352b;
+    --lightred: #fbe5e3;
+    --lightblue: #e4ecf7;
+    --wood: #f4e7d3;
+}
+
+/* ---------- Sidens grundlayout: header, main, footer ---------- */
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--black);
+    background-color: var(--lightgrey);
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: grid;
+    gap: 24px;
+    align-content: start;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+/* ---------- Menubar ---------- */
+
+.menubar {
+    background-color: var(--darkblue);
+    color: var(--white);
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-right a:hover {
+    color: var(--orange);
+}
+
+.nav-right .button:hover {
+    color: var(--white);
+}
+
+.user-name {
+    font-weight: bold;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    background-color: var(--darkblue);
+    color: var(--white);
+    padding: 24px;
+    text-align: center;
+}
+
+.footer p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+/* ---------- Knapper ---------- */
+
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--orange);
+    border-radius: 6px;
+    background-color: var(--orange);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: var(--darkorange);
+}
+
+.button-light {
+    border-color: var(--grey);
+    background-color: var(--white);
+    color: var(--black);
+    font-weight: normal;
+}
+
+.button-light:hover {
+    background-color: var(--lightgrey);
+}
+
+.button-small {
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* ---------- Sidehoved og bokse ---------- */
+
+.page-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.page-title p {
+    color: var(--darkgrey);
+}
+
+.back-link {
+    color: var(--darkgrey);
+}
+
+.back-link:hover {
+    color: var(--orange);
+}
+
+.box {
+    background-color: var(--white);
+    border: 1px solid var(--grey);
+    border-radius: 8px;
+    padding: 24px;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.box h2 {
+    color: var(--darkblue);
+    border-bottom: 2px solid var(--orange);
+    padding-bottom: 8px;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.column {
+    display: grid;
+    gap: 24px;
+}
+
+.grey-text {
+    color: var(--darkgrey);
+}
+
+.small-text {
+    color: var(--darkgrey);
+    font-size: 14px;
+}
+
+.center {
+    text-align: center;
+    justify-items: center;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ---------- Beskeder ---------- */
+
+.message {
+    padding: 12px 16px;
+    border-radius: 6px;
+    background-color: var(--lightblue);
+    color: var(--darkblue);
+}
+
+.message.error {
+    background-color: var(--lightred);
+    color: var(--red);
+}
+
+/* ---------- Formularer ---------- */
+
+.form-page {
+    justify-items: center;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 440px;
+}
+
+.form-box a {
+    color: var(--darkorange);
+    font-weight: bold;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--grey);
+    border-radius: 6px;
+    background-color: var(--white);
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--black);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--orange);
+    border-color: var(--orange);
+}
+
+/* ---------- Forside ---------- */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 24px 0;
+}
+
+.hero-text {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    line-height: 1.15;
+    color: var(--darkblue);
+}
+
+.hero-text p {
+    font-size: 18px;
+    color: var(--darkgrey);
+}
+
+.tagline {
+    color: var(--darkorange);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-image {
+    background-color: var(--darkblue);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.hero-image svg {
+    display: block;
+    width: 100%;
+}
+
+.steps-section {
+    display: grid;
+    gap: 24px;
+}
+
+.steps-section h2 {
+    text-align: center;
+    font-size: 28px;
+    color: var(--darkblue);
+}
+
+.step-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.step-grid .box {
+    text-align: center;
+}
+
+.step-grid p {
+    color: var(--darkgrey);
+}
+
+/* ---------- Lister med nøgle og værdi ---------- */
+
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--lightgrey);
+    overflow-wrap: anywhere;
+}
+
+.info-list li:last-child {
+    border-bottom: none;
+}
+
+.info-list .total {
+    font-size: 20px;
+    color: var(--darkorange);
+}
+
+.price {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--darkorange);
+}
+
+/* ---------- Tabeller ---------- */
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* På små skærme kan man scrolle tabellen sidelæns i stedet for at teksten klemmes sammen */
+th,
+td {
+    white-space: nowrap;
+}
+
+.wrap-text td {
+    white-space: normal;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--lightgrey);
+}
+
+th {
+    background-color: var(--lightgrey);
+    color: var(--darkgrey);
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background-color: var(--lightgrey);
+}
+
+/* ---------- Status ---------- */
+
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background-color: var(--lightgrey);
+    color: var(--darkgrey);
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status.request {
+    background-color: var(--lightblue);
+    color: var(--darkblue);
+}
+
+.status.offer_sent {
+    background-color: var(--lightorange);
+    color: var(--darkorange);
+}
+
+.status.paid {
+    background-color: var(--lightgreen);
+    color: var(--green);
+}
+
+/* Ordrens forløb på kundens ordreside */
+.progress {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.progress li {
+    padding: 10px;
+    border-radius: 6px;
+    background-color: var(--lightgrey);
+    color: var(--darkgrey);
+    font-weight: bold;
+    text-align: center;
+}
+
+.progress .done {
+    background-color: var(--lightgreen);
+    color: var(--green);
+}
+
+.progress .current {
+    background-color: var(--orange);
+    color: var(--white);
+}
+
+/* ---------- Sælgerens dashboard og ordreoversigt ---------- */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.stat {
+    background-color: var(--white);
+    border: 1px solid var(--grey);
+    border-radius: 8px;
+    padding: 20px;
+    display: grid;
+    gap: 4px;
+}
+
+.stat:hover {
+    border-color: var(--orange);
+}
+
+.stat span {
+    color: var(--darkgrey);
+}
+
+.stat strong {
+    font-size: 30px;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter a {
+    padding: 8px 14px;
+    border: 1px solid var(--grey);
+    border-radius: 20px;
+    background-color: var(--white);
+    color: var(--darkgrey);
+    font-size: 14px;
+}
+
+.filter a.active {
+    background-color: var(--darkblue);
+    border-color: var(--darkblue);
+    color: var(--white);
+}
+
+.search {
+    max-width: 280px;
+}
+
+/* ---------- Tegning af carporten (SVG) ---------- */
+
+.drawing svg {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+}
+
+.roof {
+    fill: var(--wood);
+    stroke: var(--darkblue);
+    stroke-width: 3;
+}
+
+.measure-line {
+    stroke: var(--darkblue);
+    stroke-width: 2;
+}
+
+.measure-text {
+    fill: var(--darkblue);
+    font-size: 24px;
+    text-anchor: middle;
+}
+
+/* Den lille forhåndsvisning på "Design din carport" er tegnet i en mindre skala */
+.preview .roof {
+    stroke-width: 2;
+}
+
+.preview .measure-line {
+    stroke-width: 1;
+}
+
+.preview .measure-text {
+    font-size: 15px;
+}
+
+/* Klasser til den detaljerede plantegning i fragments/drawing.html */
+.dim-line { stroke: var(--black); stroke-width: 1.2; }
+.dim-text { font-size: 22px; fill: var(--black); }
+.wood { fill: var(--wood); stroke: #8a6a3e; stroke-width: 1; }
+.post { fill: #a5783f; stroke: #5d4323; stroke-width: 1; }
+.strap { stroke: var(--darkgrey); stroke-width: 2; stroke-dasharray: 10 6; }
+.outline { fill: none; stroke: var(--black); stroke-width: 1.6; }
+
+/* ---------- Responsivt design ---------- */
+
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    main {
+        padding: 24px 16px;
+    }
+
+    .menubar {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-right {
+        gap: 12px 16px;
+    }
+
+    .hero,
+    .two-columns,
+    .step-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    .progress {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .stats,
+    .field-row,
+    .progress {
+        grid-template-columns: 1fr;
+    }
+
+    .search {
+        max-width: none;
+    }
+}

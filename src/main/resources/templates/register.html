@@ -1,89 +1,65 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Opret bruger')}">
-    <meta charset="UTF-8">
-    <title>Opret bruger – Fog Carport</title>
-    <link rel="stylesheet" href="../public/css/style.css">
+
+<head th:replace="~{fragments :: head('Opret bruger')}">
+    <title>Opret bruger</title>
 </head>
+
 <body>
-<svg th:replace="~{fragments/layout :: icons}"></svg>
 
-<div class="auth">
+<header th:replace="~{fragments :: header}"></header>
 
-    <aside class="auth-side">
-        <a class="brand" th:href="@{/}" href="index.html">
-            <svg class="brand-mark"><use href="#i-fog"/></svg>
-            <span class="brand-name">Fog</span>
-        </a>
+<main class="form-page">
 
-        <div class="hero">
-            <h2>Carport projekt</h2>
-            <p>Opret en bruger, så du kan følge dine forespørgsler og tilbud
-               på carporte – alt samlet ét sted.</p>
-            <svg viewBox="0 0 440 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-                <path d="M30 60 220 20l190 40-190 40z"/>
-                <path d="M30 60v10l190 40 190-40V60"/>
-                <path d="M50 73v90M120 88v90M220 110v70M320 88v90M390 73v90"/>
-                <path d="M320 92v86h70V78" opacity=".8"/>
-                <path d="M330 100h50M330 115h50M330 130h50M330 145h50M330 160h50" opacity=".5"/>
-                <path d="M10 175h420" opacity=".4"/>
-            </svg>
+    <form class="box form-box" id="register-form" th:action="@{/register}" method="post">
+
+        <h1>Opret bruger</h1>
+
+        <p class="grey-text">Udfyld felterne for at oprette en kundekonto.</p>
+
+        <p class="message error" th:if="${error}" th:text="${error}">Udfyld alle felter!</p>
+
+        <div class="field">
+            <label for="name">Navn</label>
+            <input type="text" id="name" name="name" th:value="${name}"
+                   placeholder="Fornavn Efternavn" autocomplete="name" required autofocus>
         </div>
 
-        <p class="legal">Johannes Fog A/S · Semesterprojekt · Demo</p>
-    </aside>
+        <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" th:value="${email}"
+                   placeholder="navn@eksempel.dk" autocomplete="email" required>
+        </div>
 
-    <section class="auth-form">
-        <form class="auth-card" th:action="@{/register}" method="post">
-            <h1>Opret bruger</h1>
-            <p>Udfyld felterne for at oprette en kundekonto.</p>
+        <div class="field">
+            <label for="password">Adgangskode</label>
+            <input type="password" id="password" name="password"
+                   autocomplete="new-password" required>
+        </div>
 
-            <div class="notice warn mb-16" th:if="${error}">
-                <svg><use href="#i-info"/></svg>
-                <span th:text="${error}">Udfyld alle felter!</span>
-            </div>
+        <div class="field">
+            <label for="password2">Gentag adgangskode</label>
+            <input type="password" id="password2" name="password2"
+                   autocomplete="new-password" required>
+        </div>
 
-            <div class="field">
-                <label for="name">Navn</label>
-                <div class="control">
-                    <input type="text" id="name" name="name" th:value="${name}"
-                           placeholder="Fornavn Efternavn" autocomplete="name" required autofocus>
-                </div>
-            </div>
+        <!-- Vises af register.js, hvis de to adgangskoder ikke er ens -->
+        <p class="message error hidden" id="password-error">Adgangskoderne skal være ens.</p>
 
-            <div class="field">
-                <label for="email">E-mail</label>
-                <div class="control">
-                    <input type="email" id="email" name="email" th:value="${email}"
-                           placeholder="navn@eksempel.dk" autocomplete="email" required>
-                </div>
-            </div>
+        <button class="button" type="submit">Opret bruger</button>
 
-            <div class="field">
-                <label for="password">Adgangskode</label>
-                <div class="control">
-                    <input type="password" id="password" name="password"
-                           autocomplete="new-password" required>
-                </div>
-            </div>
+        <p class="grey-text">
+            Har du allerede en konto?
+            <a th:href="@{/login}">Log ind</a>
+        </p>
 
-            <div class="field">
-                <label for="password2">Gentag adgangskode</label>
-                <div class="control">
-                    <input type="password" id="password2" name="password2"
-                           autocomplete="new-password" required>
-                </div>
-            </div>
+    </form>
 
-            <button type="submit" class="btn primary block">
-                <svg><use href="#i-user"/></svg> Opret bruger
-            </button>
+</main>
 
-            <p class="alt">Har du allerede en konto? <a th:href="@{/login}" href="login.html">Log ind</a></p>
-        </form>
-    </section>
+<footer th:replace="~{fragments :: footer}"></footer>
 
-</div>
+<script th:src="@{/js/register.js}" defer></script>
 
 </body>
 </html>

@@ -1,140 +1,48 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Log ind')}">
+<head th:replace="~{fragments :: head('Log ind')}">
     <title>Log ind</title>
 </head>
 
 <body>
 
-<svg th:replace="~{fragments/layout :: icons}"></svg>
+<header th:replace="~{fragments :: header}"></header>
 
-<div class="auth">
+<main class="form-page">
 
-    <aside class="auth-side">
+    <form class="box form-box" th:action="@{/login}" method="post">
 
-        <a class="brand" th:href="@{/}">
+        <h1>Log ind</h1>
 
-            <svg class="brand-mark">
-                <use href="#i-fog"/>
-            </svg>
+        <p class="grey-text">Log ind med din e-mail og adgangskode.</p>
 
-            <span class="brand-name">Fog</span>
+        <p class="message error" th:if="${error != null}" th:text="${error}"></p>
 
-        </a>
-
-        <div class="hero">
-
-            <h2>Din carport.<br>Dine mål.</h2>
-
-            <p>
-                Log ind og følg dine forespørgsler,
-                tilbud og carporte.
-            </p>
-
-            <svg viewBox="0 0 440 180"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.6"
-                 stroke-linejoin="round">
-
-                <path d="M30 60 220 20l190 40-190 40z"/>
-                <path d="M30 60v10l190 40 190-40V60"/>
-                <path d="M50 73v90M120 88v90M220 110v70M320 88v90M390 73v90"/>
-                <path d="M10 175h420" opacity=".4"/>
-
-            </svg>
-
+        <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email"
+                   autocomplete="username" placeholder="din@email.dk" required>
         </div>
 
-        <p class="legal">
-            Fog Quickbyg · Semesterprojekt
+        <div class="field">
+            <label for="password">Adgangskode</label>
+            <input type="password" id="password" name="password"
+                   autocomplete="current-password" required>
+        </div>
+
+        <button class="button" type="submit">Log ind</button>
+
+        <p class="grey-text">
+            Har du ikke en bruger?
+            <a th:href="@{/register}">Opret en bruger</a>
         </p>
 
-    </aside>
+    </form>
 
-    <section class="auth-form">
+</main>
 
-        <form class="auth-card"
-              th:action="@{/login}"
-              method="post">
-
-            <h1>Log ind</h1>
-
-            <p>Log ind med din e-mail og adgangskode.</p>
-
-            <div class="notice warn mb-16"
-                 th:if="${error != null}">
-
-                <svg><use href="#i-info"/></svg>
-
-                <span th:text="${error}"></span>
-
-            </div>
-
-            <div class="field">
-
-                <label for="email">E-mail</label>
-
-                <div class="control">
-
-                    <input type="email"
-                           id="email"
-                           name="email"
-                           autocomplete="username"
-                           placeholder="din@email.dk"
-                           required>
-
-                </div>
-
-            </div>
-
-            <div class="field">
-
-                <label for="password">Adgangskode</label>
-
-                <div class="control">
-
-                    <input type="password"
-                           id="password"
-                           name="password"
-                           autocomplete="current-password"
-                           required>
-
-                </div>
-
-            </div>
-
-            <button class="btn primary block" type="submit">
-
-                <svg><use href="#i-logout"/></svg>
-                Log ind
-
-            </button>
-
-            <p class="alt">
-
-                Har du ikke en bruger?
-
-                <a th:href="@{/register}">
-                    Opret en bruger
-                </a>
-
-            </p>
-
-            <p class="alt">
-
-                <a th:href="@{/}">
-                    ← Tilbage til forsiden
-                </a>
-
-            </p>
-
-        </form>
-
-    </section>
-
-</div>
+<footer th:replace="~{fragments :: footer}"></footer>
 
 </body>
 </html>
