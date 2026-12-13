@@ -40,13 +40,18 @@
                 2. Tilbud
             </li>
 
-            <li th:classappend="${order.status == 'paid' ? 'current'
+            <li th:classappend="${order.status == 'payment_sent' ? 'current'
                                  : order.status == 'delivered' ? 'done' : ''}">
-                3. Betalt
+                3. Betaling sendt
+            </li>
+
+            <li th:classappend="${order.status == 'payment_confirmed' ? 'current'
+                                 : order.status == 'delivered' ? 'done' : ''}">
+                4. Betaling bekræftet
             </li>
 
             <li th:classappend="${order.status == 'delivered' ? 'done' : ''}">
-                4. Leveret
+                5. Leveret
             </li>
 
         </ol>
@@ -108,8 +113,12 @@
                                  ? order.salesPrice + ' kr.'
                                  : 'Pris ikke registreret'}">
                     </p>
-
                 </th:block>
+
+                <th:block>
+                    <form type="button" th:action="@{/customer/orders/{id}/pay(id=${order.orderId})}" method="post" class="button" th:if="${order.salesPrice != null && order.status=='offer_sent'}"> Betal nu </form>
+                </th:block>
+
 
             </section>
 
@@ -121,6 +130,7 @@
                    th:if="${order.status != 'paid' and order.status != 'delivered'}">
                     Styklisten frigives først, når ordren er betalt.
                 </p>
+
 
                 <p class="grey-text"
                    th:if="${order.status == 'paid' or order.status == 'delivered'}">

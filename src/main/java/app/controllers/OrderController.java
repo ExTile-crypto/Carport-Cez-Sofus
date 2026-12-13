@@ -43,6 +43,7 @@ public class OrderController {
 
         app.routes.get("/customer/orders", this::customerOrders);
         app.routes.get("/customer/orders/{id}", this::customerOrder);
+        app.routes.post("/payment", this::requestPage);
 
         //Begge??
 
