@@ -14,11 +14,8 @@ import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.sql.SQLException;
+import java.util.*;
 
 public class OrderController {
 
@@ -47,12 +44,17 @@ public class OrderController {
         app.routes.get("/customer/orders", this::customerOrders);
         app.routes.get("/customer/orders/{id}", this::customerOrder);
 
+        //Begge??
+
+        app.routes.post("/orders/{id}/dimensions", this::updateOrder);
+
         // Sælgerportal
 
         app.routes.get("/dashboard", this::dashboard);
         app.routes.get("/orders", this::showOrders);
         app.routes.get("/orders/{id}", this::showOrder);
         app.routes.post("/orders/{id}/status", this::updateOrderStatus);
+        app.routes.post("/orders/{id}/price", this::setPrice);
 
     }
 
@@ -86,12 +88,14 @@ public class OrderController {
 
         // Server-side validering
 
-        if (width < 240 || width > 600 || width % 30 != 0 ||
-                length < 240 || length > 780 || length % 30 != 0) {
-
+        if (!dimensionCheck(width, length)){
             showRequestError(ctx);
+            ctx.result("Ugyldige dimensioner");
             return;
+
         }
+
+
 
         Order order = new Order(
                 null,
@@ -393,21 +397,36 @@ public class OrderController {
 
     private static final List<String> VALID_STATUSES = List.of("request", "offer_sent", "paid", "delivered");
 
-    private void updateOrderStatus(Context ctx) throws DatabaseException {
+    private void updateOrderStatus(Context ctx) throws DatabaseException{
         User user = requireRole(ctx, "salesperson");
         if (user == null) {
             return;
         }
         UUID orderId;
         orderId = UUID.fromString(ctx.pathParam("id"));
-
         String status = ctx.formParam("status");
+
+
+
+        // Opdatering af status kræver en sat salgspris.
+
+        String salePriceCheck = ctx.formParam("saleprice");
+        // Tjek for salgspris i database
+        if ((orderService.getOrderById(orderId).getSalesPrice()==null
+                || orderService.getOrderById(orderId).getSalesPrice().equals(BigDecimal.ZERO))
+                // Tjek om ny salgspris er angivet i formen.
+                && (salePriceCheck==null || salePriceCheck.equals("0")) ){
+            showRequestError(ctx);
+            ctx.result("Kan ikke opdatere status for ordre uden pris");
+            return;
+        }
+
         orderService.updateRequestStatus(orderId, status);
         ctx.redirect("/orders/");
-
-
     }
 
+
+    // setPrice håndterer både prissætning, og evt status opdatering fra formen i order.html hvis angivet.
     private void setPrice(Context ctx) throws DatabaseException {
         User user = requireRole(ctx, "salesperson");
         if (user == null) {
@@ -418,16 +437,77 @@ public class OrderController {
 
         BigDecimal decimalPrice;
 
+        String saleprice = ctx.formParam("saleprice");
 
-        //Form er endnu ikke wired til html. *Placeholder*
-        double price = Double.parseDouble((ctx.formParam("setPrice")));
-
-        decimalPrice = BigDecimal.valueOf(price);
+        decimalPrice = BigDecimal.valueOf(Double.parseDouble(saleprice));
 
         orderService.setSalesPrice(orderId,decimalPrice,user.getUserId());
+
+        String statusCheck = ctx.formParam("status");
+
+
+        if(!Objects.equals(statusCheck, orderService.getOrderById(orderId).getStatus())){
+        orderService.updateRequestStatus(orderId, statusCheck);
+        }
 
         ctx.redirect("/orders/" + orderId);
 
 
+
     }
+
+    public void updateOrder(Context ctx)
+            throws DatabaseException, SQLException {
+
+        User user = requireRole(ctx, "salesperson");
+
+        if (user == null) {
+            return;
+        }
+
+        UUID orderId;
+        int width;
+        int length;
+
+        try {
+            orderId = UUID.fromString(ctx.pathParam("id"));
+            width = Integer.parseInt(ctx.formParam("width"));
+            length = Integer.parseInt(ctx.formParam("length"));
+
+        } catch (NumberFormatException e) {
+
+            showRequestError(ctx);
+            return;
+        }
+
+        // Server-side validering
+
+        if (!dimensionCheck(width, length)){
+            showRequestError(ctx);
+            ctx.result("Ugyldige dimensioner");
+            return;
+        }
+
+        List<Material> materials = materialService.getAllMaterials();
+
+        CarportCalculator calculator = new CarportCalculator(materials);
+
+        List<OrderLine> lines = calculator.calcPartsList(width, length);
+
+
+        orderService.updateOrder(orderId, width, length, lines);
+
+        ctx.redirect("/orders/" + orderId);
+    }
+    
+    // Server-side validering hjælper metode.
+    private boolean dimensionCheck(int width, int length){
+        if (width < 240 || width > 600 || width % 30 != 0 ||
+                length < 240 || length > 780 || length % 30 != 0) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
 }

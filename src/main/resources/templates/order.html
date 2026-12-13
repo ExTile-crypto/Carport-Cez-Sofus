@@ -185,11 +185,11 @@
 
                 <h2>Tilbudsbehandling</h2>
                 <form method="post" id="tilbudsbehandling"
-                      th:action="@{/orders/{id}/(id=${order.orderId})}">
+                      th:action="@{/orders/{id}/price(id=${order.orderId})}">
 
                     <label for="saleprice">Salgspris</label>
                     <input type="number" id="saleprice" name="saleprice"
-                           th:min="${partialCost}" max="600" th:value="${order.saleprice}" required>
+                           th:min="${partialCost}" max="500000" th:value="${order.salesPrice}" required>
 
                     <label for="status">Status</label>
                         <select id="status" name ="status">
@@ -199,9 +199,7 @@
                             <option value="delivered"  th:selected="${order.status == 'delivered'}">Leveret</option>
                         </select>
 
-
-
-                    <button type="submit" action="POST">Sæt salgpris og ændre status</button>
+                    <button type="submit">Sæt salgpris og ændre status</button>
                 </form>
                 <p class="message">
 

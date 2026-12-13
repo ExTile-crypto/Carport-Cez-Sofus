@@ -47,6 +47,36 @@ ConnectionPool connectionPool;
         String deleteOldLinesQuery = "DELETE FROM order_lines WHERE order_id = ?";
         String insertNewLineQuery = "INSERT INTO order_lines (order_id, material_id, quantity, description) VALUES (?,?,?,?)";
 
+        try(Connection connection = connectionPool.getConnection()){
+            connection.setAutoCommit(false);
+            PreparedStatement ps1 = connection.prepareStatement(updateOrderQuery);
+            PreparedStatement ps2 = connection.prepareStatement(deleteOldLinesQuery);
+            PreparedStatement ps3 = connection.prepareStatement(insertNewLineQuery);
+
+            ps1.setInt(1, width);
+            ps1.setInt(2, length);
+            ps1.setObject(3, orderId);
+            ps1.executeUpdate();
+
+            ps2.setObject(1, orderId);
+            ps2.executeUpdate();
+
+
+            for (OrderLine line : updateLines){
+                ps3.setObject(1,orderId);
+                ps3.setObject(2, line.getMaterialId());
+                ps3.setInt(3, line.getQuantity());
+                ps3.setString(4, line.getDescription());
+                ps3.addBatch();
+            }
+            ps3.executeBatch();
+
+            connection.commit();
+
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 
@@ -84,7 +114,7 @@ ConnectionPool connectionPool;
             throw new DatabaseException("Kunne ikke opdatere status");
         }
     }
-    public Order getOrderById(UUID orderId) throws DatabaseException, SQLException {
+    public Order getOrderById(UUID orderId) throws DatabaseException {
         String query = "SELECT order_id, customer_id, salesperson_id, width, length, " +
                 "status, sales_price, creation_date " +
                 "FROM orders WHERE order_id = ?";
@@ -95,7 +125,8 @@ ConnectionPool connectionPool;
             ps.setObject(1, orderId);
 
             try(ResultSet rs = ps.executeQuery()) {
-                if (!rs.next()){ return null;} else{
+                if (!rs.next()){ return null;}
+
                 return new Order(
                         rs.getObject("order_id", UUID.class),
                         rs.getObject("customer_id", UUID.class),
@@ -110,8 +141,6 @@ ConnectionPool connectionPool;
                 throw new DatabaseException("Kunne ikke finde ordre");
             }
         }
-
-    }
     public void setSalePrice(UUID orderId, BigDecimal price, UUID salesperson) throws DatabaseException {
         String query = "UPDATE orders SET sales_price = ?, salesperson_id = ? WHERE order_id = ?";
 
