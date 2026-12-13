@@ -184,10 +184,29 @@
             <section class="box">
 
                 <h2>Tilbudsbehandling</h2>
+                <form method="post" id="tilbudsbehandling"
+                      th:action="@{/orders/{id}/(id=${order.orderId})}">
 
+                    <label for="saleprice">Salgspris</label>
+                    <input type="number" id="saleprice" name="saleprice"
+                           th:min="${partialCost}" max="600" th:value="${order.saleprice}" required>
+
+                    <label for="status">Status</label>
+                        <select id="status" name ="status">
+                            <option value="request"    th:selected="${order.status == 'request'}">Forespørgsel</option>
+                            <option value="offer_sent" th:selected="${order.status == 'offer_sent'}">Tilbud sendt</option>
+                            <option value="paid"       th:selected="${order.status == 'paid'}">Betalt</option>
+                            <option value="delivered"  th:selected="${order.status == 'delivered'}">Leveret</option>
+                        </select>
+
+
+
+                    <button type="submit" action="POST">Sæt salgpris og ændre status</button>
+                </form>
                 <p class="message">
-                    Redigering af salgspris, afsendelse af tilbud
-                    og ændring af status skal kobles til backenden.
+
+
+
                 </p>
 
             </section>
@@ -201,4 +220,11 @@
 <footer th:replace="~{fragments :: footer}"></footer>
 
 </body>
+<script>
+
+
+
+
+
+</script>
 </html>
