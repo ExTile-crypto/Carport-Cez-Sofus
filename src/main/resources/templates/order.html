@@ -88,7 +88,20 @@
 
                 <h2>Konfiguration</h2>
 
-                <form method="post"
+
+                <!-- toggle knap og ændring af carport dimensioner efter kundens forespørgsel -->
+                <button type="button"
+                th:if="${order.status == 'request'}"
+                onclick="const h = document.getElementById('update');
+                if(h.hasAttribute('hidden')) {
+                    h.removeAttribute('hidden');
+                } else {
+                    h.setAttribute('hidden', '')}">
+                Rediger mål
+                </button>
+
+                <form method="post" id="update" hidden
+
                       th:if="${order.status == 'request'}"
                       th:action="@{/orders/{id}/dimensions(id=${order.orderId})}">
 
@@ -102,6 +115,7 @@
 
                     <button type="submit">Opdater mål</button>
                 </form>
+
 
                 <ul class="info-list">
                     <li>
