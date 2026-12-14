@@ -69,6 +69,7 @@ ConnectionPool connectionPool;
                 ps3.setString(4, line.getDescription());
                 ps3.addBatch();
             }
+
             ps3.executeBatch();
 
             connection.commit();
@@ -185,51 +186,56 @@ ConnectionPool connectionPool;
         return orders;
     }
  // Tilføj ny transaktionslog tabel for at logge sælger der bekræftede transaktionen, tidspunkt?
-    public boolean payOrder(UUID orderId, UUID salespersonId) throws DatabaseException, SQLException {
+    public void confirmPayment(UUID orderId) throws DatabaseException{
         String checkStatus = "SELECT status FROM orders WHERE order_id = ? FOR UPDATE";
-        String checkSalespersonId = "SELECT role FROM users WHERE user_id = ?";
-        String updateStatus = "UPDATE orders SET status = 'payment_confirmed', salesperson_id = ? WHERE order_id = ?";
+        String updateStatus = "UPDATE orders SET status = 'payment_confirmed' WHERE order_id = ?";
 
         try (Connection connection = connectionPool.getConnection()) {
             connection.setAutoCommit(false);
             try (PreparedStatement ps1 = connection.prepareStatement(checkStatus);
-                 PreparedStatement ps2 = connection.prepareStatement(updateStatus);
-                 PreparedStatement ps3 = connection.prepareStatement(checkSalespersonId)) {
-
+                 PreparedStatement ps2 = connection.prepareStatement(updateStatus);) {
 
                 ps1.setObject(1, orderId);
                 ResultSet rs = ps1.executeQuery();
                 rs.next();
                 String status = rs.getString("status");
 
-                ps3.setObject(1, salespersonId);
-                ResultSet rs3 = ps3.executeQuery();
-                rs3.next();
-                String salesperson = rs3.getString("role");
-
-                if (!rs3.next() || !salesperson.equals("salesperson")){
+                if (!status.equals("payment_sent")) {
                     connection.rollback();
-                    return false;
+                    return;
                 }
-
-                if (!rs.next() || !status.equals("payment_sent")) {
-                    connection.rollback();
-                    return false;
-                }
-
-                ps2.setObject(1, salespersonId);
-                ps2.setObject(2, orderId);
+                ps2.setObject(1, orderId);
                 ps2.executeUpdate();
                 connection.commit();
-                return true;
 
             } catch (SQLException e) {
             connection.rollback();
             throw new DatabaseException("Kunne ikke bekræfte betaling",e.getMessage());
         }
+    } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
-}
 
+    public boolean customerPayInvoice(UUID orderId) throws DatabaseException {
+        String query = "UPDATE orders set STATUS = ? WHERE order_id = ?";
+
+        try (Connection connection = connectionPool.getConnection()) {
+            PreparedStatement ps1 = connection.prepareStatement(query);
+                ps1.setString(1, "payment_sent");
+                ps1.setObject(2, orderId);
+                ps1.executeUpdate();
+
+            return true;
+
+        } catch (SQLException e) {
+            throw new DatabaseException("Kunne ikke bekræfte betaling",e.getMessage());
+
+
+        }
+
+
+    }
 }
 
 

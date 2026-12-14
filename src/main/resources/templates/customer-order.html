@@ -116,7 +116,16 @@
                 </th:block>
 
                 <th:block>
-                    <form type="button" th:action="@{/customer/orders/{id}/pay(id=${order.orderId})}" method="post" class="button" th:if="${order.salesPrice != null && order.status=='offer_sent'}"> Betal nu </form>
+                    <form type="submit" th:action="@{/customer/orders/{id}/payment(id=${order.orderId})}" method="post" th:if="${order.salesPrice != null && order.status=='offer_sent'}">
+                    <button type="submit" class="button"> Betal nu </button>
+                    </form>
+                </th:block>
+
+                <th:block>
+                    <p class="message"  style="background-color: #1e8a3c"
+                       th:if="${order.status == 'payment_sent' and order.status != 'delivered'}">
+                        Fakturaen er betalt og venter på bekræftelse fra en af vores sælgere.
+                    </p>
                 </th:block>
 
 

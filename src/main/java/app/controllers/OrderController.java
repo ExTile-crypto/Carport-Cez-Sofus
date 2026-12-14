@@ -43,8 +43,7 @@ public class OrderController {
 
         app.routes.get("/customer/orders", this::customerOrders);
         app.routes.get("/customer/orders/{id}", this::customerOrder);
-        app.routes.post("/payment", this::requestPage);
-
+        app.routes.post("/customer/orders/{id}/payment", this::payment);
         //Begge??
 
         app.routes.post("/orders/{id}/dimensions", this::updateOrder);
@@ -405,7 +404,9 @@ public class OrderController {
         }
         UUID orderId;
         orderId = UUID.fromString(ctx.pathParam("id"));
+        String currentStatus = orderService.getOrderById(orderId).getStatus();
         String status = ctx.formParam("status");
+
 
 
 
@@ -421,7 +422,6 @@ public class OrderController {
             ctx.result("Kan ikke opdatere status for ordre uden pris");
             return;
         }
-
         orderService.updateRequestStatus(orderId, status);
         ctx.redirect("/orders/");
     }
@@ -509,6 +509,17 @@ public class OrderController {
         } else {
             return true;
         }
+    }
+    private void payment(Context ctx) throws DatabaseException {
+        User user = requireRole(ctx, "customer");
+
+        if (user == null) {
+            return;
+        }
+        UUID orderId;
+            orderId = UUID.fromString(ctx.pathParam("id"));
+            orderService.customerPayInvoice(orderId);
+            ctx.result("payment complete");
     }
 
 }

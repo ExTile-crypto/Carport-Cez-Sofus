@@ -6,6 +6,7 @@ import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.persistence.OrderMapper;
 
+import javax.xml.crypto.Data;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
@@ -52,13 +53,36 @@ public class OrderService {
     public void updateRequestStatus(UUID orderId,
                                     String status)
             throws DatabaseException {
+        String currentStatus = getOrderById(orderId).getStatus();
 
-        orderMapper.updateRequestStatus(orderId, status);
+        if(status.equals("payment_confirmed") && currentStatus.equals("payment_sent") ){
+            orderMapper.confirmPayment(orderId);
+            return;
+        }
+        if (status.equals("delivered") && currentStatus.equals("payment_confirmed")){
+            orderMapper.updateRequestStatus(orderId, status);
+            return;
+        }
+        if(status.equals("offer_sent") && currentStatus.equals("request")){
+            orderMapper.updateRequestStatus(orderId, status);
+            return;
+        }
+
+return;
     }
 
     public void setSalesPrice(UUID orderId, BigDecimal price, UUID salespersonId) throws DatabaseException {
 
         orderMapper.setSalePrice(orderId,price,salespersonId);
 
+    }
+
+    public boolean customerPayInvoice(UUID orderId) throws DatabaseException {
+        orderMapper.customerPayInvoice(orderId);
+        return true;
+    }
+    public boolean confirmPayment(UUID orderId, UUID salespersonId) throws DatabaseException, SQLException {
+        orderMapper.confirmPayment(orderId);
+        return true;
     }
 }

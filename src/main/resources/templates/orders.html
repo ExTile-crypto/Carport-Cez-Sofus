@@ -31,8 +31,11 @@
             <a th:href="@{/orders(status='offer_sent')}"
                th:classappend="${selectedStatus == 'offer_sent' ? 'active' : ''}">Tilbud sendt</a>
 
-            <a th:href="@{/orders(status='paid')}"
-               th:classappend="${selectedStatus == 'paid' ? 'active' : ''}">Betalt</a>
+            <a th:href="@{/orders(status='payment_sent')}"
+               th:classappend="${selectedStatus == 'payment_sent' ? 'active' : ''}">Betaling sendt</a>
+
+            <a th:href="@{/orders(status='payment_confirmed')}"
+               th:classappend="${selectedStatus == 'payment_confirmed' ? 'active' : ''}">Betaling bekræftet</a>
 
             <a th:href="@{/orders(status='delivered')}"
                th:classappend="${selectedStatus == 'delivered' ? 'active' : ''}">Leveret</a>
@@ -87,7 +90,7 @@
 
                     <td>
                         <a class="button button-light button-small"
-                           th:href="@{/orders/{id}(id=${order.orderId})}">Åbn</a>
+                           th:href="@{/orders/{id}(id=${order.orderId})}">Åbn </a>
                     </td>
 
                 </tr>

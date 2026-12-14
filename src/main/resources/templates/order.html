@@ -189,21 +189,27 @@
                       th:action="@{/orders/{id}/price(id=${order.orderId})}">
 
 
+
                     <!-- Mangler decimaltegn håndtering -->
                     <label for="saleprice">Salgspris</label>
                     <input type="number" id="saleprice" name="saleprice"
                            th:min="${partialCost}" max="500000" step="0.01" th:value="${order.salesPrice}" required>
+                            <h4 th:text="${'Nuværende status: '+ order.status}"> </h4>
 
-                    <label for="status">Status</label>
-                        <select id="status" name ="status">
-                            <option value="request"    th:selected="${order.status == 'request'}">Forespørgsel</option>
-                            <option value="offer_sent" th:selected="${order.status == 'offer_sent'}">Tilbud sendt</option>
-                            <option value="paid"       th:selected="${order.status == 'paid'}">Betalt</option>
-                            <option value="delivered"  th:selected="${order.status == 'delivered'}">Leveret</option>
-                        </select>
-
-                    <button type="submit">Sæt salgpris og ændre status</button>
+                    <!--  -->
+                    <button type="submit">Sæt salgpris</button>
                 </form>
+
+
+                <!-- fjern knapper til ordre status ændring afhængig af nuværende status -->
+
+                <form id="status" method="post" th:action="@{/orders/{id}/status(id=${order.orderId})}">
+                    <button type="submit" name="status" value="offer_sent">Send tilbud</button>
+                    <button type="submit" name="status" value="payment_confirmed">Bekræft betaling</button>
+                    <button type="submit" name="status" value="delivered">Leveret</button>
+                </form>
+
+
                 <p class="message">
 
 
