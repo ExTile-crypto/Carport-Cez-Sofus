@@ -1,5 +1,6 @@
 package app.services;
 
+import app.dto.OrderLineDTO;
 import app.entities.Order;
 import app.entities.OrderLine;
 import app.exceptions.DatabaseException;
@@ -42,6 +43,19 @@ public class OrderService {
 
     public Order getOrderById(UUID orderId) throws DatabaseException {
         return orderMapper.getOrderById(orderId);
+    }
+
+    public List<OrderLineDTO> getOrderLinesById(UUID orderId) throws DatabaseException{
+        return orderMapper.getOrderLinesByOrderID(orderId);
+    }
+    public BigDecimal calcPartialCost(List<OrderLineDTO> orderLines){
+        BigDecimal partialCost = BigDecimal.ZERO;
+
+        for (OrderLineDTO line : orderLines){
+            partialCost = partialCost.add(line.getLinePrice());
+        }
+        return partialCost;
+
     }
 
     public List<Order> getAllOrder()

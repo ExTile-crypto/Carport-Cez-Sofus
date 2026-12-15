@@ -136,16 +136,46 @@
                 <h2>Stykliste</h2>
 
                 <p class="message"
-                   th:if="${order.status != 'paid' and order.status != 'delivered'}">
+                   th:if="${order.status != 'payment_confirmed' and order.status != 'delivered'}">
                     Styklisten frigives først, når ordren er betalt.
                 </p>
 
 
-                <p class="grey-text"
-                   th:if="${order.status == 'paid' or order.status == 'delivered'}">
-                    Ordren er betalt. Visning af den gemte stykliste
-                    mangler endnu at blive tilkoblet.
-                </p>
+                <th:block
+                   th:if="${order.status == 'payment_confirmed' or order.status == 'delivered'}">
+                <table class="wrap-text">
+
+                    <thead>
+                    <tr>
+                        <th>Materiale</th>
+                        <th>Længde</th>
+                        <th>Antal</th>
+                        <th>Enhed</th>
+                        <th>Bemærkning</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="line : ${orderLines}">
+
+                        <td th:text="${line.name}"></td>
+
+                        <td th:text="${line.length != null and line.length > 0} ? ${line.length} + ' cm':''"></td>
+
+                        <td th:text="${line.quantity}"></td>
+
+                        <td th:text="${line.unit}"></td>
+
+                        <td th:text="${line.description}"></td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+                </th:block>
+
 
             </section>
 

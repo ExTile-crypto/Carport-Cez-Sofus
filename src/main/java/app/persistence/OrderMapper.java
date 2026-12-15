@@ -1,5 +1,6 @@
 package app.persistence;
 
+import app.dto.OrderLineDTO;
 import app.entities.Order;
 import app.entities.OrderLine;
 import app.exceptions.DatabaseException;
@@ -235,6 +236,42 @@ ConnectionPool connectionPool;
         }
 
 
+
+
+    }
+
+    public List<OrderLineDTO> getOrderLinesByOrderID(UUID orderId) throws DatabaseException {
+        String query = "SELECT m.name, m.length, m.unit, m.price, ol.quantity, ol.description FROM order_lines ol JOIN materials m ON ol.material_id = m.material_id " +
+                "WHERE ol.order_id = ?";
+
+        List<OrderLineDTO> orderLines = new ArrayList<>();
+
+        try (Connection connection = connectionPool.getConnection();
+        PreparedStatement ps = connection.prepareStatement(query)){
+
+            ps.setObject(1, orderId);
+
+            try (ResultSet rs = ps.executeQuery()){
+
+                while(rs.next()){
+                    String name = rs.getString("name");
+                    String unit = rs.getString("unit");
+                    int length = rs.getInt("length");
+                    BigDecimal price = rs.getBigDecimal("price");
+                    int quantity = rs.getInt("quantity");
+                    String description = rs.getString("description");
+
+                    BigDecimal linePrice = price.multiply(BigDecimal.valueOf(quantity));
+
+                    orderLines.add(new OrderLineDTO(name,length,quantity,description,linePrice,unit));
+
+                }
+
+            }
+        } catch (SQLException e){
+            throw new DatabaseException("Kunne ikke hente stykliste", e.getMessage());
+        }
+        return orderLines;
     }
 }
 

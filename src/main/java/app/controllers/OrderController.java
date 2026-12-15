@@ -1,6 +1,7 @@
 package app.controllers;
 
 import app.calculators.CarportCalculator;
+import app.dto.OrderLineDTO;
 import app.entities.Material;
 import app.entities.Order;
 import app.entities.OrderLine;
@@ -153,7 +154,6 @@ public class OrderController {
 
         ctx.render("customer-orders", model);
     }
-
     private void customerOrder(Context ctx)
             throws DatabaseException {
 
@@ -182,7 +182,15 @@ public class OrderController {
 
         model.put("order", order);
 
+
+
+        if(order.getStatus().equals("payment_confirmed")){
+            model.put("orderLines",orderService.getOrderLinesById(order.getOrderId()));
+
+        }
+
         ctx.render("customer-order", model);
+
     }
 
     private void dashboard(Context ctx)
@@ -281,64 +289,13 @@ public class OrderController {
             return;
         }
 
-        List<Material> materials =
-                materialService.getAllMaterials();
+        List<OrderLineDTO> orderlines = orderService.getOrderLinesById(order.getOrderId());
 
-        CarportCalculator calculator =
-                new CarportCalculator(materials);
 
-        List<OrderLine> lines =
-                calculator.calcPartsList(
-                        order.getWidth(),
-                        order.getLength()
-                );
-
-        Map<UUID, Material> materialsById = new HashMap<>();
-
-        for (Material material : materials) {
-
-            materialsById.put(
-                    material.getMaterialId(),
-                    material
-            );
-        }
-
-        List<Map<String, Object>> materialRows =
-                new ArrayList<>();
-
-        BigDecimal partialCost = BigDecimal.ZERO;
-
-        for (OrderLine line : lines) {
-
-            Material material =
-                    materialsById.get(line.getMaterialId());
-
-            if (material == null) {
-                continue;
-            }
-
-            Map<String, Object> row = new HashMap<>();
-
-            row.put("name", material.getName());
-            row.put("length", material.getLength());
-            row.put("quantity", line.getQuantity());
-            row.put("unit", material.getUnit());
-            row.put("description", line.getDescription());
-
-            materialRows.add(row);
-
-            BigDecimal linePrice =
-                    material.getPrice().multiply(
-                            BigDecimal.valueOf(line.getQuantity())
-                    );
-
-            partialCost = partialCost.add(linePrice);
-        }
-
+        BigDecimal partialCost = orderService.calcPartialCost(orderlines);
         Map<String, Object> model = UserController.model(ctx);
-
         model.put("order", order);
-        model.put("materialRows", materialRows);
+        model.put("orderLines", orderlines);
         model.put("partialCost", partialCost);
 
         ctx.render("order", model);
