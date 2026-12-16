@@ -4,19 +4,14 @@ import java.sql.SQLException;
 
 public class DatabaseException extends Exception
 {
-    public DatabaseException(String userMessage)
+    public DatabaseException(String message)
     {
-        super(userMessage);
-        System.out.println("userMessage: " + userMessage);
+        super(message);
+
     }
 
-    public DatabaseException(String userMessage, String systemMessage)
+    public DatabaseException(String message, Throwable cause)
     {
-        super(userMessage);
-        System.out.println("userMessage: " + userMessage);
-        System.out.println("errorMessage: " + systemMessage);
-    }
-
-    public DatabaseException(String kunneIkkeHenteOrdrer, SQLException e) {
+        super(message, cause);
     }
 }

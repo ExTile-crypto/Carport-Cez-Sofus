@@ -39,7 +39,7 @@ ConnectionPool connectionPool;
             preparedStatement.executeBatch();
 
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke lave orderlines", e.getMessage());
+            throw new DatabaseException("Kunne ikke lave orderlines", e);
         }
     }
     public void updateOrderDimensions(UUID orderId, int width, int length, List<OrderLine> updateLines) throws DatabaseException {
@@ -62,7 +62,6 @@ ConnectionPool connectionPool;
             ps2.setObject(1, orderId);
             ps2.executeUpdate();
 
-
             for (OrderLine line : updateLines){
                 ps3.setObject(1,orderId);
                 ps3.setObject(2, line.getMaterialId());
@@ -77,7 +76,7 @@ ConnectionPool connectionPool;
 
 
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke opdatere ordre", e.getMessage());
+            throw new DatabaseException("Kunne ikke opdatere ordre", e);
         }
     }
 
@@ -113,7 +112,7 @@ ConnectionPool connectionPool;
 
 
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke opdatere status", e.getMessage());
+            throw new DatabaseException("Kunne ikke opdatere status", e);
         }
     }
     public Order getOrderById(UUID orderId) throws DatabaseException {
@@ -140,7 +139,7 @@ ConnectionPool connectionPool;
                         rs.getTimestamp("creation_date").toLocalDateTime());
             }
             } catch (SQLException e) {
-                throw new DatabaseException("Kunne ikke finde ordre", e.getMessage());
+                throw new DatabaseException("Kunne ikke finde ordre", e);
             }
         }
     public void setSalePrice(UUID orderId, BigDecimal price, UUID salesperson) throws DatabaseException {
@@ -154,7 +153,7 @@ ConnectionPool connectionPool;
             ps.setObject(3,orderId);
             ps.executeUpdate();
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke sætte pris.", e.getMessage());
+            throw new DatabaseException("Kunne ikke sætte pris.", e);
         }
     }
 
@@ -211,10 +210,10 @@ ConnectionPool connectionPool;
 
             } catch (SQLException e) {
             connection.rollback();
-            throw new DatabaseException("Kunne ikke bekræfte betaling",e.getMessage());
+            throw new DatabaseException("Kunne ikke bekræfte betaling",e);
         }
     } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke bekræfte betaling", e.getMessage());
+            throw new DatabaseException("Kunne ikke bekræfte betaling", e);
         }
     }
 
@@ -230,7 +229,7 @@ ConnectionPool connectionPool;
             return true;
 
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke bekræfte betaling",e.getMessage());
+            throw new DatabaseException("Kunne ikke bekræfte betaling",e);
         }
     }
 
@@ -263,7 +262,7 @@ ConnectionPool connectionPool;
 
             }
         } catch (SQLException e){
-            throw new DatabaseException("Kunne ikke hente stykliste", e.getMessage());
+            throw new DatabaseException("Kunne ikke hente stykliste", e);
         }
         return orderLines;
     }

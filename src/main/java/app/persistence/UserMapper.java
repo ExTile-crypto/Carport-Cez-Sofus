@@ -36,7 +36,7 @@ public class UserMapper {
             preparedStatement.executeUpdate();
 
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke oprette ny bruger", e.getMessage());
+            throw new DatabaseException("Kunne ikke oprette ny bruger", e);
         }
     }
 
@@ -66,7 +66,7 @@ public class UserMapper {
             }
 
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke finde bruger", e.getMessage());
+            throw new DatabaseException("Kunne ikke finde bruger", e);
         }
     }
 
@@ -96,7 +96,7 @@ public class UserMapper {
             }
 
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke finde bruger", e.getMessage());
+            throw new DatabaseException("Kunne ikke finde bruger", e);
         }
     }
 

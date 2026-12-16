@@ -44,7 +44,7 @@ public class MaterialMapper {
             }
 
         } catch (SQLException e) {
-            throw new DatabaseException("Couldnt fetch materials", e.getMessage());
+            throw new DatabaseException("Couldnt fetch materials", e);
         }
         return materials;
 

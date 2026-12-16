@@ -6,15 +6,19 @@ import app.persistence.ConnectionPool;
 import app.services.UserService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 public class UserController {
 
     private final UserService userService;
+    private static final Logger logger = LoggerFactory.getLogger(UserController.class);
 
     public UserController(UserService userService) {
         this.userService = userService;
     }
+
 
     public void setRoutes(JavalinConfig app) {
 
@@ -75,7 +79,9 @@ public class UserController {
                 ctx.redirect("/customer/orders");
             }
 
-        } catch (DatabaseException | IllegalArgumentException e) {
+        } catch (DatabaseException e) {
+
+            logger.error("Database error when logging in", e);
 
             ctx.attribute("error", "Forkert e-mail eller adgangskode.");
 
@@ -113,6 +119,8 @@ public class UserController {
             ctx.redirect("/login");
 
         } catch (DatabaseException | RuntimeException e) {
+
+            logger.error("Database fejl ved registrering", e);
 
             ctx.attribute("error",
                     "Brugeren kunne ikke oprettes. Kontrollér dine oplysninger.");
