@@ -9,12 +9,11 @@ import java.util.List;
 
 public class MaterialService {
 
-    private ConnectionPool connectionPool;
     private MaterialMapper materialMapper;
 
-    public MaterialService(ConnectionPool connectionPool){
-        this.connectionPool=connectionPool;
-        this.materialMapper=new MaterialMapper(connectionPool);
+    public MaterialService(MaterialMapper materialMapper){
+
+        this.materialMapper= materialMapper;
 
     }
     public List<Material> getAllMaterials() throws DatabaseException {

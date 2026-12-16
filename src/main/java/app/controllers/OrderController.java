@@ -23,14 +23,10 @@ public class OrderController {
     private final MaterialService materialService;
     private final OrderService orderService;
 
-    public OrderController(ConnectionPool connectionPool) {
+    public OrderController(MaterialService materialService, OrderService orderService) {
+        this.materialService = materialService;
+        this.orderService = orderService;
 
-        this.materialService = new MaterialService(connectionPool);
-
-        this.orderService = new OrderService(
-                new OrderMapper(connectionPool),
-                connectionPool
-        );
     }
 
     public void setRoutes(JavalinConfig app) {

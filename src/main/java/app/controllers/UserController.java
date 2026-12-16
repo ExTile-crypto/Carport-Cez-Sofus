@@ -12,8 +12,8 @@ public class UserController {
 
     private final UserService userService;
 
-    public UserController(ConnectionPool connectionPool) {
-        this.userService = new UserService(connectionPool);
+    public UserController(UserService userService) {
+        this.userService = userService;
     }
 
     public void setRoutes(JavalinConfig app) {

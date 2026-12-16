@@ -6,13 +6,11 @@ import app.persistence.ConnectionPool;
 import app.persistence.UserMapper;
 
 public class UserService {
-    private ConnectionPool connectionPool;
     private UserMapper userMapper;
 
 
-    public UserService(ConnectionPool connectionPool){
-        this.connectionPool = connectionPool;
-        this.userMapper = new UserMapper(connectionPool);
+    public UserService(UserMapper userMapper){
+        this.userMapper = userMapper;
     }
 
     public void register(String email, String password, String name) throws DatabaseException {

@@ -3,7 +3,14 @@ package app;
 import app.configuration.ThymeleafConfig;
 import app.controllers.OrderController;
 import app.controllers.UserController;
+import app.entities.User;
 import app.persistence.ConnectionPool;
+import app.persistence.MaterialMapper;
+import app.persistence.OrderMapper;
+import app.persistence.UserMapper;
+import app.services.MaterialService;
+import app.services.OrderService;
+import app.services.UserService;
 import io.javalin.Javalin;
 import io.javalin.rendering.template.JavalinThymeleaf;
 
@@ -33,13 +40,19 @@ public class Main {
                     )
             );
 
-            UserController userController =
-                    new UserController(connectionPool);
+            UserMapper userMapper = new UserMapper(connectionPool);
+            MaterialMapper materialMapper = new MaterialMapper(connectionPool);
+            OrderMapper orderMapper = new OrderMapper(connectionPool);
+
+            UserService userService = new UserService(userMapper);
+            MaterialService materialService = new MaterialService(materialMapper);
+            OrderService orderService = new OrderService(orderMapper);
+
+            UserController userController = new UserController(userService);
+            OrderController orderController = new OrderController(materialService, orderService);
+
 
             userController.setRoutes(config);
-
-            OrderController orderController =
-                    new OrderController(connectionPool);
 
             orderController.setRoutes(config);
 
