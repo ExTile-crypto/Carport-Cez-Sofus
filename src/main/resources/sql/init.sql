@@ -12,6 +12,10 @@ CREATE TABLE IF NOT EXISTS public.users
     phone    varchar
     );
 
+INSERT INTO public.users (email, password, role, name)
+VALUES ('seller@fog.dk', 'demo1234', 'salesperson', 'Demo Sælger')
+    ON CONFLICT (email) DO NOTHING;
+
 CREATE TABLE IF NOT EXISTS public.orders
 (
     order_id       uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -24,6 +28,12 @@ CREATE TABLE IF NOT EXISTS public.orders
     sales_price    numeric(10,2),
     creation_date  timestamp NOT NULL DEFAULT now()
     );
+
+UPDATE public.orders SET status = 'payment_confirmed' WHERE status = 'paid';
+
+ALTER TABLE public.orders DROP CONSTRAINT IF EXISTS orders_status_check;
+ALTER TABLE public.orders ADD CONSTRAINT orders_status_check
+    CHECK (status IN ('request', 'offer_sent', 'payment_sent', 'payment_confirmed', 'delivered'));
 
 CREATE TABLE IF NOT EXISTS public.materials
 (

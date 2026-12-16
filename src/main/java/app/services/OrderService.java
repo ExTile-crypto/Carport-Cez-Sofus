@@ -29,7 +29,7 @@ public class OrderService {
         orderMapper.createOrderLines(orderId, lines);
     }
 
-    public void updateOrder(UUID orderId, int width, int length, List<OrderLine> lines) throws SQLException, DatabaseException {
+    public void updateOrder(UUID orderId, int width, int length, List<OrderLine> lines) throws DatabaseException {
 
         Order order = orderMapper.getOrderById(orderId);
 
@@ -93,7 +93,7 @@ return;
         orderMapper.customerPayInvoice(orderId);
         return true;
     }
-    public boolean confirmPayment(UUID orderId, UUID salespersonId) throws DatabaseException, SQLException {
+    public boolean confirmPayment(UUID orderId, UUID salespersonId) throws DatabaseException {
         orderMapper.confirmPayment(orderId);
         return true;
     }

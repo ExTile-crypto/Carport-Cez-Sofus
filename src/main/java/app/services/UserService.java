@@ -5,6 +5,9 @@ import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.persistence.UserMapper;
 
+import javax.xml.crypto.Data;
+import java.util.UUID;
+
 public class UserService {
     private UserMapper userMapper;
 
@@ -13,19 +16,19 @@ public class UserService {
         this.userMapper = userMapper;
     }
 
-    public void register(String email, String password, String name) throws DatabaseException {
+    public void register(String email, String password, String name, String address, int zip, int phone) throws DatabaseException {
         if (email == null || email.isBlank()
                 || password == null || password.isBlank() || name == null || name.isBlank()) {
             throw new IllegalArgumentException("Udfyld alle felter!");
         }
-        userMapper.createUser(email,password,name);
+        userMapper.createUser(email,password,name, address, zip, phone);
     }
 
     public User login(String email, String password) throws DatabaseException {
         if (email == null || email.isBlank() || password == null || password.isBlank()){
             return null;
         }
-        User user =userMapper.getUserByEmail(email);
+        User user = userMapper.getUserByEmail(email);
 
 
         if (user==null || !user.getPassword().equals(password)){
@@ -33,5 +36,9 @@ public class UserService {
         } else {
             return user;
         }
+    }
+
+    public User getUserById(UUID userId) throws DatabaseException {
+        return userMapper.getUserById(userId);
     }
 }
