@@ -17,9 +17,7 @@ public class OrderService {
 
     private final OrderMapper orderMapper;
 
-    public OrderService(OrderMapper orderMapper,
-                        ConnectionPool connectionPool) {
-
+    public OrderService(OrderMapper orderMapper) {
         this.orderMapper = orderMapper;
     }
 
