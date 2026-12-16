@@ -39,10 +39,10 @@ ConnectionPool connectionPool;
             preparedStatement.executeBatch();
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new DatabaseException("Kunne ikke lave orderlines", e.getMessage());
         }
     }
-    public void updateOrderDimensions(UUID orderId, int width, int length, List<OrderLine> updateLines){
+    public void updateOrderDimensions(UUID orderId, int width, int length, List<OrderLine> updateLines) throws DatabaseException {
 
         String updateOrderQuery = "UPDATE orders SET width = ?, length = ? WHERE order_id = ?";
         String deleteOldLinesQuery = "DELETE FROM order_lines WHERE order_id = ?";
@@ -77,13 +77,13 @@ ConnectionPool connectionPool;
 
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new DatabaseException("Kunne ikke opdatere ordre", e.getMessage());
         }
     }
 
 
     public UUID createOrder(Order order) throws DatabaseException {
-        String query = "INSERT INTO orders (customer_id, width, length)" + "VALUES (?,?,?) RETURNING order_id";
+        String query = "INSERT INTO orders (customer_id, width, length) VALUES (?,?,?) RETURNING order_id";
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(query)){
@@ -103,7 +103,7 @@ ConnectionPool connectionPool;
         }
     }
     public void updateRequestStatus(UUID orderid, String status) throws DatabaseException {
-        String query = "UPDATE orders set status = ? where order_id = ?";
+        String query = "UPDATE orders SET status = ? WHERE order_id = ?";
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(query)){
 
@@ -113,7 +113,7 @@ ConnectionPool connectionPool;
 
 
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke opdatere status");
+            throw new DatabaseException("Kunne ikke opdatere status", e.getMessage());
         }
     }
     public Order getOrderById(UUID orderId) throws DatabaseException {
@@ -140,7 +140,7 @@ ConnectionPool connectionPool;
                         rs.getTimestamp("creation_date").toLocalDateTime());
             }
             } catch (SQLException e) {
-                throw new DatabaseException("Kunne ikke finde ordre");
+                throw new DatabaseException("Kunne ikke finde ordre", e.getMessage());
             }
         }
     public void setSalePrice(UUID orderId, BigDecimal price, UUID salesperson) throws DatabaseException {
@@ -154,7 +154,7 @@ ConnectionPool connectionPool;
             ps.setObject(3,orderId);
             ps.executeUpdate();
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke sætte pris.");
+            throw new DatabaseException("Kunne ikke sætte pris.", e.getMessage());
         }
     }
 
@@ -182,7 +182,7 @@ ConnectionPool connectionPool;
                         status, salesPrice, creationDate));
             }
         } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke hente ordrer", e.getMessage());
+            throw new DatabaseException("Kunne ikke hente ordrer", e);
         }
         return orders;
     }
@@ -214,12 +214,12 @@ ConnectionPool connectionPool;
             throw new DatabaseException("Kunne ikke bekræfte betaling",e.getMessage());
         }
     } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new DatabaseException("Kunne ikke bekræfte betaling", e.getMessage());
         }
     }
 
     public boolean customerPayInvoice(UUID orderId) throws DatabaseException {
-        String query = "UPDATE orders set STATUS = ? WHERE order_id = ?";
+        String query = "UPDATE orders SET status = ? WHERE order_id = ?";
 
         try (Connection connection = connectionPool.getConnection()) {
             PreparedStatement ps1 = connection.prepareStatement(query);
@@ -231,13 +231,7 @@ ConnectionPool connectionPool;
 
         } catch (SQLException e) {
             throw new DatabaseException("Kunne ikke bekræfte betaling",e.getMessage());
-
-
         }
-
-
-
-
     }
 
     public List<OrderLineDTO> getOrderLinesByOrderID(UUID orderId) throws DatabaseException {

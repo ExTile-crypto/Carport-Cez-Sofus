@@ -49,7 +49,7 @@ public class Main {
             OrderService orderService = new OrderService(orderMapper);
 
             UserController userController = new UserController(userService);
-            OrderController orderController = new OrderController(materialService, orderService);
+            OrderController orderController = new OrderController(materialService, orderService, userService);
 
 
             userController.setRoutes(config);

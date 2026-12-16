@@ -90,6 +90,11 @@ public class UserController {
         String password2 = ctx.formParam("password2");
         String name = ctx.formParam("name");
 
+        String address = ctx.formParam("addresse");
+        int zip = Integer.parseInt(ctx.formParam("zip"));
+        int phone = Integer.parseInt(ctx.formParam("phone"));
+
+
         ctx.attribute("name", name);
         ctx.attribute("email", email);
 
@@ -103,7 +108,7 @@ public class UserController {
 
         try {
 
-            userService.register(email, password, name);
+            userService.register(email, password, name, address, zip, phone);
 
             ctx.redirect("/login");
 

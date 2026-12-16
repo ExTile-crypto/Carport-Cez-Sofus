@@ -149,6 +149,25 @@
                         <strong th:text="${order.customerId}"></strong>
                     </li>
                     <li>
+                        <span>Kundens navn</span>
+                        <strong th:text="${name}"></strong>
+                    </li>
+                    <li>
+                        <span>Adresse</span>
+                        <strong th:if="${address}!=null" th:text="${address} + ' ' + ${zip}"></strong>
+                        <strong th:if="${address}==null" th:text="'Ingen adresse angivet'"></strong>
+                    </li>
+                    <li>
+                    <span>Kundens telefonnummer</span>
+                    <strong th:text="${phone}"></strong>
+                        <strong th:if="${phone}==null" th:text="'Ingen telefonnummer angivet'"></strong>
+                </li>
+                    <li>
+                        <span>Kundens Email</span>
+                        <strong th:text="${email}"></strong>
+                    </li>
+
+                    <li>
                         <span>Oprettet</span>
                         <strong th:text="${order.creationDate.toLocalDate()}"></strong>
                     </li>
@@ -185,10 +204,8 @@
             <section class="box">
 
                 <h2>Tilbudsbehandling</h2>
-                <form method="post" id="tilbudsbehandling"
+                <form method="post" id="tilbudsbehandling" th:if="${order.status == 'request' or order.status == 'offer_sent'}"
                       th:action="@{/orders/{id}/price(id=${order.orderId})}">
-
-
 
                     <!-- Mangler decimaltegn håndtering -->
                     <label for="saleprice">Salgspris</label>
@@ -204,9 +221,10 @@
                 <!-- fjern knapper til ordre status ændring afhængig af nuværende status -->
 
                 <form id="status" method="post" th:action="@{/orders/{id}/status(id=${order.orderId})}">
-                    <button type="submit" name="status" value="offer_sent">Send tilbud</button>
-                    <button type="submit" name="status" value="payment_confirmed">Bekræft betaling</button>
-                    <button type="submit" name="status" value="delivered">Leveret</button>
+                    <button type="submit" th:if="${order.status} == 'request'" name="status" value="offer_sent">Send tilbud</button>
+                    <button type="submit" th:if="${order.status} == 'offer_sent'" name="status" value="request">Unsend offer</button>
+                    <button type="submit" th:if="${order.status} == 'payment_sent'" name="status" value="payment_confirmed">Bekræft betaling</button>
+                    <button type="submit" th:if="${order.status} == 'payment_confirmed'" name="status" value="delivered">Leveret</button>
                 </form>
 
 

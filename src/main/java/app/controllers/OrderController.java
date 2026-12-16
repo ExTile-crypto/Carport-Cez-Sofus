@@ -7,26 +7,25 @@ import app.entities.Order;
 import app.entities.OrderLine;
 import app.entities.User;
 import app.exceptions.DatabaseException;
-import app.persistence.ConnectionPool;
-import app.persistence.OrderMapper;
 import app.services.MaterialService;
 import app.services.OrderService;
+import app.services.UserService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 
 import java.math.BigDecimal;
-import java.sql.SQLException;
 import java.util.*;
 
 public class OrderController {
 
     private final MaterialService materialService;
     private final OrderService orderService;
+    private final UserService userService;
 
-    public OrderController(MaterialService materialService, OrderService orderService) {
+    public OrderController(MaterialService materialService, OrderService orderService, UserService userService) {
         this.materialService = materialService;
         this.orderService = orderService;
-
+        this.userService = userService;
     }
 
     public void setRoutes(JavalinConfig app) {
@@ -275,8 +274,20 @@ public class OrderController {
 
         List<OrderLineDTO> orderlines = orderService.getOrderLinesById(order.getOrderId());
 
-
         BigDecimal partialCost = orderService.calcPartialCost(orderlines);
+
+        User customer = userService.getUserById(order.getCustomerId());
+
+
+
+        ctx.attribute("name", customer.getName());
+        ctx.attribute("phone", customer.getPhone());
+        ctx.attribute("email", customer.getEmail());
+        ctx.attribute("zip", customer.getZip());
+        ctx.attribute("address", customer.getAddress());
+
+
+
 
         ctx.attribute("order", order);
         ctx.attribute("orderLines", orderlines);
@@ -370,12 +381,21 @@ public class OrderController {
 
     // setPrice håndterer både prissætning, og evt status opdatering fra formen i order.html hvis angivet.
     private void setPrice(Context ctx) throws DatabaseException {
+
         User user = requireRole(ctx, "salesperson");
         if (user == null) {
             return;
         }
         UUID orderId;
         orderId = UUID.fromString(ctx.pathParam("id"));
+
+        Order order = orderService.getOrderById(orderId);
+
+        if (!order.getStatus().equals("request") && !order.getStatus().equals("offer_sent")) {
+            ctx.status(400);
+            ctx.result("Prisen kan ikke ændres, efter kunden har betalt.");
+            return;
+        }
 
         BigDecimal decimalPrice;
 
@@ -385,21 +405,12 @@ public class OrderController {
 
         orderService.setSalesPrice(orderId,decimalPrice,user.getUserId());
 
-        String statusCheck = ctx.formParam("status");
-
-
-        if(!Objects.equals(statusCheck, orderService.getOrderById(orderId).getStatus())){
-        orderService.updateRequestStatus(orderId, statusCheck);
-        }
-
         ctx.redirect("/orders/" + orderId);
-
-
 
     }
 
     public void updateOrder(Context ctx)
-            throws DatabaseException, SQLException {
+            throws DatabaseException{
 
         User user = requireRole(ctx, "salesperson");
 
