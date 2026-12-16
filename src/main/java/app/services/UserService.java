@@ -25,12 +25,15 @@ public class UserService {
 
     public User login(String email, String password) throws DatabaseException {
         if (email == null || email.isBlank() || password == null || password.isBlank()){
-            throw new IllegalArgumentException("Email eller adgangkode er tomt");
+            return null;
         }
-        if (userMapper.getUserByEmail(email)==null){
-            throw new IllegalArgumentException("Email eller adgangkode forkert!");
+        User user =userMapper.getUserByEmail(email);
+
+
+        if (user==null || !user.getPassword().equals(password)){
+            return null;
         } else {
-            return userMapper.login(email,password);
+            return user;
         }
     }
 }

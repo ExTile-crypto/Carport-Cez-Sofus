@@ -61,7 +61,7 @@ public class OrderController {
 
     public void requestPage(Context ctx) {
 
-        ctx.render("request", UserController.model(ctx));
+        ctx.render("request");
     }
 
     public void sendRequest(Context ctx)
@@ -125,12 +125,10 @@ public class OrderController {
 
     private void showRequestError(Context ctx) {
 
-        Map<String, Object> model = UserController.model(ctx);
-
-        model.put("error", "Du skal vælge gyldige carportmål.");
+        ctx.attribute("error", "Du skal vælge gyldige carportmål.");
 
         ctx.status(400);
-        ctx.render("request", model);
+        ctx.render("request");
     }
 
     private void customerOrders(Context ctx)
@@ -148,11 +146,9 @@ public class OrderController {
                         .equals(order.getCustomerId()))
                 .toList();
 
-        Map<String, Object> model = UserController.model(ctx);
+        ctx.attribute("orders", orders);
 
-        model.put("orders", orders);
-
-        ctx.render("customer-orders", model);
+        ctx.render("customer-orders");
     }
     private void customerOrder(Context ctx)
             throws DatabaseException {
@@ -178,18 +174,14 @@ public class OrderController {
             return;
         }
 
-        Map<String, Object> model = UserController.model(ctx);
-
-        model.put("order", order);
-
-
+        ctx.attribute("order", order);
 
         if(order.getStatus().equals("payment_confirmed")){
-            model.put("orderLines",orderService.getOrderLinesById(order.getOrderId()));
+            ctx.attribute("orderLines",orderService.getOrderLinesById(order.getOrderId()));
 
         }
 
-        ctx.render("customer-order", model);
+        ctx.render("customer-order");
 
     }
 
@@ -224,15 +216,13 @@ public class OrderController {
                 .limit(5)
                 .toList();
 
-        Map<String, Object> model = UserController.model(ctx);
+        ctx.attribute("requestCount", requestCount);
+        ctx.attribute("offerCount", offerCount);
+        ctx.attribute("paidCount", paidCount);
+        ctx.attribute("deliveredCount", deliveredCount);
+        ctx.attribute("recentOrders", recentOrders);
 
-        model.put("requestCount", requestCount);
-        model.put("offerCount", offerCount);
-        model.put("paidCount", paidCount);
-        model.put("deliveredCount", deliveredCount);
-        model.put("recentOrders", recentOrders);
-
-        ctx.render("dashboard", model);
+        ctx.render("dashboard");
     }
 
     private void showOrders(Context ctx)
@@ -265,13 +255,11 @@ public class OrderController {
             activePage = "offers";
         }
 
-        Map<String, Object> model = UserController.model(ctx);
+        ctx.attribute("orders", orders);
+        ctx.attribute("selectedStatus", status);
+        ctx.attribute("activePage", activePage);
 
-        model.put("orders", orders);
-        model.put("selectedStatus", status);
-        model.put("activePage", activePage);
-
-        ctx.render("orders", model);
+        ctx.render("orders");
     }
 
     private void showOrder(Context ctx)
@@ -293,12 +281,12 @@ public class OrderController {
 
 
         BigDecimal partialCost = orderService.calcPartialCost(orderlines);
-        Map<String, Object> model = UserController.model(ctx);
-        model.put("order", order);
-        model.put("orderLines", orderlines);
-        model.put("partialCost", partialCost);
 
-        ctx.render("order", model);
+        ctx.attribute("order", order);
+        ctx.attribute("orderLines", orderlines);
+        ctx.attribute("partialCost", partialCost);
+
+        ctx.render("order");
     }
 
     private Order findOrder(Context ctx)

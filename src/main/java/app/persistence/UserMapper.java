@@ -36,17 +36,6 @@ public class UserMapper {
         }
     }
 
-
-    public User login(String email, String password) throws DatabaseException {
-        User user = getUserByEmail(email);
-
-        if (user == null || !user.getPassword().equals(password)){
-            throw new DatabaseException("Wrong login data");
-
-        }
-        return user;
-    }
-
     public User getUserByEmail(String email) throws DatabaseException {
         String query = "SELECT user_id, email, password, role, name, address, zip, phone " +
                 "FROM users WHERE email = ?";
@@ -76,7 +65,7 @@ public class UserMapper {
             }
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new DatabaseException("Kunne ikke finde bruger", e.getMessage());
         }
     }
 

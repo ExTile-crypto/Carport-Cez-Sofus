@@ -7,8 +7,6 @@ import app.services.UserService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 
-import java.util.HashMap;
-import java.util.Map;
 
 public class UserController {
 
@@ -33,17 +31,17 @@ public class UserController {
 
     private void showMainPage(Context ctx) {
 
-        ctx.render("index", model(ctx));
+        ctx.render("index");
     }
 
     private void showLoginPage(Context ctx) {
 
-        ctx.render("login", model(ctx));
+        ctx.render("login");
     }
 
     private void showRegisterPage(Context ctx) {
 
-        ctx.render("register", model(ctx));
+        ctx.render("register");
     }
 
     private void login(Context ctx) {
@@ -79,11 +77,9 @@ public class UserController {
 
         } catch (DatabaseException | IllegalArgumentException e) {
 
-            Map<String, Object> model = model(ctx);
+            ctx.attribute("error", "Forkert e-mail eller adgangskode.");
 
-            model.put("error", "Forkert e-mail eller adgangskode.");
-
-            ctx.render("login", model);
+            ctx.render("login");
         }
     }
 
@@ -94,16 +90,14 @@ public class UserController {
         String password2 = ctx.formParam("password2");
         String name = ctx.formParam("name");
 
-        Map<String, Object> model = model(ctx);
-
-        model.put("name", name);
-        model.put("email", email);
+        ctx.attribute("name", name);
+        ctx.attribute("email", email);
 
         if (password == null || !password.equals(password2)) {
 
-            model.put("error", "Adgangskoderne skal være ens.");
+            ctx.attribute("error", "Adgangskoderne skal være ens.");
 
-            ctx.render("register", model);
+            ctx.render("register");
             return;
         }
 
@@ -115,10 +109,10 @@ public class UserController {
 
         } catch (DatabaseException | RuntimeException e) {
 
-            model.put("error",
+            ctx.attribute("error",
                     "Brugeren kunne ikke oprettes. Kontrollér dine oplysninger.");
 
-            ctx.render("register", model);
+            ctx.render("register");
         }
     }
 
@@ -129,20 +123,5 @@ public class UserController {
         }
 
         ctx.redirect("/");
-    }
-
-    public static Map<String, Object> model(Context ctx) {
-
-        Map<String, Object> model = new HashMap<>();
-
-        Map<String, Object> session = new HashMap<>();
-
-        User user = ctx.sessionAttribute("currentUser");
-
-        session.put("currentUser", user);
-
-        model.put("session", session);
-
-        return model;
     }
 }
