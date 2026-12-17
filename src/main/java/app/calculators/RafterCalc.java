@@ -35,7 +35,7 @@ public class RafterCalc {
 
 
     public double calcRafterSpacing(int carportlengthCm) {
-        return (double) carportlengthCm / rafterCount(carportlengthCm) - 1;
+        return (double) carportlengthCm / (rafterCount(carportlengthCm) - 1);
     }
 
     public List<OrderLine> calcRafter(int carportWidthCm, int carportlengthCm) {

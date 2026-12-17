@@ -113,7 +113,6 @@ public class UserController {
         }
 
         try {
-
             userService.register(email, password, name, address, zip, phone);
 
             ctx.redirect("/login");

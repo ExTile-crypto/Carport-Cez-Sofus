@@ -34,14 +34,14 @@
                 1. Forespørgsel
             </li>
 
-            <li th:classappend="${order.status == 'offer_sent' ? 'current'
-                                 : (order.status == 'paid' or order.status == 'delivered')
-                                 ? 'done' : ''}">
+            <li th:classappend="${order.status == 'offer_sent' ? 'current' :
+            (order.status == 'payment_sent' or order.status == 'payment_confirmed' or order.status == 'delivered') ? 'done' : ''}">
                 2. Tilbud
             </li>
 
             <li th:classappend="${order.status == 'payment_sent' ? 'current'
-                                 : order.status == 'delivered' ? 'done' : ''}">
+                     : (order.status == 'payment_confirmed' or order.status == 'delivered')
+                     ? 'done' : ''}">
                 3. Betaling sendt
             </li>
 

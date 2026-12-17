@@ -85,7 +85,6 @@ public class OrderController {
 
         if (!dimensionCheck(width, length)){
             showRequestError(ctx);
-            ctx.result("Ugyldige dimensioner");
              return;
 
         }
@@ -290,8 +289,6 @@ public class OrderController {
         return user;
     }
 
-    private static final List<String> VALID_STATUSES = List.of("request", "offer_sent", "paid", "delivered");
-
     private void updateOrderStatus(Context ctx) throws DatabaseException{
 
         User user = requireRole(ctx, "salesperson");
@@ -299,9 +296,11 @@ public class OrderController {
             return;
         }
 
-        UUID orderId;
-        orderId = UUID.fromString(ctx.pathParam("id"));
-        Order order = orderService.getOrderById(orderId);
+        Order order = findOrder(ctx);
+        if (order == null) {
+            return;
+        }
+        UUID orderId = order.getOrderId();
 
         String status = ctx.formParam("status");
 
@@ -362,17 +361,21 @@ public class OrderController {
             return;
         }
 
-        UUID orderId;
+        Order order = findOrder(ctx);
+        if (order == null) {
+            return;
+        }
+
+        UUID orderId = order.getOrderId();
+
         int width;
         int length;
 
         try {
-            orderId = UUID.fromString(ctx.pathParam("id"));
             width = Integer.parseInt(ctx.formParam("width"));
             length = Integer.parseInt(ctx.formParam("length"));
 
         } catch (NumberFormatException e) {
-
             showRequestError(ctx);
             return;
         }
@@ -381,7 +384,6 @@ public class OrderController {
 
         if (!dimensionCheck(width, length)){
             showRequestError(ctx);
-            ctx.result("Ugyldige dimensioner");
             return;
         }
 

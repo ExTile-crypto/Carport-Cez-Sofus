@@ -49,31 +49,36 @@ ConnectionPool connectionPool;
 
         try(Connection connection = connectionPool.getConnection()){
             connection.setAutoCommit(false);
-            PreparedStatement ps1 = connection.prepareStatement(updateOrderQuery);
-            PreparedStatement ps2 = connection.prepareStatement(deleteOldLinesQuery);
-            PreparedStatement ps3 = connection.prepareStatement(insertNewLineQuery);
+            try(PreparedStatement updateOrderStatement = connection.prepareStatement(updateOrderQuery);
+                PreparedStatement deleteOldLinesStatement = connection.prepareStatement(deleteOldLinesQuery);
+                PreparedStatement insertNewLinesStatement = connection.prepareStatement(insertNewLineQuery)){
 
-            ps1.setInt(1, width);
-            ps1.setInt(2, length);
-            ps1.setObject(3, orderId);
-            ps1.executeUpdate();
 
-            ps2.setObject(1, orderId);
-            ps2.executeUpdate();
+            updateOrderStatement.setInt(1, width);
+            updateOrderStatement.setInt(2, length);
+            updateOrderStatement.setObject(3, orderId);
+            updateOrderStatement.executeUpdate();
+
+                deleteOldLinesStatement.setObject(1, orderId);
+                deleteOldLinesStatement.executeUpdate();
 
             for (OrderLine line : updateLines){
-                ps3.setObject(1,orderId);
-                ps3.setObject(2, line.getMaterialId());
-                ps3.setInt(3, line.getQuantity());
-                ps3.setString(4, line.getDescription());
-                ps3.addBatch();
+                insertNewLinesStatement.setObject(1,orderId);
+                insertNewLinesStatement.setObject(2, line.getMaterialId());
+                insertNewLinesStatement.setInt(3, line.getQuantity());
+                insertNewLinesStatement.setString(4, line.getDescription());
+                insertNewLinesStatement.addBatch();
             }
 
-            ps3.executeBatch();
+            insertNewLinesStatement.executeBatch();
 
             connection.commit();
 
 
+        } catch (SQLException e) {
+                connection.rollback();
+                throw new DatabaseException("Kunne ikke opdatere ordre", e);
+            }
         } catch (SQLException e) {
             throw new DatabaseException("Kunne ikke opdatere ordre", e);
         }
