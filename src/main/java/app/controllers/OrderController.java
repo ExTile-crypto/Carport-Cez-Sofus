@@ -89,31 +89,7 @@ public class OrderController {
              return;
 
         }
-
-
-
-        Order order = new Order(
-                null,
-                user.getUserId(),
-                null,
-                width,
-                length,
-                "request",
-                null,
-                null
-        );
-
-        List<Material> materials =
-                materialService.getAllMaterials();
-
-        CarportCalculator calculator =
-                new CarportCalculator(materials);
-
-        List<OrderLine> lines =
-                calculator.calcPartsList(width, length);
-
-        orderService.createOrder(order, lines);
-
+        orderService.createOrder(user.getUserId(),width,length);
         ctx.redirect("/customer/orders");
     }
 
@@ -134,13 +110,7 @@ public class OrderController {
             return;
         }
 
-
-
-        List<Order> orders = orderService.getAllOrder()
-                .stream()
-                .filter(order -> user.getUserId()
-                        .equals(order.getCustomerId()))
-                .toList();
+        List<Order> orders = orderService.getCustomerOrders(user.getUserId());
 
         ctx.attribute("orders", orders);
 
@@ -190,33 +160,17 @@ public class OrderController {
             return;
         }
 
-        List<Order> orders = orderService.getAllOrder();
 
-        long requestCount = orders.stream()
-                .filter(order -> "request".equals(order.getStatus()))
-                .count();
+        ;
 
-        long offerCount = orders.stream()
-                .filter(order -> "offer_sent".equals(order.getStatus()))
-                .count();
+        ctx.attribute("requestCount", orderService.countOrderByStatus("request"));
+        ctx.attribute("offerCount", orderService.countOrderByStatus("offer_sent"));
 
-        long paidCount = orders.stream()
-                .filter(order -> "paid".equals(order.getStatus()))
-                .count();
+        ctx.attribute("paidCount", orderService.countOrderByStatus("payment_confirmed"));
+        ctx.attribute("deliveredCount", orderService.countOrderByStatus("delivered"));
 
-        long deliveredCount = orders.stream()
-                .filter(order -> "delivered".equals(order.getStatus()))
-                .count();
 
-        List<Order> recentOrders = orders.stream()
-                .limit(5)
-                .toList();
-
-        ctx.attribute("requestCount", requestCount);
-        ctx.attribute("offerCount", offerCount);
-        ctx.attribute("paidCount", paidCount);
-        ctx.attribute("deliveredCount", deliveredCount);
-        ctx.attribute("recentOrders", recentOrders);
+        ctx.attribute("recentOrders", orderService.recentOrders(5));
 
         ctx.render("dashboard");
     }
@@ -235,10 +189,7 @@ public class OrderController {
         List<Order> orders = orderService.getAllOrder();
 
         if (status != null && !status.isBlank()) {
-
-            orders = orders.stream()
-                    .filter(order -> status.equals(order.getStatus()))
-                    .toList();
+            orders = orderService.getOrderByStatus(status);
         }
 
         String activePage = "orders";
@@ -288,8 +239,6 @@ public class OrderController {
         ctx.attribute("address", customer.getAddress());
 
 
-
-
         ctx.attribute("order", order);
         ctx.attribute("orderLines", orderlines);
         ctx.attribute("partialCost", partialCost);
@@ -313,11 +262,7 @@ public class OrderController {
             return null;
         }
 
-        Order order = orderService.getAllOrder()
-                .stream()
-                .filter(item -> orderId.equals(item.getOrderId()))
-                .findFirst()
-                .orElse(null);
+        Order order = orderService.getOrderById(orderId);
 
         if (order == null) {
 

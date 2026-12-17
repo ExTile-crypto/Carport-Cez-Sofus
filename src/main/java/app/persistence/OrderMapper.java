@@ -5,7 +5,6 @@ import app.entities.Order;
 import app.entities.OrderLine;
 import app.exceptions.DatabaseException;
 
-import javax.xml.crypto.Data;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -126,22 +125,18 @@ ConnectionPool connectionPool;
             ps.setObject(1, orderId);
 
             try(ResultSet rs = ps.executeQuery()) {
-                if (!rs.next()){ return null;}
+                if (!rs.next()){
+                    return null;
+                }
 
-                return new Order(
-                        rs.getObject("order_id", UUID.class),
-                        rs.getObject("customer_id", UUID.class),
-                        rs.getObject("salesperson_id", UUID.class),
-                        rs.getInt("width"),
-                        rs.getInt("length"),
-                        rs.getString("status"),
-                        rs.getBigDecimal("sales_price"),
-                        rs.getTimestamp("creation_date").toLocalDateTime());
+                return createOrderFromRow(rs);
             }
             } catch (SQLException e) {
                 throw new DatabaseException("Kunne ikke finde ordre", e);
             }
         }
+
+
     public void setSalePrice(UUID orderId, BigDecimal price, UUID salesperson) throws DatabaseException {
         String query = "UPDATE orders SET sales_price = ?, salesperson_id = ? WHERE order_id = ?";
 
@@ -167,8 +162,20 @@ ConnectionPool connectionPool;
              PreparedStatement ps = connection.prepareStatement(query);
              ResultSet rs = ps.executeQuery()) {
 
+
             while (rs.next()) {
-                UUID orderId = rs.getObject("order_id", UUID.class);
+
+                orders.add(createOrderFromRow(rs));
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Kunne ikke hente ordrer", e);
+        }
+        return orders;
+    }
+
+// Helper that returns order from row
+    private Order createOrderFromRow(ResultSet rs) throws SQLException {
+        UUID orderId = rs.getObject("order_id", UUID.class);
                 UUID customerId = rs.getObject("customer_id", UUID.class);
                 UUID salespersonId = rs.getObject("salesperson_id", UUID.class);
                 int width = rs.getInt("width");
@@ -177,15 +184,60 @@ ConnectionPool connectionPool;
                 BigDecimal salesPrice = rs.getBigDecimal("sales_price");
                 LocalDateTime creationDate = rs.getTimestamp("creation_date").toLocalDateTime();
 
-                orders.add(new Order(orderId, customerId, salespersonId, width, length,
-                        status, salesPrice, creationDate));
+                return new Order(orderId, customerId, salespersonId, width, length,
+                        status, salesPrice, creationDate);
             }
-        } catch (SQLException e) {
-            throw new DatabaseException("Kunne ikke hente ordrer", e);
+
+
+        public List<Order> getOrdersByCustomer(UUID customer_id) throws DatabaseException {
+            String query = "SELECT order_id, customer_id, salesperson_id, width, length, status, sales_price, creation_date FROM orders WHERE customer_id = ? ORDER BY creation_date DESC";
+
+            List<Order> customerOrders = new ArrayList<>();
+
+
+            try (Connection connection = connectionPool.getConnection();
+
+                 PreparedStatement ps = connection.prepareStatement(query)) {
+
+                ps.setObject(1, customer_id);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        customerOrders.add(createOrderFromRow(rs));
+                    }
+                }
+
+            } catch (SQLException e) {
+                throw new DatabaseException("Could not fetch the customer's orders", e);
+            }
+            return customerOrders;
         }
-        return orders;
-    }
- // Tilføj ny transaktionslog tabel for at logge sælger der bekræftede transaktionen, tidspunkt?
+
+        public List<Order> getOrdersByStatus(String status) throws DatabaseException {
+            String query = "SELECT order_id, customer_id, salesperson_id, width, length, status, sales_price, creation_date FROM orders WHERE status = ? ORDER BY creation_date DESC";
+
+            List<Order> orders = new ArrayList<>();
+
+            try (Connection connection = connectionPool.getConnection();
+
+                 PreparedStatement ps = connection.prepareStatement(query)) {
+
+                ps.setObject(1, status);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        orders.add(createOrderFromRow(rs));
+                    }
+                }
+
+            } catch (SQLException e) {
+                throw new DatabaseException("Could not fetch the customer's orders", e);
+            }
+            return orders;
+        }
+
+
+            // Tilføj ny transaktionslog tabel for at logge sælger der bekræftede transaktionen, tidspunkt?
     public void confirmPayment(UUID orderId) throws DatabaseException{
         String checkStatus = "SELECT status FROM orders WHERE order_id = ? FOR UPDATE";
         String updateStatus = "UPDATE orders SET status = 'payment_confirmed' WHERE order_id = ?";
@@ -217,7 +269,7 @@ ConnectionPool connectionPool;
         }
     }
 
-    public boolean customerPayInvoice(UUID orderId) throws DatabaseException {
+    public void customerPayInvoice(UUID orderId) throws DatabaseException {
         String query = "UPDATE orders SET status = ? WHERE order_id = ?";
 
         try (Connection connection = connectionPool.getConnection()) {
@@ -225,8 +277,6 @@ ConnectionPool connectionPool;
                 ps1.setString(1, "payment_sent");
                 ps1.setObject(2, orderId);
                 ps1.executeUpdate();
-
-            return true;
 
         } catch (SQLException e) {
             throw new DatabaseException("Kunne ikke bekræfte betaling",e);

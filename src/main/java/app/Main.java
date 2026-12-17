@@ -53,7 +53,7 @@ public class Main {
 
             UserService userService = new UserService(userMapper);
             MaterialService materialService = new MaterialService(materialMapper);
-            OrderService orderService = new OrderService(orderMapper);
+            OrderService orderService = new OrderService(orderMapper,materialService,userService);
 
             UserController userController = new UserController(userService);
             OrderController orderController = new OrderController(materialService, orderService, userService);
