@@ -160,9 +160,6 @@ public class OrderController {
             return;
         }
 
-
-        ;
-
         ctx.attribute("requestCount", orderService.countOrderByStatus("request"));
         ctx.attribute("offerCount", orderService.countOrderByStatus("offer_sent"));
 

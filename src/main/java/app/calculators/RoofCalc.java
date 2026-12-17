@@ -30,7 +30,7 @@ public class RoofCalc {
     }
 
     public int rows(int carportWidthCm){
-        return carportWidthCm / COVER_WIDTH_CM;
+        return (int) Math.ceil((double) carportWidthCm / COVER_WIDTH_CM);
     }
 
     public Material shortestFit(int neededCm) {
@@ -54,6 +54,7 @@ public class RoofCalc {
             int restCm = carportLengthCm - longest.getLength() + OVERLAP_LENGTH_CM;
             Material second = shortestFit(restCm);
             lines.add(new OrderLine(longest.getMaterialId(), rows, "Tagplader"));
+            lines.add(new OrderLine(second.getMaterialId(), rows, "Tagplader"));
         }
 
         return lines;

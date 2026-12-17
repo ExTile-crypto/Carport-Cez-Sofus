@@ -59,8 +59,11 @@ public class OrderService {
 
         if (order == null) {
             throw new DatabaseException("Ordren blev ikke fundet");
+        } else if (!order.getStatus().equals("request") && !order.getStatus().equals("offer_sent")){
+            throw new DatabaseException("Kan ikke opdatere en betalt ordre");
+        } else {
+            orderMapper.updateOrderDimensions(orderId, width, length, lines);
         }
-        orderMapper.updateOrderDimensions(orderId, width, length, lines);
     }
 
     public Order getOrderById(UUID orderId) throws DatabaseException {
