@@ -10,6 +10,7 @@ import app.exceptions.DatabaseException;
 import app.persistence.OrderMapper;
 import app.persistence.UserMapper;
 
+import javax.xml.crypto.Data;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -106,6 +107,9 @@ public class OrderService {
     //Service counts instead of database.
     public int countOrderByStatus(String status) throws DatabaseException{
         return orderMapper.getOrdersByStatus(status).size();
+    }
+    public boolean hasSalesPrice(Order order) throws DatabaseException {
+        return order.getSalesPrice() != null && order.getSalesPrice().compareTo(BigDecimal.ZERO)>0;
     }
 
     public List<Order> recentOrders(int range) throws DatabaseException {

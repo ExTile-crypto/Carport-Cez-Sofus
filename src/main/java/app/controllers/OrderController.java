@@ -296,15 +296,17 @@ public class OrderController {
     private static final List<String> VALID_STATUSES = List.of("request", "offer_sent", "paid", "delivered");
 
     private void updateOrderStatus(Context ctx) throws DatabaseException{
+
         User user = requireRole(ctx, "salesperson");
         if (user == null) {
             return;
         }
+
         UUID orderId;
         orderId = UUID.fromString(ctx.pathParam("id"));
-        String currentStatus = orderService.getOrderById(orderId).getStatus();
-        String status = ctx.formParam("status");
+        Order order = orderService.getOrderById(orderId);
 
+        String status = ctx.formParam("status");
 
 
 
@@ -312,8 +314,7 @@ public class OrderController {
 
         String salePriceCheck = ctx.formParam("saleprice");
         // Tjek for salgspris i database
-        if ((orderService.getOrderById(orderId).getSalesPrice()==null
-                || orderService.getOrderById(orderId).getSalesPrice().equals(BigDecimal.ZERO))
+        if ((!orderService.hasSalesPrice(order))
                 // Tjek om ny salgspris er angivet i formen.
                 && (salePriceCheck==null || salePriceCheck.equals("0")) ){
             showRequestError(ctx);
@@ -321,7 +322,7 @@ public class OrderController {
             return;
         }
         orderService.updateRequestStatus(orderId, status);
-        ctx.redirect("/orders/");
+        ctx.redirect("/orders/" + orderId);
     }
 
 
@@ -418,7 +419,7 @@ public class OrderController {
         UUID orderId;
             orderId = UUID.fromString(ctx.pathParam("id"));
             orderService.customerPayInvoice(orderId,user.getUserId());
-            ctx.result("payment complete");
+            ctx.redirect("/customer/orders/" + orderId);
     }
 
 }
