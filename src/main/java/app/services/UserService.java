@@ -2,10 +2,8 @@ package app.services;
 
 import app.entities.User;
 import app.exceptions.DatabaseException;
-import app.persistence.ConnectionPool;
 import app.persistence.UserMapper;
 
-import javax.xml.crypto.Data;
 import java.util.UUID;
 
 public class UserService {

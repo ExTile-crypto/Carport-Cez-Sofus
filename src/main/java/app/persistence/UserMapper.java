@@ -3,7 +3,6 @@ package app.persistence;
 import app.entities.User;
 import app.exceptions.DatabaseException;
 
-import javax.xml.crypto.Data;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

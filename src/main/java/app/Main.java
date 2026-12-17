@@ -3,7 +3,7 @@ package app;
 import app.configuration.ThymeleafConfig;
 import app.controllers.OrderController;
 import app.controllers.UserController;
-import app.entities.User;
+import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.persistence.MaterialMapper;
 import app.persistence.OrderMapper;
@@ -13,7 +13,6 @@ import app.services.OrderService;
 import app.services.UserService;
 import io.javalin.Javalin;
 import io.javalin.rendering.template.JavalinThymeleaf;
-import app.exceptions.DatabaseException;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;

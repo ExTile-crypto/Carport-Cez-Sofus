@@ -1,7 +1,6 @@
 package app.calculators;
 
 import app.entities.Material;
-import app.entities.Order;
 import app.entities.OrderLine;
 
 import java.util.ArrayList;

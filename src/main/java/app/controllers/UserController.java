@@ -2,7 +2,6 @@ package app.controllers;
 
 import app.entities.User;
 import app.exceptions.DatabaseException;
-import app.persistence.ConnectionPool;
 import app.services.UserService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;

@@ -5,17 +5,11 @@ import app.dto.OrderLineDTO;
 import app.entities.Material;
 import app.entities.Order;
 import app.entities.OrderLine;
-import app.entities.User;
 import app.exceptions.DatabaseException;
 import app.persistence.OrderMapper;
-import app.persistence.UserMapper;
 
-import javax.xml.crypto.Data;
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
