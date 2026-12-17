@@ -29,13 +29,13 @@ public class RafterCalc {
 
 
     public int rafterCount(int carportlengthCm) {
-        int raftercount = carportlengthCm / max_spacing_Cm;
+        int raftercount = (int) Math.ceil((double) carportlengthCm / max_spacing_Cm);
         return raftercount + 1;
     }
 
 
     public double calcRafterSpacing(int carportlengthCm) {
-        return (double) carportlengthCm / rafterCount(carportlengthCm);
+        return (double) carportlengthCm / rafterCount(carportlengthCm) - 1;
     }
 
     public List<OrderLine> calcRafter(int carportWidthCm, int carportlengthCm) {
