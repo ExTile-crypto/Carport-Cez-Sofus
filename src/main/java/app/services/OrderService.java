@@ -47,7 +47,7 @@ public class OrderService {
         return calculator.calcPartsList(width, length);
     }
 
-    public void updateOrder(UUID orderId, int width, int length, List<OrderLine> lines) throws DatabaseException {
+    public void updateOrder(UUID orderId, int width, int length) throws DatabaseException {
 
         Order order = orderMapper.getOrderById(orderId);
 
@@ -56,6 +56,7 @@ public class OrderService {
         } else if (!order.getStatus().equals("request") && !order.getStatus().equals("offer_sent")){
             throw new DatabaseException("Kan ikke opdatere en betalt ordre");
         } else {
+            List<OrderLine> lines = calcPartsList(width, length);
             orderMapper.updateOrderDimensions(orderId, width, length, lines);
         }
     }
@@ -157,5 +158,22 @@ public class OrderService {
     public boolean confirmPayment(UUID orderId, UUID salespersonId) throws DatabaseException {
         orderMapper.confirmPayment(orderId);
         return true;
+    }
+
+
+    private static final int MIN_SIZE_CM = 240;
+    private static final int MAX_WIDTH_CM = 600;
+    private static final int MAX_LENGTH_CM = 780;
+    private static final int SIZE_STEP_CM = 30;
+
+
+    // Server-side validering hjælper metode.
+    public boolean dimensionCheck(int width, int length){
+        if (width < MIN_SIZE_CM || width > MAX_WIDTH_CM || width % SIZE_STEP_CM != 0 ||
+                length < MIN_SIZE_CM || length > MAX_LENGTH_CM || length % SIZE_STEP_CM != 0) {
+            return false;
+        } else {
+            return true;
+        }
     }
 }

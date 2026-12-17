@@ -1,13 +1,9 @@
 package app.controllers;
 
-import app.calculators.CarportCalculator;
 import app.dto.OrderLineDTO;
-import app.entities.Material;
 import app.entities.Order;
-import app.entities.OrderLine;
 import app.entities.User;
 import app.exceptions.DatabaseException;
-import app.services.MaterialService;
 import app.services.OrderService;
 import app.services.UserService;
 import io.javalin.config.JavalinConfig;
@@ -19,12 +15,11 @@ import java.util.UUID;
 
 public class OrderController {
 
-    private final MaterialService materialService;
+
     private final OrderService orderService;
     private final UserService userService;
 
-    public OrderController(MaterialService materialService, OrderService orderService, UserService userService) {
-        this.materialService = materialService;
+    public OrderController(OrderService orderService, UserService userService) {
         this.orderService = orderService;
         this.userService = userService;
     }
@@ -84,7 +79,7 @@ public class OrderController {
 
         // Server-side validering
 
-        if (!dimensionCheck(width, length)){
+        if (!orderService.dimensionCheck(width, length)){
             showRequestError(ctx);
              return;
 
@@ -383,32 +378,17 @@ public class OrderController {
 
         // Server-side validering
 
-        if (!dimensionCheck(width, length)){
+        if (!orderService.dimensionCheck(width, length)){
             showRequestError(ctx);
             return;
         }
 
-        List<Material> materials = materialService.getAllMaterials();
 
-        CarportCalculator calculator = new CarportCalculator(materials);
-
-        List<OrderLine> lines = calculator.calcPartsList(width, length);
-
-
-        orderService.updateOrder(orderId, width, length, lines);
+        orderService.updateOrder(orderId, width, length);
 
         ctx.redirect("/orders/" + orderId);
     }
-    
-    // Server-side validering hjælper metode.
-    private boolean dimensionCheck(int width, int length){
-        if (width < 240 || width > 600 || width % 30 != 0 ||
-                length < 240 || length > 780 || length % 30 != 0) {
-            return false;
-        } else {
-            return true;
-        }
-    }
+
     private void payment(Context ctx) throws DatabaseException {
         User user = requireRole(ctx, "customer");
 

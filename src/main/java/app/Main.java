@@ -55,7 +55,7 @@ public class Main {
             OrderService orderService = new OrderService(orderMapper,materialService,userService);
 
             UserController userController = new UserController(userService);
-            OrderController orderController = new OrderController(materialService, orderService, userService);
+            OrderController orderController = new OrderController(orderService, userService);
 
 
             userController.setRoutes(config);
