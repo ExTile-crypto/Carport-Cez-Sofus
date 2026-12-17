@@ -16,7 +16,7 @@ public class UserService {
         this.userMapper = userMapper;
     }
 
-    public void register(String email, String password, String name, String address, int zip, int phone) throws DatabaseException {
+    public void register(String email, String password, String name, String address, int zip, String phone) throws DatabaseException {
         if (email == null || email.isBlank()
                 || password == null || password.isBlank() || name == null || name.isBlank()) {
             throw new IllegalArgumentException("Udfyld alle felter!");

@@ -19,7 +19,7 @@ public class UserMapper {
     }
 
 
-    public void createUser(String email, String password, String name, String address, int zip, int phone) throws DatabaseException {
+    public void createUser(String email, String password, String name, String address, int zip, String phone) throws DatabaseException {
         String query = "INSERT INTO users (email, password, name, address, zip, phone, role) VALUES (?,?,?,?,?,?,'customer')";
 
 
@@ -32,7 +32,7 @@ public class UserMapper {
             preparedStatement.setString(3, name);
             preparedStatement.setString(4, address);
             preparedStatement.setInt(5, zip);
-            preparedStatement.setInt(6, phone);
+            preparedStatement.setString(6, phone);
             preparedStatement.executeUpdate();
 
         } catch (SQLException e) {

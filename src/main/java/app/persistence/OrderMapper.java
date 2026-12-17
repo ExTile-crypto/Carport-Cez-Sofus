@@ -257,7 +257,6 @@ ConnectionPool connectionPool;
                     BigDecimal linePrice = price.multiply(BigDecimal.valueOf(quantity));
 
                     orderLines.add(new OrderLineDTO(name,length,quantity,description,linePrice,unit));
-
                 }
 
             }

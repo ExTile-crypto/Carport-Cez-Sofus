@@ -55,7 +55,6 @@ public class OrderController {
     }
 
     public void requestPage(Context ctx) {
-
         ctx.render("request");
     }
 
@@ -87,7 +86,7 @@ public class OrderController {
         if (!dimensionCheck(width, length)){
             showRequestError(ctx);
             ctx.result("Ugyldige dimensioner");
-            return;
+             return;
 
         }
 
@@ -135,6 +134,8 @@ public class OrderController {
             return;
         }
 
+
+
         List<Order> orders = orderService.getAllOrder()
                 .stream()
                 .filter(order -> user.getUserId()
@@ -171,7 +172,7 @@ public class OrderController {
 
         ctx.attribute("order", order);
 
-        if(order.getStatus().equals("payment_confirmed")){
+        if(order.getStatus().equals("payment_confirmed")  ||  order.getStatus().equals("delivered")){
             ctx.attribute("orderLines",orderService.getOrderLinesById(order.getOrderId()));
 
         }
@@ -468,9 +469,10 @@ public class OrderController {
         if (user == null) {
             return;
         }
+
         UUID orderId;
             orderId = UUID.fromString(ctx.pathParam("id"));
-            orderService.customerPayInvoice(orderId);
+            orderService.customerPayInvoice(orderId,user.getUserId());
             ctx.result("payment complete");
     }
 

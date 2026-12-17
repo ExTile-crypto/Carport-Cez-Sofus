@@ -79,7 +79,7 @@ public class UserController {
                 ctx.redirect("/customer/orders");
             }
 
-        } catch (DatabaseException e) {
+        } catch (IllegalArgumentException | DatabaseException e ) {
 
             logger.error("Database error when logging in", e);
 
@@ -98,7 +98,7 @@ public class UserController {
 
         String address = ctx.formParam("addresse");
         int zip = Integer.parseInt(ctx.formParam("zip"));
-        int phone = Integer.parseInt(ctx.formParam("phone"));
+        String phone = ctx.formParam("phone");
 
 
         ctx.attribute("name", name);

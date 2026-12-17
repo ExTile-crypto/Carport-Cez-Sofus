@@ -4,12 +4,9 @@ import app.dto.OrderLineDTO;
 import app.entities.Order;
 import app.entities.OrderLine;
 import app.exceptions.DatabaseException;
-import app.persistence.ConnectionPool;
 import app.persistence.OrderMapper;
 
-import javax.xml.crypto.Data;
 import java.math.BigDecimal;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.UUID;
 
@@ -89,10 +86,16 @@ return;
 
     }
 
-    public boolean customerPayInvoice(UUID orderId) throws DatabaseException {
-        orderMapper.customerPayInvoice(orderId);
-        return true;
+    public void customerPayInvoice(UUID orderId, UUID customerId) throws DatabaseException {
+        Order order= orderMapper.getOrderById(orderId);
+        if( order == null || !order.getCustomerId().equals(customerId)){
+            throw new IllegalArgumentException("Order not found");
+        }
+        if(!order.getStatus().equals("offer_sent")){
+            throw new IllegalArgumentException("Order is already paid");
+        }
     }
+
     public boolean confirmPayment(UUID orderId, UUID salespersonId) throws DatabaseException {
         orderMapper.confirmPayment(orderId);
         return true;
