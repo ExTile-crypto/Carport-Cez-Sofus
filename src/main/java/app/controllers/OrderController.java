@@ -379,7 +379,9 @@ public class OrderController {
         // Server-side validering
 
         if (!orderService.dimensionCheck(width, length)){
-            showRequestError(ctx);
+            ctx.attribute("error", "Målene kan ikke ændres, efter at ordren er betalt.");
+            ctx.status(400);
+            showOrder(ctx);
             return;
         }
 
