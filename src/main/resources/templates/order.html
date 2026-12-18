@@ -221,14 +221,14 @@
                 <!-- fjern knapper til ordre status ændring afhængig af nuværende status -->
 
                 <form id="status" method="post" th:action="@{/orders/{id}/status(id=${order.orderId})}">
-                    <button type="submit" th:if="${order.status} == 'request'" name="status" value="offer_sent">Send tilbud</button>
+                    <button type="submit" th:if="${order.status == 'request' and order.salesPrice != null and order.salesPrice > 0}" name="status" value="offer_sent">Send tilbud</button>
                     <button type="submit" th:if="${order.status} == 'offer_sent'" name="status" value="request">Unsend offer</button>
                     <button type="submit" th:if="${order.status} == 'payment_sent'" name="status" value="payment_confirmed">Bekræft betaling</button>
                     <button type="submit" th:if="${order.status} == 'payment_confirmed'" name="status" value="delivered">Leveret</button>
                 </form>
 
 
-                <p class="message">
+                <p class="message" th:if="${error}" th:text="${error}">
 
 
 

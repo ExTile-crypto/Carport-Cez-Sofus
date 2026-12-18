@@ -16,7 +16,6 @@ public class CarportCalculator {
     }
 
     public List<OrderLine> calcPartsList(int widthCm, int lengthCm){
-        List<OrderLine> lines = new ArrayList<>();
 
         BeamCalc beamCalc = new BeamCalc(materials);
         RafterCalc rafterCalc = new RafterCalc(materials);
@@ -28,7 +27,7 @@ public class CarportCalculator {
         RoofCalc roofCalc = new RoofCalc(materials);
 
 
-        lines.addAll(beamCalc.calcBeams(lengthCm));
+        List<OrderLine> lines = new ArrayList<>(beamCalc.calcBeams(lengthCm));
         boolean hasJoint = beamCalc.hasJoint(lengthCm);
 
         lines.addAll(postCalc.calcPosts(lengthCm, hasJoint));

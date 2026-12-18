@@ -309,8 +309,8 @@ public class OrderController {
         if ((!orderService.hasSalesPrice(order))
                 // Tjek om ny salgspris er angivet i formen.
                 && (salePriceCheck==null || salePriceCheck.equals("0")) ){
-            showRequestError(ctx);
-            ctx.result("Kan ikke opdatere status for ordre uden pris");
+            ctx.status(400);
+            showOrder(ctx);
             return;
         }
         orderService.updateRequestStatus(orderId, status);
