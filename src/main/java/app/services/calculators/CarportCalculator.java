@@ -37,7 +37,7 @@ public class CarportCalculator {
         lines.addAll(rafterCalc.calcRafter(widthCm, lengthCm));
         int rafterCount = rafterCalc.rafterCount(lengthCm);
 
-        lines.addAll(bracketCalc.calcBeslag(rafterCount));
+        lines.addAll(bracketCalc.calcBracket(rafterCount));
         lines.addAll(boltCalc.calcBolt(postCount,hasJoint));
 
         lines.addAll(fasciaCalc.calcFascia(widthCm, lengthCm));

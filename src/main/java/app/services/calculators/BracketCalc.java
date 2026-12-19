@@ -30,7 +30,7 @@ public class BracketCalc {
         right = pickedRight;
     }
 
-    public List<OrderLine> calcBeslag(int rafterCount){
+    public List<OrderLine> calcBracket(int rafterCount){
         List<OrderLine> lines = new ArrayList<>();
         lines.add(new OrderLine(left.getMaterialId(), rafterCount, "Universal beslag venstre"));
         lines.add(new OrderLine(right.getMaterialId(), rafterCount, "Universal beslag hoejre"));

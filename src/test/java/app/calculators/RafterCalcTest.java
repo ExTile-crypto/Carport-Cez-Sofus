@@ -1,4 +1,4 @@
-package java.app.calculators;
+package app.calculators;
 
 import app.entities.Material;
 import app.services.calculators.RafterCalc;
