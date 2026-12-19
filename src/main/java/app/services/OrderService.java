@@ -1,6 +1,6 @@
 package app.services;
 
-import app.calculators.CarportCalculator;
+import app.services.calculators.CarportCalculator;
 import app.dto.OrderLineDTO;
 import app.entities.Material;
 import app.entities.Order;

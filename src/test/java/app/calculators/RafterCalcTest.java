@@ -1,7 +1,7 @@
 package app.calculators;
 
 import app.entities.Material;
-import app.entities.OrderLine;
+import app.services.calculators.RafterCalc;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

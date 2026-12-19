@@ -1,4 +1,4 @@
-package app.calculators;
+package app.services.calculators;
 
 import app.entities.Material;
 import app.entities.OrderLine;
