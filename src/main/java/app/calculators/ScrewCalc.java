@@ -8,7 +8,7 @@ import java.util.List;
 
 
 
-public class SkrueCalc {
+public class ScrewCalc {
     private static final String BUND_SKRUE = "BUNDSKRUE";
     private static final int BUND_SKRUE_PER_PAKKE = 200;
     // Skruer beregnes proportionelt ud fra guide eksemplet.
@@ -32,7 +32,7 @@ public class SkrueCalc {
     List<Material> SternSkruer = new ArrayList<>();
     List<Material> BeslagSkruer = new ArrayList<>();
 
-    public SkrueCalc(List<Material> materials){
+    public ScrewCalc(List<Material> materials){
         for (Material m : materials){
             if(m.getType().equals(BUND_SKRUE)){
                 BundSkruer.add(m);
@@ -46,12 +46,12 @@ public class SkrueCalc {
 
 
 
-    public int minimumBundSkruePakke(int carportLengthCm, int carportWidthCm) {
+    public int minimumBottomScrewPacks(int carportLengthCm, int carportWidthCm) {
         double areaM2 = carportLengthCm * carportWidthCm / 10000.0;
         double screwsNeeded = areaM2 * BUND_SKRUER_PER_M2;
         return (int) Math.ceil(screwsNeeded / BUND_SKRUE_PER_PAKKE);
     }
-    public int minimumBeslagSkruePakke(int carportLengthCm){
+    public int minimumBrackScrewPacks(int carportLengthCm){
         double screwsNeeded = carportLengthCm * BESLAG_SKRUER_PER_CMLAENGDE;
         return (int) Math.ceil(screwsNeeded / BESLAG_SKRUE_PER_PAKKE);
     }
@@ -63,14 +63,14 @@ public class SkrueCalc {
 
     }
 
-    public List<OrderLine> calcSkrue(int carportWidthCm , int carportLengthCm){
+    public List<OrderLine> calcScrew(int carportWidthCm , int carportLengthCm){
         List<OrderLine> lines = new ArrayList<>();
 
-        lines.add(new OrderLine (BundSkruer.getFirst().getMaterialId(), minimumBundSkruePakke(carportLengthCm,carportWidthCm), "Bundskruer til tagplader"));
+        lines.add(new OrderLine (BundSkruer.getFirst().getMaterialId(), minimumBottomScrewPacks(carportLengthCm,carportWidthCm), "Bundskruer til tagplader"));
 
         lines.add(new OrderLine (SternSkruer.getFirst().getMaterialId(), minimumSternSkruePakke(), "Sternskruer til montering af stern"));
 
-        lines.add(new OrderLine (BeslagSkruer.getFirst().getMaterialId(), minimumBeslagSkruePakke(carportLengthCm), "Beslagskruer til beslag og hulbånd"));
+        lines.add(new OrderLine (BeslagSkruer.getFirst().getMaterialId(), minimumBrackScrewPacks(carportLengthCm), "Beslagskruer til beslag og hulbånd"));
 
         return lines;
     }

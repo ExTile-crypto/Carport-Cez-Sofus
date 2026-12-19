@@ -6,7 +6,7 @@ import app.entities.OrderLine;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BeslagCalc {
+public class BracketCalc {
     private static final String BESLAG_LEFT = "BESLAG_VENSTRE";
     private static final String BESLAG_RIGHT = "BESLAG_HOEJRE";
     List<Material> beslagList = new ArrayList<>();
@@ -15,7 +15,7 @@ public class BeslagCalc {
     private Material right;
 
 
-    public BeslagCalc(List<Material> materials){
+    public BracketCalc(List<Material> materials){
         Material pickedLeft = null;
         Material pickedRight = null;
 

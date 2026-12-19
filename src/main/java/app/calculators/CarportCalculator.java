@@ -20,10 +20,10 @@ public class CarportCalculator {
         BeamCalc beamCalc = new BeamCalc(materials);
         RafterCalc rafterCalc = new RafterCalc(materials);
         PostCalc postCalc = new PostCalc(materials);
-        BeslagCalc beslagCalc = new BeslagCalc(materials);
+        BracketCalc bracketCalc = new BracketCalc(materials);
         BoltCalc boltCalc = new BoltCalc(materials);
-        SternCalc sternCalc = new SternCalc(materials);
-        SkrueCalc skrueCalc = new SkrueCalc(materials);
+        FasciaCalc fasciaCalc = new FasciaCalc(materials);
+        ScrewCalc screwCalc = new ScrewCalc(materials);
         RoofCalc roofCalc = new RoofCalc(materials);
 
 
@@ -36,12 +36,12 @@ public class CarportCalculator {
         lines.addAll(rafterCalc.calcRafter(widthCm, lengthCm));
         int rafterCount = rafterCalc.rafterCount(lengthCm);
 
-        lines.addAll(beslagCalc.calcBeslag(rafterCount));
+        lines.addAll(bracketCalc.calcBeslag(rafterCount));
         lines.addAll(boltCalc.calcBolt(postCount,hasJoint));
 
-        lines.addAll(sternCalc.calcStern(widthCm, lengthCm));
+        lines.addAll(fasciaCalc.calcFascia(widthCm, lengthCm));
 
-        lines.addAll(skrueCalc.calcSkrue(widthCm,lengthCm));
+        lines.addAll(screwCalc.calcScrew(widthCm,lengthCm));
 
         lines.addAll(roofCalc.calcRoof(widthCm, lengthCm));
 

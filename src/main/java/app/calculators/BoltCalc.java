@@ -43,7 +43,7 @@ public class BoltCalc {
             return boltCount;
         }
     }
-    public int skiveCount(int boltCount){
+    public int washerCount(int boltCount){
         int skiveCount = boltCount;
         return skiveCount;
     }
@@ -51,7 +51,7 @@ public class BoltCalc {
     public List<OrderLine> calcBolt(int postCount, boolean hasJoint){
         List<OrderLine> lines = new ArrayList<>();
         lines.add(new OrderLine(bolt.getMaterialId(), boltCountPost(postCount,hasJoint) , "bolte"));
-        lines.add(new OrderLine(skive.getMaterialId(), skiveCount(boltCountPost(postCount,hasJoint)) , "skiver"));
+        lines.add(new OrderLine(skive.getMaterialId(), washerCount(boltCountPost(postCount,hasJoint)) , "skiver"));
         return lines;
     }
 

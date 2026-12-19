@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class SternCalc {
+public class FasciaCalc {
     private static final String OVER_STERN_TYPE = "OVERSTERN";
     private static final String UNDER_STERN_TYPE = "UNDERSTERN";
     private static final String VAND_BRAEDT = "VANDBRAEDT";
@@ -16,7 +16,7 @@ public class SternCalc {
     List<Material> understern = new ArrayList<>();
     List<Material> vandbraedt = new ArrayList<>();
 
-    public SternCalc(List<Material> materials){
+    public FasciaCalc(List<Material> materials){
 
             for (Material m : materials){
                 if(m.getType()!=null && m.getType().equals(OVER_STERN_TYPE)){
@@ -57,7 +57,7 @@ public class SternCalc {
     }
 
 
-    public List<OrderLine> calcStern(int carportWidthCm, int carportLengthCm){
+    public List<OrderLine> calcFascia(int carportWidthCm, int carportLengthCm){
         List<OrderLine> lines = new ArrayList<>();
 
         // Forside og bagside stern. Kun overstern i forenden.
