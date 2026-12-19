@@ -1,6 +1,7 @@
-package app.calculators;
+package java.app.calculators;
 
 import app.entities.OrderLine;
+import app.services.calculators.BeamCalc;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
