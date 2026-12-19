@@ -14,8 +14,6 @@ public class StrapCalc {
     private static final int DIAGONALS = 2;
 
 
-    //En rulle er 10m = 1000cm.
-    private static final int ROLL_LENGTH_CM = 1000;
 
     private final Material strap;
 
@@ -38,7 +36,7 @@ public class StrapCalc {
 
     public int rollCount(int carportWidthCm, int carportLengthCm){
         double neededCm = strapLengthCm(carportWidthCm, carportLengthCm);
-        return (int) Math.ceil(neededCm/ROLL_LENGTH_CM);
+        return (int) Math.ceil(neededCm/strap.getLength());
     }
 
     public List<OrderLine> calcStrap(int carportWidthCm, int carportLengthCm){

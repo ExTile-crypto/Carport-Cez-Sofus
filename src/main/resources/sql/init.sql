@@ -83,7 +83,7 @@ FROM (VALUES
           ('Plastmo Ecolite blåtonet tagplade', 'TAGPLADE',         'stk',   360, NULL, NULL,  57.00),
           -- Screws, brackets and fittings
           ('Plastmo bundskruer 200 stk.',       'BUNDSKRUE',        'pakke', NULL, NULL, NULL,  70.00),
-          ('Hulbånd 1x20 mm 10 m',              'HULBAAND',         'rulle', NULL, NULL, NULL,  65.00),
+          ('Hulbånd 1x20 mm 10 m',              'HULBAAND',         'rulle', 1000, NULL, NULL,  65.00),
           ('Universalbeslag 190 mm højre',      'BESLAG_HOEJRE',    'stk',   NULL, NULL, NULL,  20.00),
           ('Universalbeslag 190 mm venstre',    'BESLAG_VENSTRE',   'stk',   NULL, NULL, NULL,  20.00),
           ('4,5x60 mm skruer 200 stk.',         'SKRUE_STERN',      'pakke', NULL, NULL, NULL,  45.00),
