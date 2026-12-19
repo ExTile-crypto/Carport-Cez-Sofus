@@ -29,16 +29,30 @@
 
         <div class="hero-image">
             <svg viewBox="0 0 480 300" role="img" aria-label="Illustration af en carport med fladt tag">
-                <path d="M45 100 L270 40 L440 100 L215 160 Z" fill="#e8d2b3" stroke="#ffffff" stroke-width="2"/>
-                <path d="M45 100 L215 160 L215 175 L45 115 Z" fill="#bba17b" stroke="#ffffff"/>
-                <path d="M215 160 L440 100 L440 115 L215 175 Z" fill="#9e805d" stroke="#ffffff"/>
-                <g stroke="#d9bc95" stroke-width="12">
-                    <line x1="62" y1="120" x2="62" y2="234"/>
-                    <line x1="215" y1="175" x2="215" y2="275"/>
-                    <line x1="420" y1="123" x2="420" y2="223"/>
-                    <line x1="274" y1="135" x2="274" y2="230"/>
+                <defs>
+                    <!-- Én stolpe med en lys og en mørk side. Punktet 0,0 er stolpens forreste hjørne ved jorden -->
+                    <g id="carport-post">
+                        <polygon points="0,0 -8,-2 -8,-112 0,-110" fill="#d9bc95"/>
+                        <polygon points="0,0 8,-2 8,-112 0,-110" fill="#b89a72"/>
+                    </g>
+                </defs>
+
+                <!-- Gulvet tegnes først, så det ligger bagest -->
+                <polygon points="16,212 280,160 464,212 200,264"
+                         fill="#2b3a50" stroke="#9caabc" stroke-width="2" stroke-linejoin="round"/>
+
+                <!-- Stolperne tegnes før taget, så taget dækker toppen af dem -->
+                <use href="#carport-post" x="274" y="176"/>
+                <use href="#carport-post" x="81" y="213"/>
+                <use href="#carport-post" x="399" y="211"/>
+                <use href="#carport-post" x="206" y="248"/>
+
+                <!-- Taget: venstre kant, højre kant og til sidst tagfladen -->
+                <g stroke="#ffffff" stroke-linejoin="round">
+                    <polygon points="40,88 204,134 204,148 40,102" fill="#bba17b"/>
+                    <polygon points="204,134 440,88 440,102 204,148" fill="#9e805d"/>
+                    <polygon points="40,88 276,42 440,88 204,134" fill="#e8d2b3" stroke-width="2"/>
                 </g>
-                <path d="M20 245 L235 295 L465 230" fill="none" stroke="#9caabc" stroke-width="2"/>
             </svg>
         </div>
 
