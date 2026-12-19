@@ -132,7 +132,9 @@ public class OrderService {
 
         String currentStatus = order.getStatus();
 
-
+            if(status.equals("request") && currentStatus.equals("offer_sent")){
+                orderMapper.updateRequestStatus(orderId,status);
+            }
             if (status.equals("payment_confirmed") && currentStatus.equals("payment_sent")) {
                 orderMapper.confirmPayment(orderId);
             }else if (status.equals("delivered") && currentStatus.equals("payment_confirmed")) {
