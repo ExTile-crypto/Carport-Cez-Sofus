@@ -25,6 +25,7 @@ public class CarportCalculator {
         FasciaCalc fasciaCalc = new FasciaCalc(materials);
         ScrewCalc screwCalc = new ScrewCalc(materials);
         RoofCalc roofCalc = new RoofCalc(materials);
+        StrapCalc strapCalc = new StrapCalc(materials);
 
 
         List<OrderLine> lines = new ArrayList<>(beamCalc.calcBeams(lengthCm));
@@ -44,6 +45,8 @@ public class CarportCalculator {
         lines.addAll(screwCalc.calcScrew(widthCm,lengthCm));
 
         lines.addAll(roofCalc.calcRoof(widthCm, lengthCm));
+
+        lines.addAll(strapCalc.calcStrap(widthCm, lengthCm));
 
         return lines;
     }
