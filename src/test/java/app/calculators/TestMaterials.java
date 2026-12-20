@@ -33,6 +33,8 @@ public class TestMaterials {
     public static final Material STERN_SCREWS = material("4,5x60 mm skruer 200 stk.", "SKRUE_STERN", 0);
     public static final Material BRACKET_SCREWS = material("4,0x50 mm beslagskruer 250 stk.", "BESLAGSKRUE", 0);
 
+    public static final Material STRAP = material("Hulbånd 1x20 mm 10 m", "HULBAAND", 1000);
+
     // The list is not sorted by length on purpose: the calculators must sort it themselves.
     public static List<Material> all() {
         return List.of(
@@ -41,7 +43,7 @@ public class TestMaterials {
                 WATER_BOARD_540, WATER_BOARD_360,
                 ROOF_600, ROOF_360,
                 BRACKET_LEFT, BRACKET_RIGHT, BOLT, WASHER,
-                ROOF_SCREWS, STERN_SCREWS, BRACKET_SCREWS);
+                ROOF_SCREWS, STERN_SCREWS, BRACKET_SCREWS, STRAP);
     }
 
     private static Material material(String name, String type, int lengthCm) {
