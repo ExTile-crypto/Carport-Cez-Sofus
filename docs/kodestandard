@@ -1,0 +1,20 @@
+Vi følger kursets Coding Standard
+(https://2sem.kursusmaterialer.dk/lifehack/coding-standard/).
+
+## Generelt
+- Kode, kommentarer og logbeskeder skrives på engelsk. Tekst, som
+  brugeren ser, er på dansk.
+- Læsbar kode frem for korte one-liners. Kommentarer forklarer hvad
+  og hvorfor.
+
+  ## Struktur
+- Packages: controllers, services, persistence, entities, dto og
+  exceptions. Beregningsklasser ligger i app.services.calculators.
+- Controllere håndterer kun HTTP. Forretningsregler og beregninger
+  ligger i services. SQL ligger kun i mapperklasserne.
+
+  ## Database og fejlhåndtering
+- Mappere kaster DatabaseException ved databasefejl.
+- Input valideres på serveren, og brugeren får en fejlbesked på siden.
+- Databaseændringer skrives i init.sql.
+
