@@ -28,17 +28,17 @@ public class RafterCalc {
 
 
 
-    public int rafterCount(int carportlengthCm) {
-        int raftercount = (int) Math.ceil((double) carportlengthCm / max_spacing_Cm);
+    public int rafterCount(int carporLengthCm) {
+        int raftercount = (int) Math.ceil((double) carporLengthCm / max_spacing_Cm);
         return raftercount + 1;
     }
 
 
-    public double calcRafterSpacing(int carportlengthCm) {
-        return (double) carportlengthCm / (rafterCount(carportlengthCm) - 1);
+    public double calcRafterSpacing(int carportLengthCm) {
+        return (double) carportLengthCm / (rafterCount(carportLengthCm) - 1);
     }
 
-    public List<OrderLine> calcRafter(int carportWidthCm, int carportlengthCm) {
+    public List<OrderLine> calcRafter(int carportWidthCm, int carportLengthCm) {
         Material pick = null;
         for(Material m : rafterList) {
             if (m.getLength() >= carportWidthCm) {
@@ -47,7 +47,7 @@ public class RafterCalc {
             }
         }
         List<OrderLine> lines = new ArrayList<>();
-        lines.add(new OrderLine(pick.getMaterialId(), rafterCount(carportlengthCm), "Spær" ));
+        lines.add(new OrderLine(pick.getMaterialId(), rafterCount(carportLengthCm), "Spær" ));
         return lines;
     }
 

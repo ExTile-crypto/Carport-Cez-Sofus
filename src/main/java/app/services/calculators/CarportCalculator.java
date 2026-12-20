@@ -15,7 +15,7 @@ public class CarportCalculator {
         this.materials = materials;
     }
 
-    public List<OrderLine> calcPartsList(int widthCm, int lengthCm){
+    public List<OrderLine> calcPartsList(int carportWidthCm, int CarportLengthCm){
 
         BeamCalc beamCalc = new BeamCalc(materials);
         RafterCalc rafterCalc = new RafterCalc(materials);
@@ -28,25 +28,25 @@ public class CarportCalculator {
         StrapCalc strapCalc = new StrapCalc(materials);
 
 
-        List<OrderLine> lines = new ArrayList<>(beamCalc.calcBeams(lengthCm));
-        boolean hasJoint = beamCalc.hasJoint(lengthCm);
+        List<OrderLine> lines = new ArrayList<>(beamCalc.calcBeams(CarportLengthCm));
+        boolean hasJoint = beamCalc.hasJoint(CarportLengthCm);
 
-        lines.addAll(postCalc.calcPosts(lengthCm, hasJoint));
-        int postCount = postCalc.calcPostsRow(lengthCm,hasJoint)*2;
+        lines.addAll(postCalc.calcPosts(CarportLengthCm, hasJoint));
+        int postCount = postCalc.calcPostsRow(CarportLengthCm,hasJoint)*2;
 
-        lines.addAll(rafterCalc.calcRafter(widthCm, lengthCm));
-        int rafterCount = rafterCalc.rafterCount(lengthCm);
+        lines.addAll(rafterCalc.calcRafter(carportWidthCm, CarportLengthCm));
+        int rafterCount = rafterCalc.rafterCount(CarportLengthCm);
 
         lines.addAll(bracketCalc.calcBracket(rafterCount));
         lines.addAll(boltCalc.calcBolt(postCount,hasJoint));
 
-        lines.addAll(fasciaCalc.calcFascia(widthCm, lengthCm));
+        lines.addAll(fasciaCalc.calcFascia(carportWidthCm, CarportLengthCm));
 
-        lines.addAll(screwCalc.calcScrew(widthCm,lengthCm));
+        lines.addAll(screwCalc.calcScrew(carportWidthCm,CarportLengthCm));
 
-        lines.addAll(roofCalc.calcRoof(widthCm, lengthCm));
+        lines.addAll(roofCalc.calcRoof(carportWidthCm, CarportLengthCm));
 
-        lines.addAll(strapCalc.calcStrap(widthCm, lengthCm));
+        lines.addAll(strapCalc.calcStrap(carportWidthCm, CarportLengthCm));
 
         return lines;
     }

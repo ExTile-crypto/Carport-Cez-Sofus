@@ -97,9 +97,9 @@ public class OrderService {
 
     }
 
-    public List<Order> getCustomerOrders(UUID customer_id) throws DatabaseException {
+    public List<Order> getCustomerOrders(UUID customerId) throws DatabaseException {
 
-        return orderMapper.getOrdersByCustomer(customer_id);
+        return orderMapper.getOrdersByCustomer(customerId);
     }
 
     //Service counts instead of database.
@@ -171,11 +171,7 @@ public class OrderService {
 
     // Server-side validering hjælper metode.
     public boolean dimensionCheck(int width, int length){
-        if (width < MIN_SIZE_CM || width > MAX_WIDTH_CM || width % SIZE_STEP_CM != 0 ||
-                length < MIN_SIZE_CM || length > MAX_LENGTH_CM || length % SIZE_STEP_CM != 0) {
-            return false;
-        } else {
-            return true;
-        }
+        return width >= MIN_SIZE_CM && width <= MAX_WIDTH_CM && width % SIZE_STEP_CM == 0 &&
+                length >= MIN_SIZE_CM && length <= MAX_LENGTH_CM && length % SIZE_STEP_CM == 0;
     }
 }
