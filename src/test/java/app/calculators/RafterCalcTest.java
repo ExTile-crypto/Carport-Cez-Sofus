@@ -59,7 +59,7 @@ public class RafterCalcTest {
     }
 
     @Test
-    void maxMellemrumMellemRaftersTest() {
+    void maxSpacingBetweenRaftersTest() {
         //tjekker alle tilladte længde (fra 240 til 780 med 30cm mellem)
         for (int length = 240; length <= 780; length += 30) {
             double spacing = rafterCalc.calcRafterSpacing(length);

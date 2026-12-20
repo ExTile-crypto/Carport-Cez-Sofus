@@ -12,27 +12,27 @@ public class BoltCalc {
     private static final int BOLTS_PER_JOINT = 2;
 
 
-    private static final String SKIVER_TYPE = "FIRKANTSKIVE";
-    private static final int SKIVER_PER_BOLT = 1;
+    private static final String WASHER_TYPE = "FIRKANTSKIVE";
+    private static final int WASHERS_PER_BOLT = 1;
 
     private final Material bolt;
-    private final Material skive;
+    private final Material washer;
 
 
 
     public BoltCalc(List<Material> materials){
         Material pickedBolt = null;
-        Material pickedSkive = null;
+        Material pickedWasher = null;
         for (Material m : materials){
             if(m.getType()!=null && m.getType().equals(BOLT_TYPE)) {
                 pickedBolt = m;
             }
-            if(m.getType()!=null && m.getType().equals(SKIVER_TYPE)) {
-                pickedSkive = m;
+            if(m.getType()!=null && m.getType().equals(WASHER_TYPE)) {
+                pickedWasher = m;
             }
         }
         bolt = pickedBolt;
-        skive = pickedSkive;
+        washer = pickedWasher;
     }
 
     public int boltCountPost(int postCount, boolean hasJoint) {
@@ -44,14 +44,14 @@ public class BoltCalc {
         }
     }
     public int washerCount(int boltCount){
-        int skiveCount = boltCount;
-        return skiveCount;
+        int washers = boltCount * WASHERS_PER_BOLT;
+        return washers;
     }
 
     public List<OrderLine> calcBolt(int postCount, boolean hasJoint){
         List<OrderLine> lines = new ArrayList<>();
         lines.add(new OrderLine(bolt.getMaterialId(), boltCountPost(postCount,hasJoint) , "bolte"));
-        lines.add(new OrderLine(skive.getMaterialId(), washerCount(boltCountPost(postCount,hasJoint)) , "skiver"));
+        lines.add(new OrderLine(washer.getMaterialId(), washerCount(boltCountPost(postCount,hasJoint)) , "skiver"));
         return lines;
     }
 

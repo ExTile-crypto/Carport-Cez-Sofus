@@ -14,10 +14,10 @@ public class TestMaterials {
     public static final Material BEAM_600 = material("45x195 mm spærtræ ubehandlet", "SPAERTRAE", 600);
     public static final Material POST = material("97x97 mm trykimp. stolpe", "STOLPE", 300);
 
-    public static final Material UNDER_STERN_360 = material("25x200 mm trykimp. brædt", "UNDERSTERN", 360);
-    public static final Material UNDER_STERN_540 = material("25x200 mm trykimp. brædt", "UNDERSTERN", 540);
-    public static final Material OVER_STERN_360 = material("25x125 mm trykimp. brædt", "OVERSTERN", 360);
-    public static final Material OVER_STERN_540 = material("25x125 mm trykimp. brædt", "OVERSTERN", 540);
+    public static final Material LOWER_FASCIA_360 = material("25x200 mm trykimp. brædt", "UNDERSTERN", 360);
+    public static final Material LOWER_FASCIA_540 = material("25x200 mm trykimp. brædt", "UNDERSTERN", 540);
+    public static final Material UPPER_FASCIA_360 = material("25x125 mm trykimp. brædt", "OVERSTERN", 360);
+    public static final Material UPPER_FASCIA_540 = material("25x125 mm trykimp. brædt", "OVERSTERN", 540);
     public static final Material WATER_BOARD_360 = material("19x100 mm trykimp. brædt", "VANDBRAEDT", 360);
     public static final Material WATER_BOARD_540 = material("19x100 mm trykimp. brædt", "VANDBRAEDT", 540);
 
@@ -30,7 +30,7 @@ public class TestMaterials {
     public static final Material WASHER = material("Firkantskive 40x40x11 mm", "FIRKANTSKIVE", 0);
 
     public static final Material ROOF_SCREWS = material("Plastmo bundskruer 200 stk.", "BUNDSKRUE", 0);
-    public static final Material STERN_SCREWS = material("4,5x60 mm skruer 200 stk.", "SKRUE_STERN", 0);
+    public static final Material FASCIA_SCREWS = material("4,5x60 mm skruer 200 stk.", "SKRUE_STERN", 0);
     public static final Material BRACKET_SCREWS = material("4,0x50 mm beslagskruer 250 stk.", "BESLAGSKRUE", 0);
 
     public static final Material STRAP = material("Hulbånd 1x20 mm 10 m", "HULBAAND", 1000);
@@ -39,11 +39,11 @@ public class TestMaterials {
     public static List<Material> all() {
         return List.of(
                 BEAM_600, BEAM_480, POST,
-                UNDER_STERN_540, UNDER_STERN_360, OVER_STERN_540, OVER_STERN_360,
+                LOWER_FASCIA_540, LOWER_FASCIA_360, UPPER_FASCIA_540, UPPER_FASCIA_360,
                 WATER_BOARD_540, WATER_BOARD_360,
                 ROOF_600, ROOF_360,
                 BRACKET_LEFT, BRACKET_RIGHT, BOLT, WASHER,
-                ROOF_SCREWS, STERN_SCREWS, BRACKET_SCREWS, STRAP);
+                ROOF_SCREWS, FASCIA_SCREWS, BRACKET_SCREWS, STRAP);
     }
 
     private static Material material(String name, String type, int lengthCm) {

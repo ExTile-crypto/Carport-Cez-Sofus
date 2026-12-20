@@ -8,35 +8,35 @@ import java.util.Comparator;
 import java.util.List;
 
 public class FasciaCalc {
-    private static final String OVER_STERN_TYPE = "OVERSTERN";
-    private static final String UNDER_STERN_TYPE = "UNDERSTERN";
-    private static final String VAND_BRAEDT = "VANDBRAEDT";
+    private static final String UPPER_FASCIA_TYPE = "OVERSTERN";
+    private static final String LOWER_FASCIA_TYPE = "UNDERSTERN";
+    private static final String WATER_BOARD_TYPE = "VANDBRAEDT";
 
-    List<Material> overstern = new ArrayList<>();
-    List<Material> understern = new ArrayList<>();
-    List<Material> vandbraedt = new ArrayList<>();
+    List<Material> upperFascia = new ArrayList<>();
+    List<Material> lowerFascia = new ArrayList<>();
+    List<Material> waterBoards = new ArrayList<>();
 
     public FasciaCalc(List<Material> materials){
 
             for (Material m : materials){
-                if(m.getType()!=null && m.getType().equals(OVER_STERN_TYPE)){
-                    overstern.add(m);
+                if(m.getType()!=null && m.getType().equals(UPPER_FASCIA_TYPE)){
+                    upperFascia.add(m);
                 }
-                if(m.getType()!=null && m.getType().equals(UNDER_STERN_TYPE)){
-                    understern.add(m);
+                if(m.getType()!=null && m.getType().equals(LOWER_FASCIA_TYPE)){
+                    lowerFascia.add(m);
                 }
-                if(m.getType()!=null && m.getType().equals(VAND_BRAEDT)){
-                    vandbraedt.add(m);
+                if(m.getType()!=null && m.getType().equals(WATER_BOARD_TYPE)){
+                    waterBoards.add(m);
                 }
             }
-            overstern.sort(Comparator.comparingInt(Material::getLength));
-            understern.sort(Comparator.comparingInt(Material::getLength));
-            vandbraedt.sort(Comparator.comparingInt(Material::getLength));
+            upperFascia.sort(Comparator.comparingInt(Material::getLength));
+            lowerFascia.sort(Comparator.comparingInt(Material::getLength));
+            waterBoards.sort(Comparator.comparingInt(Material::getLength));
     }
 
-    private OrderLine coverEdges(int lengthCm, int edgeCount, List<Material> Stern, String description){
+    private OrderLine coverEdges(int lengthCm, int edgeCount, List<Material> boards, String description){
 
-        int longest = Stern.getLast().getLength();
+        int longest = boards.getLast().getLength();
 
         //Færrest stern til en side rundet op.
         int boardPerEdge = (int) Math.ceil((double) lengthCm / longest);
@@ -47,7 +47,7 @@ public class FasciaCalc {
 
         //Sorteret liste finder første board der kan dække.
         Material pick = null;
-        for (Material m : Stern){
+        for (Material m : boards){
             if(m.getLength() >= lengthPerBoardCm){
                 pick = m;
                 break;
@@ -61,15 +61,15 @@ public class FasciaCalc {
         List<OrderLine> lines = new ArrayList<>();
 
         // Forside og bagside stern. Kun overstern i forenden.
-        lines.add(coverEdges(carportWidthCm, 2, understern, "Understern til forside og bagside"));
-        lines.add(coverEdges(carportWidthCm, 1, overstern, "overstern til forside"));
+        lines.add(coverEdges(carportWidthCm, 2, lowerFascia, "Understern til forside og bagside"));
+        lines.add(coverEdges(carportWidthCm, 1, upperFascia, "overstern til forside"));
 
         // Stern i siderne.
-        lines.add(coverEdges(carportLengthCm, 2, understern, "Understern til siderne"));
-        lines.add(coverEdges(carportLengthCm, 2, overstern, "Overstern til siderne"));
+        lines.add(coverEdges(carportLengthCm, 2, lowerFascia, "Understern til siderne"));
+        lines.add(coverEdges(carportLengthCm, 2, upperFascia, "Overstern til siderne"));
 
-        lines.add(coverEdges(carportWidthCm, 1, vandbraedt, "Vandbrædt på stern til forside"));
-        lines.add(coverEdges(carportLengthCm, 2, vandbraedt, "Vandbrædt på stern til siderne"));
+        lines.add(coverEdges(carportWidthCm, 1, waterBoards, "Vandbrædt på stern til forside"));
+        lines.add(coverEdges(carportLengthCm, 2, waterBoards, "Vandbrædt på stern til siderne"));
 
         return lines;
     }

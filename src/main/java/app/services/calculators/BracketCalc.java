@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class BracketCalc {
-    private static final String BESLAG_LEFT = "BESLAG_VENSTRE";
-    private static final String BESLAG_RIGHT = "BESLAG_HOEJRE";
-    List<Material> beslagList = new ArrayList<>();
+    private static final String BRACKET_LEFT_TYPE = "BESLAG_VENSTRE";
+    private static final String BRACKET_RIGHT_TYPE = "BESLAG_HOEJRE";
+    List<Material> bracketList = new ArrayList<>();
 
     private Material left;
     private Material right;
@@ -20,9 +20,9 @@ public class BracketCalc {
         Material pickedRight = null;
 
         for (Material m : materials){
-            if (m.getType()!=null && m.getType().equals(BESLAG_LEFT)){
+            if (m.getType()!=null && m.getType().equals(BRACKET_LEFT_TYPE)){
                 pickedLeft = m;
-            } else if (m.getType().equals(BESLAG_RIGHT)){
+            } else if (m.getType().equals(BRACKET_RIGHT_TYPE)){
                 pickedRight = m;
             }
         }

@@ -204,7 +204,7 @@
             <section class="box">
 
                 <h2>Tilbudsbehandling</h2>
-                <form method="post" id="tilbudsbehandling" th:if="${order.status == 'request' or order.status == 'offer_sent'}"
+                <form method="post" id="offer-form" th:if="${order.status == 'request' or order.status == 'offer_sent'}"
                       th:action="@{/orders/{id}/price(id=${order.orderId})}">
 
                     <!-- Mangler decimaltegn håndtering -->
