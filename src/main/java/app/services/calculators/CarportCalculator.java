@@ -15,7 +15,7 @@ public class CarportCalculator {
         this.materials = materials;
     }
 
-    public List<OrderLine> calcPartsList(int carportWidthCm, int CarportLengthCm){
+    public List<OrderLine> calcPartsList(int carportWidthCm, int carportLengthCm){
 
         BeamCalc beamCalc = new BeamCalc(materials);
         RafterCalc rafterCalc = new RafterCalc(materials);
@@ -28,25 +28,25 @@ public class CarportCalculator {
         StrapCalc strapCalc = new StrapCalc(materials);
 
 
-        List<OrderLine> lines = new ArrayList<>(beamCalc.calcBeams(CarportLengthCm));
-        boolean hasJoint = beamCalc.hasJoint(CarportLengthCm);
+        List<OrderLine> lines = new ArrayList<>(beamCalc.calcBeams(carportLengthCm));
+        boolean hasJoint = beamCalc.hasJoint(carportLengthCm);
 
-        lines.addAll(postCalc.calcPosts(CarportLengthCm, hasJoint));
-        int postCount = postCalc.calcPostsRow(CarportLengthCm,hasJoint)*2;
+        lines.addAll(postCalc.calcPosts(carportLengthCm, hasJoint));
+        int postCount = postCalc.calcPostsRow(carportLengthCm,hasJoint)*2;
 
-        lines.addAll(rafterCalc.calcRafter(carportWidthCm, CarportLengthCm));
-        int rafterCount = rafterCalc.rafterCount(CarportLengthCm);
+        lines.addAll(rafterCalc.calcRafter(carportWidthCm, carportLengthCm));
+        int rafterCount = rafterCalc.rafterCount(carportLengthCm);
 
         lines.addAll(bracketCalc.calcBracket(rafterCount));
         lines.addAll(boltCalc.calcBolt(postCount,hasJoint));
 
-        lines.addAll(fasciaCalc.calcFascia(carportWidthCm, CarportLengthCm));
+        lines.addAll(fasciaCalc.calcFascia(carportWidthCm, carportLengthCm));
 
-        lines.addAll(screwCalc.calcScrew(carportWidthCm,CarportLengthCm));
+        lines.addAll(screwCalc.calcScrew(carportWidthCm,carportLengthCm));
 
-        lines.addAll(roofCalc.calcRoof(carportWidthCm, CarportLengthCm));
+        lines.addAll(roofCalc.calcRoof(carportWidthCm, carportLengthCm));
 
-        lines.addAll(strapCalc.calcStrap(carportWidthCm, CarportLengthCm));
+        lines.addAll(strapCalc.calcStrap(carportWidthCm, carportLengthCm));
 
         return lines;
     }
