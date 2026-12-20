@@ -1,0 +1,10 @@
+# Definition of Done – Carport
+
+En user story er Done, når:
+
+- [ ] acceptkriterierne er opfyldt
+- [ ] koden følger kodestandarden
+- [ ] projektet bygger og starter lokalt
+- [ ] databaseændringer ligger i init.sql, som kører uden fejl
+- [ ] eksisterende funktionalitet virker stadig
+- [ ] ændringen er merget til main
