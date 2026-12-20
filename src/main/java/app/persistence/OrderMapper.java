@@ -101,8 +101,8 @@ ConnectionPool connectionPool;
                 }
                 return orderId;
 
-            } catch (SQLException ex) {
-            throw new RuntimeException(ex);
+            } catch (SQLException e) {
+            throw new DatabaseException("Couldnt create a new order", e);
         }
     }
     public void updateRequestStatus(UUID orderid, String status) throws DatabaseException {
